@@ -12,7 +12,7 @@
 #   AFTER=51723502 GRID=... bash run_all.sh       # start only after that job has ended
 #   PARTITION=hpg-turin GPU=l4:1 GRID=... bash run_all.sh   # another GPU type
 # Defaults keep this project at about 40% of the group quota:
-#   MAXPAR=3 tasks at once x (CPUS=4, MEM=16gb, 1 GPU) = 12 CPUs, 48 GB, 3 GPUs.
+#   MAXPAR=3 tasks at once x (CPUS=4, MEM=32gb, 1 GPU) = 12 CPUs, 96 GB, 3 GPUs.
 # When the training jobs finish:  python scripts/analyze.py
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -21,7 +21,7 @@ DATASET="${DATASET:-brats}"
 GRID="${GRID:-experiments/pilot.txt}"
 MAXPAR="${MAXPAR:-3}"
 CPUS="${CPUS:-4}"
-MEM="${MEM:-16gb}"                     # below 40 GB, validation volumes are read from disk
+MEM="${MEM:-32gb}"                     # below 24 GB, validation volumes are read from disk
 PARTITION="${PARTITION:-hpg-b200}"     # GPU partition, e.g. hpg-b200, hpg-turin
 GPU="${GPU:-b200:1}"                   # gres type:count, e.g. b200:1, l4:1
 QOS="${QOS:-}"                         # e.g. gaitor_club-b (burst: idle capacity, low priority, 4 days)

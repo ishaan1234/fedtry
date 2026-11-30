@@ -177,10 +177,13 @@ class VolumeCache:
 
 
 def cache_by_default() -> bool:
-    """Cache volumes unless running under SLURM with less than 40 GB of memory."""
+    """Cache volumes unless running under SLURM with less than 24 GB of memory.
+
+    The cache takes about 14 GB for FeTS; the 32 GB jobs used so far keep it.
+    """
     import os
     mb = os.environ.get("SLURM_MEM_PER_NODE")
-    return mb is None or int(mb) >= 40_000
+    return mb is None or int(mb) >= 24_000
 
 
 class PatchDataset(Dataset):

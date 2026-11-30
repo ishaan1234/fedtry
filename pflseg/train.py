@@ -70,7 +70,7 @@ def parse_args(argv=None):
     ap.add_argument("--amp", choices=["bf16", "off"], default="bf16")
     ap.add_argument("--no_hd95", action="store_true")
     ap.add_argument("--cache", choices=["auto", "on", "off"], default="auto",
-                    help="keep validation/test volumes in RAM; auto = off under SLURM below 40 GB")
+                    help="keep validation/test volumes in RAM; auto = off under SLURM below 24 GB")
     ap.add_argument("--out", default="runs")
     ap.add_argument("--tag", default="")
     ap.add_argument("--device", default="auto")
