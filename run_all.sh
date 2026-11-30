@@ -6,8 +6,9 @@
 #   ARRAY=2-29 bash run_all.sh            # only these grid lines (0-based)
 #   GRID=experiments/round2.txt bash run_all.sh   # 141 runs: 5 folds + split+fine-tuning
 #   GRID=experiments/seed1.txt bash run_all.sh    # 120 runs: key methods again with seed 1
-#   DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh
-#       (HECKTOR files must already be unpacked under data/hecktor; see README)
+#   DATASET=kits GRID=experiments/kits.txt bash run_all.sh       # KiTS19 under data/kits19
+#   DATASET=isles GRID=experiments/isles.txt bash run_all.sh     # ISLES 2022 under data/isles
+#   DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh # HECKTOR under data/hecktor
 #   AFTER=51723502 GRID=... bash run_all.sh       # start only after that job has ended
 # Defaults keep this project at about 40% of the group quota:
 #   MAXPAR=3 tasks at once x (CPUS=4, MEM=32gb, 1 GPU) = 12 CPUs, 96 GB, 3 GPUs.
@@ -25,14 +26,25 @@ ARRAY="${ARRAY:-0-$((N - 1))}"
 dep=""
 [ -n "${AFTER:-}" ] && dep="--dependency=afterany:$AFTER"
 
-if [ "$DATASET" = "hecktor" ]; then
-  if [ ! -f data/hecktor_prep/index.csv ]; then
-    if [ -z "$(find data/hecktor -name '*__CT.nii.gz' -print -quit 2>/dev/null)" ]; then
-      echo "No HECKTOR CT files under data/hecktor. Download and unpack the training data there first." >&2; exit 1
+# Datasets other than BraTS: raw files must already be under data/<name>; preprocess once.
+prep_if_needed() {  # $1 prepared index, $2 raw folder, $3 file pattern, $4 prepare job, $5 hint
+  if [ ! -f "$1" ]; then
+    if [ -z "$(find "$2" -name "$3" -print -quit 2>/dev/null)" ]; then
+      echo "No $3 files under $2. $5" >&2; exit 1
     fi
-    j=$(sbatch --parsable scripts/hpg_prepare_hecktor.sbatch)
+    j=$(sbatch --parsable "$4")
     echo "prepare job   $j"; dep="--dependency=afterok:$j"
   fi
+}
+if [ "$DATASET" = "hecktor" ]; then
+  prep_if_needed data/hecktor_prep/index.csv data/hecktor '*__CT.nii.gz' scripts/hpg_prepare_hecktor.sbatch \
+    "Download and unpack the HECKTOR training data there first."
+elif [ "$DATASET" = "kits" ]; then
+  prep_if_needed data/kits19_prep/index.csv data/kits19/data 'imaging.nii.gz' scripts/hpg_prepare_kits.sbatch \
+    "Clone https://github.com/neheller/kits19 into data/kits19 and run its starter_code.get_imaging."
+elif [ "$DATASET" = "isles" ]; then
+  prep_if_needed data/isles_prep/index.csv data/isles '*_msk.nii.gz' scripts/hpg_prepare_isles.sbatch \
+    "Unzip ISLES-2022.zip into data/isles."
 elif [ ! -f data/fets2022_prep/index.csv ]; then
   if [ -z "$(find data/fets2022 -name '*_seg.nii.gz' -print -quit 2>/dev/null)" ]; then
     if [ -z "${SYNAPSE_AUTH_TOKEN:-}" ]; then

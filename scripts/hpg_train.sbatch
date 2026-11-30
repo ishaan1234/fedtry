@@ -26,10 +26,11 @@ GRID="${GRID:-experiments/pilot.txt}"
 ARGS=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$GRID")
 echo "task $SLURM_ARRAY_TASK_ID: $ARGS"
 DATASET="${DATASET:-brats}"
-if [ "$DATASET" = "hecktor" ]; then
-  DATA=data/hecktor_prep; PART=data/hecktor_prep/partition.csv
-else
-  DATA=data/fets2022_prep; PART=partitions/fets2022/partitioning_1.csv
-fi
+case "$DATASET" in
+  hecktor) DATA=data/hecktor_prep; PART=data/hecktor_prep/partition.csv ;;
+  kits)    DATA=data/kits19_prep;  PART=partitions/kits19/partition.csv ;;
+  isles)   DATA=data/isles_prep;   PART=data/isles_prep/partition.csv ;;
+  *)       DATA=data/fets2022_prep; PART=partitions/fets2022/partitioning_1.csv ;;
+esac
 python -m pflseg.train --dataset "$DATASET" --data_dir "$DATA" --partition "$PART" \
   --workers $(( ${SLURM_CPUS_PER_TASK:-4} - 1 )) --out runs $ARGS

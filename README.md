@@ -122,6 +122,28 @@ cases per institution
  15 █▌   and 13 more institutions with 14 down to 4 cases
 ```
 
+### More datasets: KiTS19 and ISLES 2022 (open access)
+
+| Dataset | Task | Hospitals | Inputs | Settings run | Grid |
+| --- | --- | --- | --- | --- | --: |
+| [Fed-KiTS2019](https://owkin.github.io/FLamby/fed_kits19.html) (FLamby) | kidney + tumour, CT | 6 real hospitals, 96 cases (FLamby's split, `partitions/kits19/`) | CT | `site` | 55 runs |
+| [ISLES 2022](https://zenodo.org/record/7153326) | stroke lesion, MRI | scanner models from the DICOM metadata, standing in for the 3 stroke centres | DWI, ADC, FLAIR | all three | 165 runs |
+
+KiTS19 (CC BY-NC-SA 4.0): clone https://github.com/neheller/kits19 into `data/kits19` and run
+`python -m starter_code.get_imaging` there. ISLES 2022 (CC BY 4.0): unzip `ISLES-2022.zip` into
+`data/isles`. Then:
+
+```bash
+DATASET=kits GRID=experiments/kits.txt bash run_all.sh
+```
+
+```bash
+DATASET=isles GRID=experiments/isles.txt bash run_all.sh
+```
+
+Cite Heller et al. 2019/2021 and FLamby (du Terrail et al., NeurIPS 2022) for KiTS, and
+Hernandez Petzsche et al., *Sci Data* 9, 762 (2022) for ISLES.
+
 ### Second dataset: HECKTOR (head-and-neck PET/CT)
 
 To check that the findings are not specific to brain tumours, the same grid runs on

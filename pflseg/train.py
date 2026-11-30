@@ -39,7 +39,7 @@ from .splits import all_splits
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--dataset", default="brats", choices=["brats", "hecktor"])
+    ap.add_argument("--dataset", default="brats", choices=["brats", "hecktor", "kits", "isles"])
     ap.add_argument("--data_dir", required=True)
     ap.add_argument("--partition", required=True)
     ap.add_argument("--split", required=True, choices=sorted(all_splits()))
@@ -131,6 +131,8 @@ def main(argv=None):
     names = list(splits)
     spec = get_dataset(a.dataset)
     MODALITIES, REGIONS, nch = spec.channels, spec.regions, len(spec.channels)
+    if nch == 1 and a.het != "site":
+        raise SystemExit(f"{a.dataset} has a single input channel: only --het site applies")
     mods = assign_modalities(names, a.het, seed=a.data_seed, n_channels=nch)
     masks = {k: channel_mask(mods[k], dev, nch) for k in names}
     weights = {k: float(len(splits[k].train)) for k in names}
