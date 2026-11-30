@@ -5,6 +5,7 @@
 #   GRID=experiments/full.txt bash run_all.sh
 #   ARRAY=2-29 bash run_all.sh            # only these grid lines (0-based)
 #   GRID=experiments/round2.txt bash run_all.sh   # 141 runs: 5 folds + split+fine-tuning
+#   GRID=experiments/seed1.txt bash run_all.sh    # 120 runs: key methods again with seed 1
 #   AFTER=51723502 GRID=... bash run_all.sh       # start only after that job has ended
 # Defaults keep this project at about 40% of the group quota:
 #   MAXPAR=3 tasks at once x (CPUS=4, MEM=32gb, 1 GPU) = 12 CPUs, 96 GB, 3 GPUs.
