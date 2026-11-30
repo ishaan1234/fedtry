@@ -18,7 +18,6 @@ import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
 
-REG = ("WT", "TC", "ET")
 
 
 def holm(p: dict[str, float]) -> dict[str, float]:
@@ -45,34 +44,44 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="runs")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--dataset", default="", help="brats or hecktor; default: all")
     a = ap.parse_args()
     df = load(a.runs)
+    if "dataset" not in df:
+        df["dataset"] = "brats"
+    df["dataset"] = df["dataset"].fillna("brats")
+    if a.dataset:
+        df = df[df.dataset == a.dataset]
+        if df.empty:
+            raise SystemExit(f"no runs for dataset {a.dataset}")
+    REG = [c[5:] for c in df.columns if c.startswith("dice_") and c != "dice_mean"
+           and df[c].notna().any()]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "all_cases.csv", index=False)
     key = ["case", "fold", "seed"]
 
-    site = (df.groupby(["het", "method", "site"])
+    site = (df.groupby(["dataset", "het", "method", "site"])
               .agg(n_test=("case", "size"), n_train=("n_train_site", "first"),
                    modalities=("modalities", "first"), dice=("dice_mean", "mean"))
               .reset_index())
     site.to_csv(out / "per_site.csv", index=False)
 
     lines = ["# Results", "",
-             f"{df.groupby(['het', 'method']).ngroups} method x setting cells, "
-             f"{len(df)} test predictions. Dice is the mean over WT, TC and ET unless named. "
+             f"{df.groupby(['dataset', 'het', 'method']).ngroups} method x setting cells, "
+             f"{len(df)} test predictions. Dice is the mean over {', '.join(REG)} unless named. "
              "HD95 is in mm. p is a paired two-sided Wilcoxon test on per-case mean Dice "
              "against the reference, Holm-corrected within each setting.", ""]
     best_rows = []
-    for het, g in df.groupby("het"):
+    for (dset, het), g in df.groupby(["dataset", "het"]):
         methods = sorted(g["method"].unique())
         ref = "fedavg+ft" if "fedavg+ft" in methods else ("fedavg" if "fedavg" in methods else methods[0])
         r = g[g.method == ref].set_index(key)
-        rs = site[(site.het == het) & (site.method == ref)].set_index("site")["dice"]
+        rs = site[(site.dataset == dset) & (site.het == het) & (site.method == ref)].set_index("site")["dice"]
         rows, pvals = [], {}
         for m in methods:
             x = g[g.method == m]
-            xs = site[(site.het == het) & (site.method == m)].set_index("site")["dice"]
+            xs = site[(site.dataset == dset) & (site.het == het) & (site.method == m)].set_index("site")["dice"]
             paired = x.set_index(key)[["dice_mean"]].join(r[["dice_mean"]], rsuffix="_ref", how="inner")
             diff = paired["dice_mean"] - paired["dice_mean_ref"]
             p = np.nan
@@ -84,7 +93,7 @@ def main():
                 method=m, cases=len(x),
                 dice=x["dice_mean"].mean(),
                 **{f"dice_{k}": x[f"dice_{k}"].mean() for k in REG},
-                hd95=np.nanmean(x[[f"hd95_{k}" for k in REG]].to_numpy()) if f"hd95_WT" in x else np.nan,
+                hd95=np.nanmean(x[[f"hd95_{k}" for k in REG]].to_numpy()),
                 site_mean=xs.mean(), worst_site=xs.min(),
                 delta=diff.mean() if len(paired) else np.nan,
                 better=int((xs[common] > rs[common]).sum()),
@@ -93,19 +102,21 @@ def main():
         t = pd.DataFrame(rows)
         t["p_holm"] = t["method"].map(adj)
         t = t.sort_values("dice", ascending=False)
-        t.to_csv(out / f"table_{het}.csv", index=False)
-        best_rows.append(dict(het=het, best=t.iloc[0]["method"], dice=t.iloc[0]["dice"], ref=ref))
+        prefix = "" if dset == "brats" else f"{dset}_"
+        t.to_csv(out / f"table_{prefix}{het}.csv", index=False)
+        best_rows.append(dict(het=f"{dset} / {het}", best=t.iloc[0]["method"], dice=t.iloc[0]["dice"], ref=ref))
 
-        lines += [f"## {het}", "", f"Reference: `{ref}`.", "",
-                  "| Method | Cases | Dice | WT | TC | ET | HD95 | Site mean | Worst site "
+        lines += [f"## {dset} / {het}", "", f"Reference: `{ref}`.", "",
+                  "| Method | Cases | Dice | " + " | ".join(REG) + " | HD95 | Site mean | Worst site "
                   "| Δ vs ref | Sites better / worse | p (Holm) |",
-                  "| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |"]
+                  "| --- | --: | --: |" + " --: |" * len(REG) + " --: | --: | --: | --: | --: | --: |"]
         for _, x in t.iterrows():
             pv = "" if np.isnan(x.p_holm) else (f"{x.p_holm:.1e}" if x.p_holm < 1e-3 else f"{x.p_holm:.3f}")
             dl = "" if x.method == ref or np.isnan(x.delta) else f"{x.delta:+.4f}"
             bw = "" if x.method == ref else f"{x.better} / {x.worse} of {x.n_sites}"
-            lines.append(f"| `{x.method}` | {x.cases} | {x.dice:.4f} | {x.dice_WT:.4f} | {x.dice_TC:.4f} "
-                         f"| {x.dice_ET:.4f} | {x.hd95:.2f} | {x.site_mean:.4f} | {x.worst_site:.4f} "
+            regs = " | ".join(f"{x[f'dice_{k}']:.4f}" for k in REG)
+            lines.append(f"| `{x.method}` | {x.cases} | {x.dice:.4f} | {regs} "
+                         f"| {x.hd95:.2f} | {x.site_mean:.4f} | {x.worst_site:.4f} "
                          f"| {dl} | {bw} | {pv} |")
         lines.append("")
 

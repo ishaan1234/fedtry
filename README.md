@@ -122,6 +122,23 @@ cases per institution
  15 █▌   and 13 more institutions with 14 down to 4 cases
 ```
 
+### Second dataset: HECKTOR (head-and-neck PET/CT)
+
+To check that the findings are not specific to brain tumours, the same grid runs on
+[HECKTOR 2025](https://hecktor25.grand-challenge.org/): about 700 training cases from 8 centres,
+CT and PET in, primary tumour (GTVp) and lymph nodes (GTVn) out. Hospitals are the centres in
+the case IDs (`CHUM-001` → `CHUM`); in the missing-modality settings, half the hospitals hold
+both scans and the rest hold only CT or only PET.
+
+`scripts/prepare_hecktor.py` puts CT and PET on one 1 mm grid, crops a 200 × 200 × 310 mm
+head-and-neck box found from the CT alone, and reports in `label_report.csv` whether any tumour
+falls outside the box. Access needs registration and approval on the challenge site; unpack the
+training data under `data/hecktor/`, then:
+
+```bash
+DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh
+```
+
 ### The three experimental factors
 
 | Factor | Levels |

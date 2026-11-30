@@ -28,9 +28,10 @@ import torch
 from monai.losses import DiceLoss
 from torch.utils.data import DataLoader
 
-from .data import (MODALITIES, REGIONS, PatchDataset, RoundBatches, VolumeCache,
+from .data import (PatchDataset, RoundBatches, VolumeCache,
                    assign_modalities, augment, cap_training, channel_mask,
                    labels_to_regions, load_index, make_clients, split_folds)
+from .datasets import get as get_dataset
 from .evaluate import dice_scores, hd95_scores, predict_regions
 from .model import build_unet
 from .splits import all_splits
@@ -38,6 +39,7 @@ from .splits import all_splits
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--dataset", default="brats", choices=["brats", "hecktor"])
     ap.add_argument("--data_dir", required=True)
     ap.add_argument("--partition", required=True)
     ap.add_argument("--split", required=True, choices=sorted(all_splits()))
@@ -80,7 +82,8 @@ def run_name(a) -> str:
     m = a.split + (f"+ft{a.finetune_epochs}" if a.finetune_epochs else "")
     cap = f"__cap{a.client_cap}" if a.client_cap else ""
     tag = f"__{a.tag}" if a.tag else ""
-    return f"{a.het}__{m}{cap}__f{a.fold}__s{a.seed}{tag}"
+    ds = "" if a.dataset == "brats" else f"{a.dataset}__"
+    return f"{ds}{a.het}__{m}{cap}__f{a.fold}__s{a.seed}{tag}"
 
 
 def _append(path: Path, row: dict):
@@ -126,8 +129,10 @@ def main(argv=None):
     cap_training(splits, a.client_cap, seed=a.data_seed)
     splits = {k: s for k, s in splits.items() if s.train}
     names = list(splits)
-    mods = assign_modalities(names, a.het, seed=a.data_seed)
-    masks = {k: channel_mask(mods[k], dev) for k in names}
+    spec = get_dataset(a.dataset)
+    MODALITIES, REGIONS, nch = spec.channels, spec.regions, len(spec.channels)
+    mods = assign_modalities(names, a.het, seed=a.data_seed, n_channels=nch)
+    masks = {k: channel_mask(mods[k], dev, nch) for k in names}
     weights = {k: float(len(splits[k].train)) for k in names}
     split = all_splits()[a.split]
 
@@ -141,7 +146,7 @@ def main(argv=None):
           f"{sum(len(s.val) for s in splits.values())} val / "
           f"{sum(len(s.test) for s in splits.values())} test cases, device {dev}")
 
-    net = build_unet().to(dev)
+    net = build_unet(in_channels=nch, out_channels=len(REGIONS)).to(dev)
     pnames = [n for n, _ in net.named_parameters()]
     shared = sorted(split.shared_names(pnames))
     local = sorted(split.local_names(pnames))
@@ -192,7 +197,7 @@ def main(argv=None):
                 opt = torch.optim.SGD(net.parameters(), lr=lr, momentum=a.momentum,
                                       nesterov=a.momentum > 0, weight_decay=a.wd)
             x = x.to(dev, non_blocking=True).float()
-            y = labels_to_regions(y.to(dev, non_blocking=True)).float()
+            y = labels_to_regions(y.to(dev, non_blocking=True), a.dataset).float()
             x, y = augment(x, y)
             x = x * masks[k]
             opt.zero_grad(set_to_none=True)
@@ -215,10 +220,10 @@ def main(argv=None):
             touch()
             img, seg = cache.get(c)
             x = torch.from_numpy(img).to(dev).float()[None] * masks[k]
-            gt = labels_to_regions(torch.from_numpy(seg).to(dev)[None])[0]
+            gt = labels_to_regions(torch.from_numpy(seg).to(dev)[None], a.dataset)[0]
             pred = predict_regions(net, x, a.patch, overlap, amp)
             d = dice_scores(pred, gt)
-            h = hd95_scores(pred, gt) if with_hd else [float("nan")] * 3
+            h = hd95_scores(pred, gt) if with_hd else [float("nan")] * len(REGIONS)
             rows.append((c, d, h))
         return rows
 
@@ -326,7 +331,7 @@ def main(argv=None):
             continue
         m = {n: t.to(dev) for n, t in best[k].items()}
         for c, d, h in evaluate_cases(k, m, splits[k].test, a.test_overlap, not a.no_hd95):
-            row = dict(case=c, site=k, het=a.het, split=a.split,
+            row = dict(case=c, site=k, dataset=a.dataset, het=a.het, split=a.split,
                        method=a.split + ("+ft" if a.finetune_epochs else ""),
                        fold=a.fold, seed=a.seed, n_train_site=len(splits[k].train),
                        modalities="+".join(MODALITIES[i] for i in mods[k]),

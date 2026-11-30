@@ -98,8 +98,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", default="results/final/all_cases.csv")
     ap.add_argument("--out", default="results/final/figures")
+    ap.add_argument("--dataset", default="brats")
     a = ap.parse_args()
     df = pd.read_csv(a.cases)
+    if "dataset" in df:
+        df = df[df["dataset"].fillna("brats") == a.dataset]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     fig_head_vs_stem(df, out)

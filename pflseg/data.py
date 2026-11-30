@@ -17,21 +17,18 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-MODALITIES = ("t1", "t1ce", "t2", "flair")
-REGIONS = ("WT", "TC", "ET")
+from .datasets import get as get_dataset
+
+# BraTS defaults, kept for backward compatibility; other datasets go through datasets.py.
+MODALITIES = get_dataset("brats").channels
+REGIONS = get_dataset("brats").regions
 HETEROGENEITY = ("site", "modality", "site_modality")
 
 
 # ----------------------------------------------------------------- labels
-def labels_to_regions(lab: torch.Tensor) -> torch.Tensor:
-    """BraTS labels (B, D, H, W) -> nested regions (B, 3, D, H, W): WT, TC, ET.
-
-    WT = any tumour; TC = necrosis + enhancing; ET = enhancing (label 4, or 3).
-    """
-    wt = lab > 0
-    et = (lab == 4) | (lab == 3)
-    tc = (lab == 1) | et
-    return torch.stack([wt, tc, et], dim=1)
+def labels_to_regions(lab: torch.Tensor, dataset: str = "brats") -> torch.Tensor:
+    """Labels (B, D, H, W) -> region masks (B, R, D, H, W); see datasets.py."""
+    return get_dataset(dataset).to_regions(lab)
 
 
 # ----------------------------------------------------------------- index
@@ -54,7 +51,9 @@ def read_partition(partition_csv: str | Path, available) -> dict[str, list[str]]
         for r in csv.DictReader(f):
             cid = r["Subject_ID"].strip()
             if cid in available:
-                clients.setdefault(f"site{int(r['Partition_ID']):02d}", []).append(cid)
+                pid = r["Partition_ID"].strip()
+                name = f"site{int(pid):02d}" if pid.isdigit() else pid
+                clients.setdefault(name, []).append(cid)
     if not clients:
         raise RuntimeError("partition file matched no preprocessed cases")
     return {k: sorted(v) for k, v in sorted(clients.items())}
@@ -119,29 +118,31 @@ def cap_training(splits: dict[str, ClientSplit], cap: int, seed: int = 0) -> Non
             s.train = sorted(rng.choice(s.train, size=cap, replace=False).tolist())
 
 
-def assign_modalities(client_names, het: str, seed: int = 0) -> dict[str, tuple[int, ...]]:
+def assign_modalities(client_names, het: str, seed: int = 0,
+                      n_channels: int = 4) -> dict[str, tuple[int, ...]]:
     """Which MRI sequences each client holds.
 
-    With missing modalities, clients are ranked at random and hold 4, 3, 2, 1
-    sequences in turn, so each count covers about a quarter of the clients;
+    With missing modalities, clients are ranked at random and hold n, n-1, ..., 1
+    channels in turn (4, 3, 2, 1 for BraTS; 2, 1 for HECKTOR), so each count
+    covers an equal share of the clients;
     the subset of a given size is drawn at random. Fixed by ``seed`` so every
     split in the grid sees the same assignment.
     """
     names = list(client_names)
     if het == "site":
-        return {n: tuple(range(4)) for n in names}
+        return {n: tuple(range(n_channels)) for n in names}
     rng = np.random.default_rng(seed)
     order = rng.permutation(len(names))
     out = {}
     for rank, i in enumerate(order):
-        count = 4 - (rank % 4)
-        combos = list(itertools.combinations(range(4), count))
+        count = n_channels - (rank % n_channels)
+        combos = list(itertools.combinations(range(n_channels), count))
         out[names[i]] = combos[int(rng.integers(len(combos)))]
     return out
 
 
-def channel_mask(mods: tuple[int, ...], device) -> torch.Tensor:
-    m = torch.zeros(1, 4, 1, 1, 1, device=device)
+def channel_mask(mods: tuple[int, ...], device, n_channels: int = 4) -> torch.Tensor:
+    m = torch.zeros(1, n_channels, 1, 1, 1, device=device)
     m[:, list(mods)] = 1.0
     return m
 

@@ -25,5 +25,11 @@ source env/bin/activate
 GRID="${GRID:-experiments/pilot.txt}"
 ARGS=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$GRID")
 echo "task $SLURM_ARRAY_TASK_ID: $ARGS"
-python -m pflseg.train --data_dir data/fets2022_prep \
-  --partition partitions/fets2022/partitioning_1.csv --workers $(( ${SLURM_CPUS_PER_TASK:-4} - 1 )) --out runs $ARGS
+DATASET="${DATASET:-brats}"
+if [ "$DATASET" = "hecktor" ]; then
+  DATA=data/hecktor_prep; PART=data/hecktor_prep/partition.csv
+else
+  DATA=data/fets2022_prep; PART=partitions/fets2022/partitioning_1.csv
+fi
+python -m pflseg.train --dataset "$DATASET" --data_dir "$DATA" --partition "$PART" \
+  --workers $(( ${SLURM_CPUS_PER_TASK:-4} - 1 )) --out runs $ARGS
