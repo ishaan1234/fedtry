@@ -6,3 +6,4 @@ scipy
 pandas
 pytest
 synapseclient
+matplotlib
