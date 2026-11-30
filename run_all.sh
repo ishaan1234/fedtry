@@ -12,7 +12,7 @@
 #   AFTER=51723502 GRID=... bash run_all.sh       # start only after that job has ended
 #   PARTITION=hpg-turin GPU=l4:1 GRID=... bash run_all.sh   # another GPU type
 # Defaults keep this project at about 40% of the group quota:
-#   MAXPAR=3 tasks at once x (CPUS=4, MEM=32gb, 1 GPU) = 12 CPUs, 96 GB, 3 GPUs.
+#   MAXPAR=3 tasks at once x (CPUS=4, MEM=16gb, 1 GPU) = 12 CPUs, 48 GB, 3 GPUs.
 # When the training jobs finish:  python scripts/analyze.py
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -21,9 +21,10 @@ DATASET="${DATASET:-brats}"
 GRID="${GRID:-experiments/pilot.txt}"
 MAXPAR="${MAXPAR:-3}"
 CPUS="${CPUS:-4}"
-MEM="${MEM:-32gb}"
+MEM="${MEM:-16gb}"                     # below 40 GB, validation volumes are read from disk
 PARTITION="${PARTITION:-hpg-b200}"     # GPU partition, e.g. hpg-b200, hpg-turin
 GPU="${GPU:-b200:1}"                   # gres type:count, e.g. b200:1, l4:1
+QOS="${QOS:-}"                         # e.g. gaitor_club-b (burst: idle capacity, low priority, 4 days)
 N=$(grep -c . "$GRID")
 ARRAY="${ARRAY:-0-$((N - 1))}"
 dep=""
@@ -61,7 +62,7 @@ elif [ ! -f data/fets2022_prep/index.csv ]; then
 fi
 
 j=$(sbatch --parsable $dep --export=ALL,GRID="$GRID",DATASET="$DATASET" --array="$ARRAY"%"$MAXPAR" \
-  --cpus-per-task="$CPUS" --mem="$MEM" --partition="$PARTITION" --gres="gpu:$GPU" scripts/hpg_train.sbatch)
+  --cpus-per-task="$CPUS" --mem="$MEM" --partition="$PARTITION" --gres="gpu:$GPU" ${QOS:+--qos="$QOS"} scripts/hpg_train.sbatch)
 echo "training array $j: tasks $ARRAY of $N in $GRID, $MAXPAR at a time, $CPUS CPUs + $MEM + gpu:$GPU on $PARTITION each"
 if [ -n "${AFTER:-}" ]; then echo "waits for job $AFTER to end"; fi
 echo "watch:   squeue -u \$USER"

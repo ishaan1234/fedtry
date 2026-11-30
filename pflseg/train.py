@@ -28,7 +28,7 @@ import torch
 from monai.losses import DiceLoss
 from torch.utils.data import DataLoader
 
-from .data import (PatchDataset, RoundBatches, VolumeCache,
+from .data import (PatchDataset, RoundBatches, VolumeCache, cache_by_default,
                    assign_modalities, augment, cap_training, channel_mask,
                    labels_to_regions, load_index, make_clients, split_folds)
 from .datasets import get as get_dataset
@@ -69,6 +69,8 @@ def parse_args(argv=None):
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--amp", choices=["bf16", "off"], default="bf16")
     ap.add_argument("--no_hd95", action="store_true")
+    ap.add_argument("--cache", choices=["auto", "on", "off"], default="auto",
+                    help="keep validation/test volumes in RAM; auto = off under SLURM below 40 GB")
     ap.add_argument("--out", default="runs")
     ap.add_argument("--tag", default="")
     ap.add_argument("--device", default="auto")
@@ -162,7 +164,8 @@ def main(argv=None):
                         num_workers=a.workers, persistent_workers=a.workers > 0,
                         pin_memory=dev.type == "cuda",
                         prefetch_factor=4 if a.workers > 0 else None)
-    cache = VolumeCache(a.data_dir)
+    use_cache = {"on": True, "off": False}.get(a.cache, cache_by_default())
+    cache = VolumeCache(a.data_dir, enabled=use_cache)
     dice_loss = DiceLoss(sigmoid=True, smooth_nr=1.0, smooth_dr=1.0)
     bce = torch.nn.BCEWithLogitsLoss()
 

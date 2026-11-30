@@ -4,7 +4,7 @@
 #SBATCH --partition=hpg-b200
 #SBATCH --gres=gpu:b200:1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=32gb
+#SBATCH --mem=16gb
 #SBATCH --time=20:00:00
 #SBATCH --output=logs/%x-%A_%a.out
 # One array task = one line of the grid file (default experiments/pilot.txt).

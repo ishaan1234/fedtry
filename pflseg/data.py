@@ -156,17 +156,31 @@ def load_case(data_dir: str | Path, case_id: str, mmap: bool = False):
 
 
 class VolumeCache:
-    """Whole volumes for validation and testing, read once and kept in RAM."""
+    """Whole volumes for validation and testing.
 
-    def __init__(self, data_dir):
-        self.data_dir = data_dir
+    With ``enabled`` they are read once and kept in RAM (about 14 GB for FeTS);
+    otherwise each is read from disk when needed, so a job fits in less memory.
+    """
+
+    def __init__(self, data_dir, enabled: bool = True):
+        self.data_dir, self.enabled = data_dir, enabled
         self._c: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
     def get(self, case_id):
+        if not self.enabled:
+            img, seg = load_case(self.data_dir, case_id)
+            return np.ascontiguousarray(img), np.ascontiguousarray(seg)
         if case_id not in self._c:
             img, seg = load_case(self.data_dir, case_id)
             self._c[case_id] = (np.ascontiguousarray(img), np.ascontiguousarray(seg))
         return self._c[case_id]
+
+
+def cache_by_default() -> bool:
+    """Cache volumes unless running under SLURM with less than 40 GB of memory."""
+    import os
+    mb = os.environ.get("SLURM_MEM_PER_NODE")
+    return mb is None or int(mb) >= 40_000
 
 
 class PatchDataset(Dataset):
