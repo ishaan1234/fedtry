@@ -10,6 +10,7 @@
 #   DATASET=isles GRID=experiments/isles.txt bash run_all.sh     # ISLES 2022 under data/isles
 #   DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh # HECKTOR under data/hecktor
 #   AFTER=51723502 GRID=... bash run_all.sh       # start only after that job has ended
+#   AFTER=111:222 ...                             # after both jobs 111 and 222 have ended
 #   PARTITION=hpg-turin GPU=l4:1 GRID=... bash run_all.sh   # another GPU type
 # Defaults keep this project at about 40% of the group quota:
 #   MAXPAR=3 tasks at once x (CPUS=4, MEM=32gb, 1 GPU) = 12 CPUs, 96 GB, 3 GPUs.
@@ -27,16 +28,22 @@ GPU="${GPU:-b200:1}"                   # gres type:count, e.g. b200:1, l4:1
 QOS="${QOS:-}"                         # e.g. gaitor_club-b (burst: idle capacity, low priority, 4 days)
 N=$(grep -c . "$GRID")
 ARRAY="${ARRAY:-0-$((N - 1))}"
-dep=""
-[ -n "${AFTER:-}" ] && dep="--dependency=afterany:$AFTER"
+# AFTER: job ID(s), colon-separated, that everything below waits for (any end state).
+after_dep=""
+[ -n "${AFTER:-}" ] && after_dep="--dependency=afterany:$AFTER"
+dep="$after_dep"
 
 # Datasets other than BraTS: raw files must already be under data/<name>; preprocess once.
 prep_if_needed() {  # $1 prepared index, $2 raw folder, $3 file pattern, $4 prepare job, $5 hint
   if [ ! -f "$1" ]; then
     if [ -z "$(find "$2" -name "$3" -print -quit 2>/dev/null)" ]; then
-      echo "No $3 files under $2. $5" >&2; exit 1
+      if [ -z "${AFTER:-}" ]; then
+        echo "No $3 files under $2. $5" >&2; exit 1
+      fi
+      echo "No $3 files under $2 yet; assuming job(s) $AFTER will provide them."
     fi
-    j=$(sbatch --parsable "$4")
+    # Preprocessing waits for AFTER (e.g. a download job), training waits for preprocessing.
+    j=$(sbatch --parsable $after_dep "$4")
     echo "prepare job   $j"; dep="--dependency=afterok:$j"
   fi
 }
