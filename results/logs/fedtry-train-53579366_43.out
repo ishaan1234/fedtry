@@ -334,3 +334,4 @@ finetune site23: best epoch 0, val 0.8263 (start 0.8263)
   "dice_ET": 0.6964662294608767,
   "dice_mean": 0.7906795479296035
 }
+push_results: pushed (array task 43 ended)
