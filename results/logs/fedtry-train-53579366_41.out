@@ -1,0 +1,34 @@
+task 41: --split fedavg --finetune_epochs 30 --het site_modality --fold 1 --seed 1
+run site_modality__fedavg+ft30__f1__s1: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.2721 67s  eta 5.6h
+round 2/300 loss 0.7682 20s  eta 3.6h
+round 3/300 loss 0.5826 20s  eta 3.0h
+round 4/300 loss 0.5122 20s  eta 2.6h
+round 5/300 loss 0.4745 20s  eta 2.4h
+round 6/300 loss 0.4566 20s  eta 2.3h
+round 7/300 loss 0.4388 20s  eta 2.2h
+round 8/300 loss 0.4257 20s  eta 2.1h
+round 9/300 loss 0.4123 20s  eta 2.1h
+round 10/300 loss 0.4069 81s  eta 2.5h
+round 11/300 loss 0.3958 20s  eta 2.4h
+round 12/300 loss 0.3927 20s  eta 2.3h
+round 13/300 loss 0.3936 20s  eta 2.3h
+round 14/300 loss 0.3919 20s  eta 2.2h
+round 15/300 loss 0.3881 20s  eta 2.2h
+round 16/300 loss 0.3781 20s  eta 2.1h
+round 17/300 loss 0.3720 20s  eta 2.1h
+round 18/300 loss 0.3695 20s  eta 2.0h
+round 19/300 loss 0.3642 20s  eta 2.0h
+round 20/300 loss 0.3556 36s  eta 2.0h
+round 21/300 loss 0.3543 27s  eta 2.0h
+round 22/300 loss 0.3576 20s  eta 2.0h
+round 23/300 loss 0.3633 21s  eta 2.0h
+round 24/300 loss 0.3487 20s  eta 2.0h
+round 25/300 loss 0.3467 20s  eta 1.9h
+round 26/300 loss 0.3505 20s  eta 1.9h
+round 27/300 loss 0.3459 20s  eta 1.9h
+round 28/300 loss 0.3435 20s  eta 1.9h
+round 29/300 loss 0.3460 21s  eta 1.9h
+round 30/300 loss 0.3518 36s  eta 1.9h
+round 31/300 loss 0.3394 27s  eta 1.9h
