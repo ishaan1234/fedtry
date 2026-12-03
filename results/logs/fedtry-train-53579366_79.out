@@ -290,3 +290,47 @@ round 286/300 loss 0.1262 22s  eta 0.1h
 round 287/300 loss 0.1241 22s  eta 0.1h
 round 288/300 loss 0.1276 23s  eta 0.1h
 round 289/300 loss 0.1255 21s  eta 0.1h
+push_results: pushed (progress: array task 79)
+round 290/300 loss 0.1270 40s  eta 0.1h
+round 291/300 loss 0.1262 25s  eta 0.1h
+round 292/300 loss 0.1267 24s  eta 0.1h
+round 293/300 loss 0.1250 21s  eta 0.0h
+round 294/300 loss 0.1241 24s  eta 0.0h
+round 295/300 loss 0.1247 20s  eta 0.0h
+round 296/300 loss 0.1240 23s  eta 0.0h
+round 297/300 loss 0.1240 22s  eta 0.0h
+round 298/300 loss 0.1256 22s  eta 0.0h
+round 299/300 loss 0.1234 21s  eta 0.0h
+round 300/300 loss 0.1247 39s  eta 0.0h
+finetune site01: best epoch 6, val 0.9176 (start 0.9173)
+finetune site02: best epoch 29, val 0.9076 (start 0.9064)
+finetune site03: best epoch 4, val 0.8759 (start 0.8569)
+finetune site04: best epoch 1, val 0.8620 (start 0.8618)
+finetune site05: best epoch 30, val 0.8664 (start 0.8532)
+finetune site06: best epoch 0, val 0.9128 (start 0.9128)
+finetune site07: best epoch 0, val 0.8887 (start 0.8887)
+finetune site08: best epoch 0, val 0.6224 (start 0.6224)
+finetune site09: best epoch 0, val 0.7834 (start 0.7834)
+finetune site10: best epoch 25, val 0.9183 (start 0.9160)
+finetune site11: best epoch 3, val 0.8496 (start 0.8494)
+finetune site12: best epoch 18, val 0.5579 (start 0.5528)
+finetune site13: best epoch 3, val 0.6628 (start 0.6519)
+finetune site14: best epoch 0, val 0.8113 (start 0.8113)
+finetune site15: best epoch 29, val 0.5683 (start 0.5613)
+finetune site16: best epoch 0, val 0.9513 (start 0.9513)
+finetune site17: best epoch 0, val 0.8935 (start 0.8935)
+finetune site18: best epoch 26, val 0.9125 (start 0.9107)
+finetune site19: best epoch 30, val 0.9701 (start 0.9659)
+finetune site20: best epoch 0, val 0.9316 (start 0.9316)
+finetune site21: best epoch 0, val 0.9432 (start 0.9432)
+finetune site22: best epoch 0, val 0.9470 (start 0.9470)
+finetune site23: best epoch 28, val 0.8869 (start 0.8862)
+{
+  "run_name": "site__out_local_1+ft30__f3__s1",
+  "n_test_cases": 246,
+  "hours": 2.41,
+  "dice_WT": 0.9227116322374527,
+  "dice_TC": 0.8958814456736377,
+  "dice_ET": 0.850710537238411,
+  "dice_mean": 0.8897678717165006
+}
