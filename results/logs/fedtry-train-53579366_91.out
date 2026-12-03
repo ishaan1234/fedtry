@@ -1,0 +1,30 @@
+task 91: --split norm_local --finetune_epochs 30 --het site_modality --fold 3 --seed 1
+run site_modality__norm_local+ft30__f3__s1: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+split norm_local: 24 shared tensors, 36 local tensors
+round 1/300 loss 1.2794 72s  eta 6.0h
+round 2/300 loss 0.7846 20s  eta 3.8h
+round 3/300 loss 0.6089 20s  eta 3.1h
+round 4/300 loss 0.5373 20s  eta 2.7h
+round 5/300 loss 0.4956 20s  eta 2.5h
+round 6/300 loss 0.4791 20s  eta 2.4h
+round 7/300 loss 0.4618 20s  eta 2.3h
+round 8/300 loss 0.4528 20s  eta 2.2h
+round 9/300 loss 0.4378 20s  eta 2.1h
+round 10/300 loss 0.4317 131s  eta 2.9h
+round 11/300 loss 0.4305 20s  eta 2.8h
+round 12/300 loss 0.4159 20s  eta 2.7h
+round 13/300 loss 0.4121 20s  eta 2.6h
+round 14/300 loss 0.4101 21s  eta 2.5h
+round 15/300 loss 0.3913 20s  eta 2.5h
+round 16/300 loss 0.3906 20s  eta 2.4h
+round 17/300 loss 0.3895 20s  eta 2.4h
+round 18/300 loss 0.3898 21s  eta 2.3h
+round 19/300 loss 0.3845 21s  eta 2.3h
+round 20/300 loss 0.3725 38s  eta 2.3h
+round 21/300 loss 0.3719 25s  eta 2.3h
+round 22/300 loss 0.3711 24s  eta 2.2h
+round 23/300 loss 0.3676 21s  eta 2.2h
+round 24/300 loss 0.3694 20s  eta 2.2h
+round 25/300 loss 0.3680 20s  eta 2.1h
+round 26/300 loss 0.3647 22s  eta 2.1h
+round 27/300 loss 0.3578 21s  eta 2.1h
