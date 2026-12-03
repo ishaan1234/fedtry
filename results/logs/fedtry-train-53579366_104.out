@@ -1,0 +1,1 @@
+task 104: --split fedavg --het modality --fold 4 --seed 1
