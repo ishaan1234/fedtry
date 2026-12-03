@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/blue/gaitor_club/guptaishaan/fedtry/scripts/prepare_kits.py", line 23, in <module>
+    import SimpleITK as sitk
+ModuleNotFoundError: No module named 'SimpleITK'

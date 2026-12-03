@@ -2,3 +2,4 @@ Traceback (most recent call last):
   File "/blue/gaitor_club/guptaishaan/fedtry/scripts/prepare_isles.py", line 34, in <module>
     import SimpleITK as sitk
 ModuleNotFoundError: No module named 'SimpleITK'
+push_results: pushed (fedtry-prep-isles 53582042 ended)
