@@ -1,1 +1,13 @@
 task 104: --split fedavg --het modality --fold 4 --seed 1
+run modality__fedavg__f4__s1: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.2725 68s  eta 5.7h
+round 2/300 loss 0.7747 20s  eta 3.7h
+round 3/300 loss 0.5846 20s  eta 3.0h
+round 4/300 loss 0.5064 20s  eta 2.7h
+round 5/300 loss 0.4741 20s  eta 2.5h
+round 6/300 loss 0.4492 20s  eta 2.3h
+round 7/300 loss 0.4345 20s  eta 2.2h
+round 8/300 loss 0.4237 20s  eta 2.1h
+round 9/300 loss 0.4090 20s  eta 2.1h
+round 10/300 loss 0.4004 116s  eta 2.8h
