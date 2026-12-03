@@ -310,3 +310,9 @@ round 300/300 loss 0.2275 36s  eta 0.0h
   "dice_ET": 0.6861455422087165,
   "dice_mean": 0.7880383323698176
 }
+Connection to github.com closed by remote host.
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+push_results: pushed (array task 118 ended)
