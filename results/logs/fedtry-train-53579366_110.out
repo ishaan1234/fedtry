@@ -1,0 +1,1 @@
+task 110: --split out_local_1 --het modality --fold 4 --seed 1
