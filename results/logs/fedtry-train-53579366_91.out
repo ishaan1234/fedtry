@@ -302,3 +302,35 @@ round 298/300 loss 0.2057 22s  eta 0.0h
 push_results: pushed (progress: array task 91)
 round 299/300 loss 0.2031 23s  eta 0.0h
 round 300/300 loss 0.2033 40s  eta 0.0h
+finetune site01: best epoch 26, val 0.9147 (start 0.9143)
+finetune site02: best epoch 30, val 0.8664 (start 0.8146)
+finetune site03: best epoch 29, val 0.7130 (start 0.7098)
+finetune site04: best epoch 3, val 0.7187 (start 0.7177)
+finetune site05: best epoch 30, val 0.8592 (start 0.8528)
+finetune site06: best epoch 29, val 0.9098 (start 0.9090)
+finetune site07: best epoch 2, val 0.7685 (start 0.7642)
+finetune site08: best epoch 0, val 0.6836 (start 0.6836)
+finetune site09: best epoch 0, val 0.1975 (start 0.1975)
+finetune site10: best epoch 8, val 0.9138 (start 0.9126)
+finetune site11: best epoch 30, val 0.4872 (start 0.4571)
+finetune site12: best epoch 0, val 0.5333 (start 0.5333)
+finetune site13: best epoch 29, val 0.6184 (start 0.6010)
+finetune site14: best epoch 30, val 0.7015 (start 0.6756)
+finetune site15: best epoch 13, val 0.5176 (start 0.5085)
+finetune site16: best epoch 28, val 0.7600 (start 0.7085)
+finetune site17: best epoch 3, val 0.8408 (start 0.8339)
+finetune site18: best epoch 3, val 0.7519 (start 0.7502)
+finetune site19: best epoch 28, val 0.9621 (start 0.9585)
+finetune site20: best epoch 14, val 0.9189 (start 0.9182)
+finetune site21: best epoch 3, val 0.8223 (start 0.8214)
+finetune site22: best epoch 0, val 0.8211 (start 0.8211)
+finetune site23: best epoch 28, val 0.8612 (start 0.8495)
+{
+  "run_name": "site_modality__norm_local+ft30__f3__s1",
+  "n_test_cases": 246,
+  "hours": 2.34,
+  "dice_WT": 0.9008966788874017,
+  "dice_TC": 0.7955198712298487,
+  "dice_ET": 0.7033452514301002,
+  "dice_mean": 0.7999206005157836
+}
