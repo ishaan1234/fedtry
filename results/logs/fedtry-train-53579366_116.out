@@ -1,0 +1,4 @@
+task 116: --split in_local_1 --het site_modality --fold 4 --seed 1
+run site_modality__in_local_1__f4__s1: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.2740 61s  eta 5.0h
