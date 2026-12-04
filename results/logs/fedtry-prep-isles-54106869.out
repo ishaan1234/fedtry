@@ -7,3 +7,4 @@
 FLAIR covers the DWI brain: median 0.964; below 90%: 5 ['sub-strokecase0007', 'sub-strokecase0046', 'sub-strokecase0131', 'sub-strokecase0162', 'sub-strokecase0164']
 lesion volume after / before resampling: median 0.984
 done
+push_results: pushed (fedtry-prep-isles 54106869 ended)

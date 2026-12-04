@@ -1,2 +1,9 @@
 96 of 96 partition cases found under data/kits19/data
   20/96
+  40/96
+  60/96
+  80/96
+  96/96
+kidney_ratio (label volume after / before): median 1.000; below 0.9: 0 []
+tumour_ratio (label volume after / before): median 0.999; below 0.9: 0 []
+done
