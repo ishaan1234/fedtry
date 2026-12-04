@@ -1,1 +1,3 @@
 task 20: --split decoder_local --het site_modality --fold 0
+run isles__site_modality__decoder_local__f0__s0: 4 sites, 158 train / 40 val / 51 test cases, device cuda
+split decoder_local: 30 shared tensors, 30 local tensors
