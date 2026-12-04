@@ -279,3 +279,32 @@ round 275/300 loss 0.2028 4s  eta 0.0h
 round 276/300 loss 0.1981 4s  eta 0.0h
 round 277/300 loss 0.1992 4s  eta 0.0h
 round 278/300 loss 0.2010 4s  eta 0.0h
+round 279/300 loss 0.2042 4s  eta 0.0h
+round 280/300 loss 0.2000 6s  eta 0.0h
+round 281/300 loss 0.1980 4s  eta 0.0h
+round 282/300 loss 0.1994 4s  eta 0.0h
+round 283/300 loss 0.2002 4s  eta 0.0h
+round 284/300 loss 0.2016 4s  eta 0.0h
+round 285/300 loss 0.2024 4s  eta 0.0h
+round 286/300 loss 0.2057 4s  eta 0.0h
+round 287/300 loss 0.2035 4s  eta 0.0h
+round 288/300 loss 0.2012 4s  eta 0.0h
+round 289/300 loss 0.2026 4s  eta 0.0h
+round 290/300 loss 0.1976 6s  eta 0.0h
+round 291/300 loss 0.1973 4s  eta 0.0h
+round 292/300 loss 0.1969 4s  eta 0.0h
+round 293/300 loss 0.2042 4s  eta 0.0h
+round 294/300 loss 0.2042 4s  eta 0.0h
+round 295/300 loss 0.1987 4s  eta 0.0h
+round 296/300 loss 0.1997 4s  eta 0.0h
+round 297/300 loss 0.1992 4s  eta 0.0h
+round 298/300 loss 0.2017 4s  eta 0.0h
+round 299/300 loss 0.1994 4s  eta 0.0h
+round 300/300 loss 0.1985 6s  eta 0.0h
+{
+  "run_name": "isles__modality__encoder_local__f2__s0",
+  "n_test_cases": 50,
+  "hours": 0.37,
+  "dice_Lesion": 0.6223244942600076,
+  "dice_mean": 0.6223244942600076
+}
