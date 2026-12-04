@@ -1,3 +1,6 @@
 task 75: --split encoder_local --het modality --fold 3
 run isles__modality__encoder_local__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 split encoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.4037 37s  eta 3.1h
+round 2/300 loss 1.0960 4s  eta 1.7h
+round 3/300 loss 1.0191 4s  eta 1.3h
