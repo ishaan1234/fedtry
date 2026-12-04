@@ -1,1 +1,3 @@
 task 56: --split fedavg --het site_modality --fold 2
+run isles__site_modality__fedavg__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors

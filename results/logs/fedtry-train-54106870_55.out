@@ -1,3 +1,5 @@
 task 55: --split decoder_local --het modality --fold 2
 run isles__modality__decoder_local__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.4042 46s  eta 3.8h
+round 2/300 loss 1.1410 4s  eta 2.1h
