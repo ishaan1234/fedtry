@@ -1,0 +1,6 @@
+task 100: --split norm_local --het site_modality --fold 4
+run isles__site_modality__norm_local__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
+split norm_local: 24 shared tensors, 36 local tensors
+round 1/300 loss 1.4049 45s  eta 3.7h
+round 2/300 loss 1.1057 4s  eta 2.0h
+round 3/300 loss 1.0315 4s  eta 1.5h

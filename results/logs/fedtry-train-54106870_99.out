@@ -1,3 +1,15 @@
 task 99: --split local --het site_modality --fold 4
 run isles__site_modality__local__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
 split local: 0 shared tensors, 60 local tensors
+round 1/300 loss 1.4049 40s  eta 3.3h
+round 2/300 loss 1.1448 4s  eta 1.8h
+round 3/300 loss 1.0773 4s  eta 1.3h
+round 4/300 loss 1.0315 4s  eta 1.1h
+round 5/300 loss 0.9881 4s  eta 0.9h
+round 6/300 loss 0.9411 4s  eta 0.8h
+round 7/300 loss 0.8927 4s  eta 0.8h
+round 8/300 loss 0.8450 4s  eta 0.7h
+round 9/300 loss 0.7965 4s  eta 0.7h
+round 10/300 loss 0.7579 7s  eta 0.6h
+round 11/300 loss 0.7308 4s  eta 0.6h
+round 12/300 loss 0.6973 4s  eta 0.6h

@@ -289,3 +289,22 @@ round 285/300 loss 0.2196 4s  eta 0.0h
 round 286/300 loss 0.2136 4s  eta 0.0h
 round 287/300 loss 0.2175 4s  eta 0.0h
 round 288/300 loss 0.2179 4s  eta 0.0h
+round 289/300 loss 0.2176 4s  eta 0.0h
+round 290/300 loss 0.2164 6s  eta 0.0h
+round 291/300 loss 0.2148 4s  eta 0.0h
+round 292/300 loss 0.2194 4s  eta 0.0h
+round 293/300 loss 0.2113 4s  eta 0.0h
+round 294/300 loss 0.2175 4s  eta 0.0h
+round 295/300 loss 0.2153 4s  eta 0.0h
+round 296/300 loss 0.2165 4s  eta 0.0h
+round 297/300 loss 0.2131 4s  eta 0.0h
+round 298/300 loss 0.2155 4s  eta 0.0h
+round 299/300 loss 0.2153 4s  eta 0.0h
+round 300/300 loss 0.2144 6s  eta 0.0h
+{
+  "run_name": "isles__modality__norm_local__f4__s0",
+  "n_test_cases": 48,
+  "hours": 0.37,
+  "dice_Lesion": 0.6700176590685567,
+  "dice_mean": 0.6700176590685567
+}
