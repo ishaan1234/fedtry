@@ -1,0 +1,3 @@
+task 6: --split decoder_local --het site --fold 0
+run kits__site__decoder_local__f0__s0: 6 sites, 59 train / 15 val / 22 test cases, device cuda
+split decoder_local: 30 shared tensors, 30 local tensors
