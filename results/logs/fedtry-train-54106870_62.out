@@ -1,1 +1,16 @@
 task 62: --split decoder_local --het site_modality --fold 2
+run isles__site_modality__decoder_local__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.4067 45s  eta 3.8h
+round 2/300 loss 1.1429 4s  eta 2.0h
+round 3/300 loss 1.0764 4s  eta 1.5h
+round 4/300 loss 1.0290 4s  eta 1.2h
+round 5/300 loss 0.9901 4s  eta 1.0h
+round 6/300 loss 0.9494 4s  eta 0.9h
+round 7/300 loss 0.9063 4s  eta 0.8h
+round 8/300 loss 0.8655 4s  eta 0.8h
+round 9/300 loss 0.8203 4s  eta 0.7h
+round 10/300 loss 0.7826 7s  eta 0.7h
+round 11/300 loss 0.7548 4s  eta 0.7h
+round 12/300 loss 0.7251 4s  eta 0.6h
+round 13/300 loss 0.7217 4s  eta 0.6h
