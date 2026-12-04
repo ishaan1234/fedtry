@@ -1,0 +1,12 @@
+task 85: --split local --het site --fold 4
+run isles__site__local__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
+split local: 0 shared tensors, 60 local tensors
+round 1/300 loss 1.4040 44s  eta 3.6h
+round 2/300 loss 1.1448 4s  eta 2.0h
+round 3/300 loss 1.0766 4s  eta 1.4h
+round 4/300 loss 1.0301 4s  eta 1.1h
+round 5/300 loss 0.9852 4s  eta 1.0h
+round 6/300 loss 0.9362 4s  eta 0.9h
+round 7/300 loss 0.8852 4s  eta 0.8h
+round 8/300 loss 0.8372 4s  eta 0.7h
+round 9/300 loss 0.7845 4s  eta 0.7h

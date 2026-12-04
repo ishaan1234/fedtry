@@ -1,1 +1,19 @@
 task 84: --split fedavg --het site --fold 4
+run isles__site__fedavg__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.4040 41s  eta 3.4h
+round 2/300 loss 1.1015 4s  eta 1.9h
+round 3/300 loss 1.0260 4s  eta 1.4h
+round 4/300 loss 0.9781 4s  eta 1.1h
+round 5/300 loss 0.9320 4s  eta 0.9h
+round 6/300 loss 0.8840 4s  eta 0.8h
+round 7/300 loss 0.8326 4s  eta 0.8h
+round 8/300 loss 0.7818 4s  eta 0.7h
+round 9/300 loss 0.7322 4s  eta 0.7h
+round 10/300 loss 0.6914 7s  eta 0.7h
+round 11/300 loss 0.6617 4s  eta 0.6h
+round 12/300 loss 0.6330 4s  eta 0.6h
+round 13/300 loss 0.5901 4s  eta 0.6h
+round 14/300 loss 0.5576 4s  eta 0.6h
+round 15/300 loss 0.5470 4s  eta 0.5h
+round 16/300 loss 0.5276 4s  eta 0.5h
