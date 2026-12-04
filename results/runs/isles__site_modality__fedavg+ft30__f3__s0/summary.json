@@ -1,0 +1,7 @@
+{
+  "run_name": "isles__site_modality__fedavg+ft30__f3__s0",
+  "n_test_cases": 50,
+  "hours": 0.41,
+  "dice_Lesion": 0.6820847658134817,
+  "dice_mean": 0.6820847658134817
+}
