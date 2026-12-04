@@ -300,3 +300,11 @@ round 296/300 loss 0.2233 4s  eta 0.0h
 round 297/300 loss 0.2232 4s  eta 0.0h
 round 298/300 loss 0.2098 4s  eta 0.0h
 round 299/300 loss 0.2136 4s  eta 0.0h
+round 300/300 loss 0.2280 6s  eta 0.0h
+{
+  "run_name": "isles__site__fedavg__f2__s0",
+  "n_test_cases": 50,
+  "hours": 0.37,
+  "dice_Lesion": 0.6665839890875752,
+  "dice_mean": 0.6665839890875752
+}
