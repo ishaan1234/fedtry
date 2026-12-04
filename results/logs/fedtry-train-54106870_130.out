@@ -8,3 +8,7 @@ round 4/300 loss 0.9800 4s  eta 1.2h
 round 5/300 loss 0.9385 4s  eta 1.0h
 round 6/300 loss 0.8952 4s  eta 0.9h
 round 7/300 loss 0.8527 4s  eta 0.8h
+round 8/300 loss 0.8059 4s  eta 0.7h
+round 9/300 loss 0.7550 4s  eta 0.7h
+round 10/300 loss 0.7160 6s  eta 0.7h
+round 11/300 loss 0.6739 4s  eta 0.6h
