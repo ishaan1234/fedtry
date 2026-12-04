@@ -1,0 +1,7 @@
+{
+  "run_name": "isles__modality__fedavg__f4__s0",
+  "n_test_cases": 48,
+  "hours": 0.37,
+  "dice_Lesion": 0.6679458767785009,
+  "dice_mean": 0.6679458767785009
+}
