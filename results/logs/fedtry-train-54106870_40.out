@@ -1,0 +1,1 @@
+task 40: --split encoder_local --het site_modality --fold 1
