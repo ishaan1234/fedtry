@@ -228,3 +228,87 @@ round 224/300 loss 0.2607 4s  eta 0.1h
 round 225/300 loss 0.2601 4s  eta 0.1h
 round 226/300 loss 0.2593 4s  eta 0.1h
 round 227/300 loss 0.2646 4s  eta 0.1h
+round 228/300 loss 0.2636 4s  eta 0.1h
+round 229/300 loss 0.2607 4s  eta 0.1h
+round 230/300 loss 0.2621 6s  eta 0.1h
+round 231/300 loss 0.2572 4s  eta 0.1h
+round 232/300 loss 0.2574 4s  eta 0.1h
+round 233/300 loss 0.2567 4s  eta 0.1h
+round 234/300 loss 0.2606 4s  eta 0.1h
+round 235/300 loss 0.2566 4s  eta 0.1h
+round 236/300 loss 0.2527 4s  eta 0.1h
+round 237/300 loss 0.2660 4s  eta 0.1h
+round 238/300 loss 0.2622 4s  eta 0.1h
+round 239/300 loss 0.2629 4s  eta 0.1h
+round 240/300 loss 0.2534 6s  eta 0.1h
+round 241/300 loss 0.2551 4s  eta 0.1h
+round 242/300 loss 0.2525 4s  eta 0.1h
+round 243/300 loss 0.2593 4s  eta 0.1h
+round 244/300 loss 0.2528 4s  eta 0.1h
+round 245/300 loss 0.2539 4s  eta 0.1h
+round 246/300 loss 0.2586 4s  eta 0.1h
+round 247/300 loss 0.2497 4s  eta 0.1h
+round 248/300 loss 0.2562 4s  eta 0.1h
+round 249/300 loss 0.2554 4s  eta 0.1h
+round 250/300 loss 0.2537 6s  eta 0.1h
+round 251/300 loss 0.2612 4s  eta 0.1h
+round 252/300 loss 0.2522 4s  eta 0.1h
+round 253/300 loss 0.2572 4s  eta 0.1h
+round 254/300 loss 0.2524 4s  eta 0.1h
+round 255/300 loss 0.2532 4s  eta 0.1h
+round 256/300 loss 0.2549 4s  eta 0.1h
+round 257/300 loss 0.2518 4s  eta 0.1h
+round 258/300 loss 0.2485 4s  eta 0.1h
+round 259/300 loss 0.2633 4s  eta 0.1h
+round 260/300 loss 0.2534 6s  eta 0.0h
+round 261/300 loss 0.2524 4s  eta 0.0h
+round 262/300 loss 0.2491 4s  eta 0.0h
+round 263/300 loss 0.2487 4s  eta 0.0h
+round 264/300 loss 0.2508 4s  eta 0.0h
+round 265/300 loss 0.2464 4s  eta 0.0h
+round 266/300 loss 0.2558 4s  eta 0.0h
+round 267/300 loss 0.2473 4s  eta 0.0h
+round 268/300 loss 0.2466 4s  eta 0.0h
+round 269/300 loss 0.2448 4s  eta 0.0h
+round 270/300 loss 0.2464 6s  eta 0.0h
+round 271/300 loss 0.2506 4s  eta 0.0h
+round 272/300 loss 0.2488 4s  eta 0.0h
+round 273/300 loss 0.2522 4s  eta 0.0h
+round 274/300 loss 0.2473 4s  eta 0.0h
+round 275/300 loss 0.2449 4s  eta 0.0h
+round 276/300 loss 0.2472 4s  eta 0.0h
+round 277/300 loss 0.2499 4s  eta 0.0h
+round 278/300 loss 0.2461 4s  eta 0.0h
+round 279/300 loss 0.2536 4s  eta 0.0h
+round 280/300 loss 0.2489 6s  eta 0.0h
+round 281/300 loss 0.2483 4s  eta 0.0h
+round 282/300 loss 0.2506 4s  eta 0.0h
+round 283/300 loss 0.2464 4s  eta 0.0h
+round 284/300 loss 0.2441 4s  eta 0.0h
+round 285/300 loss 0.2449 4s  eta 0.0h
+round 286/300 loss 0.2466 4s  eta 0.0h
+round 287/300 loss 0.2529 4s  eta 0.0h
+round 288/300 loss 0.2485 4s  eta 0.0h
+round 289/300 loss 0.2442 4s  eta 0.0h
+round 290/300 loss 0.2409 6s  eta 0.0h
+round 291/300 loss 0.2473 4s  eta 0.0h
+round 292/300 loss 0.2448 4s  eta 0.0h
+round 293/300 loss 0.2463 4s  eta 0.0h
+round 294/300 loss 0.2456 4s  eta 0.0h
+round 295/300 loss 0.2436 4s  eta 0.0h
+round 296/300 loss 0.2392 4s  eta 0.0h
+round 297/300 loss 0.2444 4s  eta 0.0h
+round 298/300 loss 0.2460 4s  eta 0.0h
+round 299/300 loss 0.2424 4s  eta 0.0h
+round 300/300 loss 0.2412 6s  eta 0.0h
+finetune PhilipsMedicalSystems3T: best epoch 0, val 0.7060 (start 0.7060)
+finetune SIEMENS3T: best epoch 2, val 0.7737 (start 0.7725)
+finetune unknown3T: best epoch 26, val 0.3915 (start 0.2776)
+finetune unknownnT: best epoch 1, val 0.7203 (start 0.7199)
+{
+  "run_name": "isles__modality__out_local_1+ft30__f2__s0",
+  "n_test_cases": 50,
+  "hours": 0.42,
+  "dice_Lesion": 0.6595827098689999,
+  "dice_mean": 0.6595827098689999
+}
