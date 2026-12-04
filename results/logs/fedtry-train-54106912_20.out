@@ -1,0 +1,24 @@
+task 20: --split decoder_local --het site --fold 2
+run kits__site__decoder_local__f2__s0: 6 sites, 62 train / 16 val / 18 test cases, device cuda
+split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.7022 45s  eta 3.7h
+round 2/300 loss 1.6179 2s  eta 1.9h
+round 3/300 loss 1.5535 2s  eta 1.3h
+round 4/300 loss 1.5075 2s  eta 1.0h
+round 5/300 loss 1.4674 2s  eta 0.8h
+round 6/300 loss 1.4304 2s  eta 0.7h
+round 7/300 loss 1.4004 2s  eta 0.6h
+round 8/300 loss 1.3677 2s  eta 0.6h
+round 9/300 loss 1.3462 2s  eta 0.5h
+round 10/300 loss 1.3230 7s  eta 0.5h
+round 11/300 loss 1.3042 2s  eta 0.5h
+round 12/300 loss 1.2903 2s  eta 0.5h
+round 13/300 loss 1.2730 2s  eta 0.4h
+round 14/300 loss 1.2592 2s  eta 0.4h
+round 15/300 loss 1.2471 2s  eta 0.4h
+round 16/300 loss 1.2278 2s  eta 0.4h
+round 17/300 loss 1.2191 2s  eta 0.4h
+round 18/300 loss 1.2132 2s  eta 0.3h
+round 19/300 loss 1.2041 2s  eta 0.3h
+round 20/300 loss 1.1985 6s  eta 0.3h
+round 21/300 loss 1.1868 2s  eta 0.3h

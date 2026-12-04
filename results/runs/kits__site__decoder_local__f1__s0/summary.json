@@ -1,0 +1,8 @@
+{
+  "run_name": "kits__site__decoder_local__f1__s0",
+  "n_test_cases": 21,
+  "hours": 0.2,
+  "dice_Kidney": 0.49365861039776326,
+  "dice_Tumor": 0.0018789315453219704,
+  "dice_mean": 0.24776877097154268
+}
