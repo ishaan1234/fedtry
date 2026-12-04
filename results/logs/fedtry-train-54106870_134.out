@@ -1,0 +1,30 @@
+task 134: --split norm_local --finetune_epochs 30 --het modality --fold 2
+run isles__modality__norm_local+ft30__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split norm_local: 24 shared tensors, 36 local tensors
+round 1/300 loss 1.4042 37s  eta 3.1h
+round 2/300 loss 1.1020 4s  eta 1.7h
+round 3/300 loss 1.0295 4s  eta 1.2h
+round 4/300 loss 0.9819 4s  eta 1.0h
+round 5/300 loss 0.9391 4s  eta 0.9h
+round 6/300 loss 0.8994 4s  eta 0.8h
+round 7/300 loss 0.8603 4s  eta 0.7h
+round 8/300 loss 0.8273 4s  eta 0.7h
+round 9/300 loss 0.7819 4s  eta 0.6h
+round 10/300 loss 0.7623 6s  eta 0.6h
+round 11/300 loss 0.7290 4s  eta 0.6h
+round 12/300 loss 0.7258 4s  eta 0.6h
+round 13/300 loss 0.6977 4s  eta 0.5h
+round 14/300 loss 0.6507 4s  eta 0.5h
+round 15/300 loss 0.6221 4s  eta 0.5h
+round 16/300 loss 0.6101 4s  eta 0.5h
+round 17/300 loss 0.5801 4s  eta 0.5h
+round 18/300 loss 0.5573 4s  eta 0.5h
+round 19/300 loss 0.5439 4s  eta 0.5h
+round 20/300 loss 0.5444 6s  eta 0.5h
+round 21/300 loss 0.5187 4s  eta 0.5h
+round 22/300 loss 0.5072 4s  eta 0.4h
+round 23/300 loss 0.5066 4s  eta 0.4h
+round 24/300 loss 0.4877 4s  eta 0.4h
+round 25/300 loss 0.4791 4s  eta 0.4h
+round 26/300 loss 0.5023 4s  eta 0.4h
+round 27/300 loss 0.4680 4s  eta 0.4h

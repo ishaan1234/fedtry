@@ -1,1 +1,30 @@
 task 133: --split fedavg --finetune_epochs 30 --het modality --fold 2
+run isles__modality__fedavg+ft30__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.4042 41s  eta 3.4h
+round 2/300 loss 1.0988 4s  eta 1.9h
+round 3/300 loss 1.0260 4s  eta 1.4h
+round 4/300 loss 0.9788 4s  eta 1.1h
+round 5/300 loss 0.9361 4s  eta 0.9h
+round 6/300 loss 0.8960 4s  eta 0.8h
+round 7/300 loss 0.8555 4s  eta 0.8h
+round 8/300 loss 0.8234 4s  eta 0.7h
+round 9/300 loss 0.7750 4s  eta 0.7h
+round 10/300 loss 0.7532 6s  eta 0.6h
+round 11/300 loss 0.7202 4s  eta 0.6h
+round 12/300 loss 0.7214 4s  eta 0.6h
+round 13/300 loss 0.6835 4s  eta 0.6h
+round 14/300 loss 0.6386 4s  eta 0.5h
+round 15/300 loss 0.6149 4s  eta 0.5h
+round 16/300 loss 0.6038 4s  eta 0.5h
+round 17/300 loss 0.5767 4s  eta 0.5h
+round 18/300 loss 0.5491 4s  eta 0.5h
+round 19/300 loss 0.5367 4s  eta 0.5h
+round 20/300 loss 0.5259 6s  eta 0.5h
+round 21/300 loss 0.5125 4s  eta 0.5h
+round 22/300 loss 0.4815 4s  eta 0.5h
+round 23/300 loss 0.4932 4s  eta 0.5h
+round 24/300 loss 0.4723 4s  eta 0.4h
+round 25/300 loss 0.4539 4s  eta 0.4h
+round 26/300 loss 0.4793 4s  eta 0.4h
+round 27/300 loss 0.4639 4s  eta 0.4h
