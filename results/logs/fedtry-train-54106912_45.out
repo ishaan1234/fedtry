@@ -1,0 +1,12 @@
+task 45: --split in_local_1 --finetune_epochs 30 --het site --fold 2
+run kits__site__in_local_1+ft30__f2__s0: 6 sites, 62 train / 16 val / 18 test cases, device cuda
+split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.7022 34s  eta 2.8h
+round 2/300 loss 1.6167 2s  eta 1.5h
+round 3/300 loss 1.5487 2s  eta 1.0h
+round 4/300 loss 1.4994 2s  eta 0.8h
+round 5/300 loss 1.4552 2s  eta 0.7h
+round 6/300 loss 1.4153 2s  eta 0.6h
+round 7/300 loss 1.3812 2s  eta 0.5h
+round 8/300 loss 1.3472 2s  eta 0.5h
+round 9/300 loss 1.3220 2s  eta 0.4h
