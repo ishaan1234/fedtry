@@ -266,3 +266,49 @@ round 262/300 loss 0.2333 4s  eta 0.0h
 round 263/300 loss 0.2295 4s  eta 0.0h
 round 264/300 loss 0.2286 4s  eta 0.0h
 round 265/300 loss 0.2245 4s  eta 0.0h
+round 266/300 loss 0.2321 4s  eta 0.0h
+round 267/300 loss 0.2296 4s  eta 0.0h
+round 268/300 loss 0.2232 4s  eta 0.0h
+round 269/300 loss 0.2307 4s  eta 0.0h
+round 270/300 loss 0.2350 6s  eta 0.0h
+round 271/300 loss 0.2317 4s  eta 0.0h
+round 272/300 loss 0.2269 4s  eta 0.0h
+round 273/300 loss 0.2265 4s  eta 0.0h
+round 274/300 loss 0.2306 4s  eta 0.0h
+round 275/300 loss 0.2306 4s  eta 0.0h
+round 276/300 loss 0.2249 4s  eta 0.0h
+round 277/300 loss 0.2266 4s  eta 0.0h
+round 278/300 loss 0.2329 4s  eta 0.0h
+round 279/300 loss 0.2273 4s  eta 0.0h
+round 280/300 loss 0.2292 6s  eta 0.0h
+round 281/300 loss 0.2253 4s  eta 0.0h
+round 282/300 loss 0.2302 4s  eta 0.0h
+round 283/300 loss 0.2312 4s  eta 0.0h
+round 284/300 loss 0.2191 4s  eta 0.0h
+round 285/300 loss 0.2266 4s  eta 0.0h
+round 286/300 loss 0.2248 4s  eta 0.0h
+round 287/300 loss 0.2270 4s  eta 0.0h
+round 288/300 loss 0.2275 4s  eta 0.0h
+round 289/300 loss 0.2291 4s  eta 0.0h
+round 290/300 loss 0.2269 6s  eta 0.0h
+round 291/300 loss 0.2255 4s  eta 0.0h
+round 292/300 loss 0.2299 4s  eta 0.0h
+round 293/300 loss 0.2285 4s  eta 0.0h
+round 294/300 loss 0.2279 4s  eta 0.0h
+round 295/300 loss 0.2247 4s  eta 0.0h
+round 296/300 loss 0.2228 4s  eta 0.0h
+round 297/300 loss 0.2269 4s  eta 0.0h
+round 298/300 loss 0.2244 4s  eta 0.0h
+round 299/300 loss 0.2299 4s  eta 0.0h
+round 300/300 loss 0.2260 6s  eta 0.0h
+finetune PhilipsMedicalSystems3T: best epoch 1, val 0.7324 (start 0.7317)
+finetune SIEMENS3T: best epoch 0, val 0.7914 (start 0.7914)
+finetune unknown3T: best epoch 0, val 0.3356 (start 0.3356)
+finetune unknownnT: best epoch 1, val 0.6786 (start 0.6754)
+{
+  "run_name": "isles__modality__norm_local+ft30__f3__s0",
+  "n_test_cases": 50,
+  "hours": 0.42,
+  "dice_Lesion": 0.6681443287738642,
+  "dice_mean": 0.6681443287738642
+}
