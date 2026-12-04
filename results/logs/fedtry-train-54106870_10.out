@@ -1,3 +1,5 @@
 task 10: --split in_local_1 --het modality --fold 0
 run isles__modality__in_local_1__f0__s0: 4 sites, 158 train / 40 val / 51 test cases, device cuda
 split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.3962 41s  eta 3.4h
+round 2/300 loss 1.0886 4s  eta 1.9h

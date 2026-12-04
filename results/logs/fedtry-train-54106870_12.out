@@ -1,0 +1,3 @@
+task 12: --split encoder_local --het modality --fold 0
+run isles__modality__encoder_local__f0__s0: 4 sites, 158 train / 40 val / 51 test cases, device cuda
+split encoder_local: 30 shared tensors, 30 local tensors
