@@ -4,3 +4,9 @@ split norm_local: 24 shared tensors, 36 local tensors
 round 1/300 loss 1.4049 45s  eta 3.7h
 round 2/300 loss 1.1057 4s  eta 2.0h
 round 3/300 loss 1.0315 4s  eta 1.5h
+round 4/300 loss 0.9850 4s  eta 1.2h
+round 5/300 loss 0.9419 4s  eta 1.0h
+round 6/300 loss 0.8962 4s  eta 0.9h
+round 7/300 loss 0.8479 4s  eta 0.8h
+round 8/300 loss 0.7981 4s  eta 0.8h
+round 9/300 loss 0.7546 4s  eta 0.7h
