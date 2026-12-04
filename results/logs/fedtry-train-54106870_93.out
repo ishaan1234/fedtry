@@ -1,0 +1,3 @@
+task 93: --split norm_local --het modality --fold 4
+run isles__modality__norm_local__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
+split norm_local: 24 shared tensors, 36 local tensors
