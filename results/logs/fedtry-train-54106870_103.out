@@ -269,3 +269,42 @@ round 265/300 loss 0.2056 4s  eta 0.0h
 round 266/300 loss 0.2070 4s  eta 0.0h
 round 267/300 loss 0.2086 4s  eta 0.0h
 round 268/300 loss 0.2065 4s  eta 0.0h
+round 269/300 loss 0.2113 4s  eta 0.0h
+round 270/300 loss 0.2083 6s  eta 0.0h
+round 271/300 loss 0.2098 4s  eta 0.0h
+round 272/300 loss 0.2054 4s  eta 0.0h
+round 273/300 loss 0.2058 4s  eta 0.0h
+round 274/300 loss 0.2068 4s  eta 0.0h
+round 275/300 loss 0.2029 4s  eta 0.0h
+round 276/300 loss 0.2099 4s  eta 0.0h
+round 277/300 loss 0.2041 4s  eta 0.0h
+round 278/300 loss 0.2045 4s  eta 0.0h
+round 279/300 loss 0.2119 4s  eta 0.0h
+round 280/300 loss 0.2031 6s  eta 0.0h
+round 281/300 loss 0.2037 4s  eta 0.0h
+round 282/300 loss 0.2034 4s  eta 0.0h
+round 283/300 loss 0.2055 4s  eta 0.0h
+round 284/300 loss 0.2041 4s  eta 0.0h
+round 285/300 loss 0.2056 4s  eta 0.0h
+round 286/300 loss 0.2031 4s  eta 0.0h
+round 287/300 loss 0.2055 4s  eta 0.0h
+round 288/300 loss 0.2042 4s  eta 0.0h
+round 289/300 loss 0.2039 4s  eta 0.0h
+round 290/300 loss 0.2025 6s  eta 0.0h
+round 291/300 loss 0.2058 4s  eta 0.0h
+round 292/300 loss 0.2027 4s  eta 0.0h
+round 293/300 loss 0.2006 4s  eta 0.0h
+round 294/300 loss 0.2028 4s  eta 0.0h
+round 295/300 loss 0.2033 4s  eta 0.0h
+round 296/300 loss 0.2018 4s  eta 0.0h
+round 297/300 loss 0.2014 4s  eta 0.0h
+round 298/300 loss 0.2012 4s  eta 0.0h
+round 299/300 loss 0.2032 4s  eta 0.0h
+round 300/300 loss 0.2021 6s  eta 0.0h
+{
+  "run_name": "isles__site_modality__encoder_local__f4__s0",
+  "n_test_cases": 48,
+  "hours": 0.37,
+  "dice_Lesion": 0.6152597867451081,
+  "dice_mean": 0.6152597867451081
+}
