@@ -1,0 +1,22 @@
+task 42: --split out_local_1 --finetune_epochs 30 --het site --fold 1
+run kits__site__out_local_1+ft30__f1__s0: 6 sites, 59 train / 16 val / 21 test cases, device cuda
+split out_local_1: 58 shared tensors, 2 local tensors
+round 1/300 loss 1.7050 42s  eta 3.5h
+round 2/300 loss 1.6189 2s  eta 1.8h
+round 3/300 loss 1.5575 2s  eta 1.2h
+round 4/300 loss 1.5110 2s  eta 1.0h
+round 5/300 loss 1.4636 2s  eta 0.8h
+round 6/300 loss 1.4224 2s  eta 0.7h
+round 7/300 loss 1.3936 2s  eta 0.6h
+round 8/300 loss 1.3680 2s  eta 0.5h
+round 9/300 loss 1.3457 2s  eta 0.5h
+round 10/300 loss 1.3252 7s  eta 0.5h
+round 11/300 loss 1.3006 2s  eta 0.5h
+round 12/300 loss 1.2873 2s  eta 0.4h
+round 13/300 loss 1.2649 2s  eta 0.4h
+round 14/300 loss 1.2522 2s  eta 0.4h
+round 15/300 loss 1.2378 2s  eta 0.4h
+round 16/300 loss 1.2321 2s  eta 0.4h
+round 17/300 loss 1.2208 2s  eta 0.3h
+round 18/300 loss 1.2064 2s  eta 0.3h
+round 19/300 loss 1.2016 2s  eta 0.3h
