@@ -270,3 +270,41 @@ round 266/300 loss 0.2169 4s  eta 0.0h
 round 267/300 loss 0.2231 4s  eta 0.0h
 round 268/300 loss 0.2251 4s  eta 0.0h
 round 269/300 loss 0.2215 4s  eta 0.0h
+round 270/300 loss 0.2169 6s  eta 0.0h
+round 271/300 loss 0.2175 4s  eta 0.0h
+round 272/300 loss 0.2216 4s  eta 0.0h
+round 273/300 loss 0.2161 4s  eta 0.0h
+round 274/300 loss 0.2162 4s  eta 0.0h
+round 275/300 loss 0.2190 4s  eta 0.0h
+round 276/300 loss 0.2166 4s  eta 0.0h
+round 277/300 loss 0.2157 4s  eta 0.0h
+round 278/300 loss 0.2225 4s  eta 0.0h
+round 279/300 loss 0.2150 4s  eta 0.0h
+round 280/300 loss 0.2149 6s  eta 0.0h
+round 281/300 loss 0.2142 4s  eta 0.0h
+round 282/300 loss 0.2155 4s  eta 0.0h
+round 283/300 loss 0.2179 4s  eta 0.0h
+round 284/300 loss 0.2142 4s  eta 0.0h
+round 285/300 loss 0.2212 4s  eta 0.0h
+round 286/300 loss 0.2157 4s  eta 0.0h
+round 287/300 loss 0.2159 4s  eta 0.0h
+round 288/300 loss 0.2156 4s  eta 0.0h
+round 289/300 loss 0.2149 4s  eta 0.0h
+round 290/300 loss 0.2206 6s  eta 0.0h
+round 291/300 loss 0.2146 4s  eta 0.0h
+round 292/300 loss 0.2119 4s  eta 0.0h
+round 293/300 loss 0.2138 4s  eta 0.0h
+round 294/300 loss 0.2123 4s  eta 0.0h
+round 295/300 loss 0.2165 4s  eta 0.0h
+round 296/300 loss 0.2137 4s  eta 0.0h
+round 297/300 loss 0.2165 4s  eta 0.0h
+round 298/300 loss 0.2128 4s  eta 0.0h
+round 299/300 loss 0.2150 4s  eta 0.0h
+round 300/300 loss 0.2185 6s  eta 0.0h
+{
+  "run_name": "isles__site__norm_local__f2__s0",
+  "n_test_cases": 50,
+  "hours": 0.38,
+  "dice_Lesion": 0.6638170956356403,
+  "dice_mean": 0.6638170956356403
+}

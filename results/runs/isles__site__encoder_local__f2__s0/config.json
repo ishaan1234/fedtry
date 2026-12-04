@@ -1,0 +1,86 @@
+{
+  "dataset": "isles",
+  "data_dir": "data/isles_prep",
+  "partition": "data/isles_prep/partition.csv",
+  "split": "encoder_local",
+  "het": "site",
+  "fold": 2,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "rounds": 300,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "",
+  "device": "cuda",
+  "run_name": "isles__site__encoder_local__f2__s0",
+  "clients": {
+    "Philips3T": {
+      "n_train": 1,
+      "n_val": 0,
+      "n_test": 0,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ]
+    },
+    "PhilipsMedicalSystems3T": {
+      "n_train": 79,
+      "n_val": 20,
+      "n_test": 25,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ]
+    },
+    "SIEMENS3T": {
+      "n_train": 2,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ]
+    },
+    "unknown3T": {
+      "n_train": 10,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ]
+    },
+    "unknownnT": {
+      "n_train": 68,
+      "n_val": 17,
+      "n_test": 21,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ]
+    }
+  }
+}
