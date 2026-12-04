@@ -1,0 +1,12 @@
+task 31: --split in_local_1 --het site --fold 4
+run kits__site__in_local_1__f4__s0: 6 sites, 63 train / 16 val / 17 test cases, device cuda
+split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.7017 36s  eta 3.0h
+round 2/300 loss 1.6219 2s  eta 1.6h
+round 3/300 loss 1.5501 2s  eta 1.1h
+round 4/300 loss 1.5010 2s  eta 0.8h
+round 5/300 loss 1.4522 2s  eta 0.7h
+round 6/300 loss 1.4134 2s  eta 0.6h
+round 7/300 loss 1.3823 2s  eta 0.5h
+round 8/300 loss 1.3478 2s  eta 0.5h
+round 9/300 loss 1.3223 2s  eta 0.4h
