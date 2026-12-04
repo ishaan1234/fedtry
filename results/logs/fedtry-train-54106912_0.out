@@ -301,3 +301,11 @@ round 297/300 loss 0.8669 2s  eta 0.0h
 round 298/300 loss 0.8839 2s  eta 0.0h
 round 299/300 loss 0.8752 2s  eta 0.0h
 round 300/300 loss 0.8817 5s  eta 0.0h
+{
+  "run_name": "kits__site__fedavg__f0__s0",
+  "n_test_cases": 22,
+  "hours": 0.18,
+  "dice_Kidney": 0.449897469134576,
+  "dice_Tumor": 0.0,
+  "dice_mean": 0.224948734567288
+}

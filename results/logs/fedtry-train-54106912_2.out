@@ -1,0 +1,3 @@
+task 2: --split norm_local --het site --fold 0
+run kits__site__norm_local__f0__s0: 6 sites, 59 train / 15 val / 22 test cases, device cuda
+split norm_local: 24 shared tensors, 36 local tensors
