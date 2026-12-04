@@ -1,0 +1,84 @@
+{
+  "dataset": "kits",
+  "data_dir": "data/kits19_prep",
+  "partition": "partitions/kits19/partition.csv",
+  "split": "fedavg",
+  "het": "site",
+  "fold": 1,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "rounds": 300,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 30,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "",
+  "device": "cuda",
+  "run_name": "kits__site__fedavg+ft30__f1__s0",
+  "clients": {
+    "kits_site0": {
+      "n_train": 7,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ]
+    },
+    "kits_site1": {
+      "n_train": 9,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ]
+    },
+    "kits_site2": {
+      "n_train": 7,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ]
+    },
+    "kits_site3": {
+      "n_train": 7,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ]
+    },
+    "kits_site4": {
+      "n_train": 10,
+      "n_val": 3,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ]
+    },
+    "kits_site5": {
+      "n_train": 19,
+      "n_val": 5,
+      "n_test": 6,
+      "modalities": [
+        "ct"
+      ]
+    }
+  }
+}
