@@ -301,3 +301,17 @@ round 297/300 loss 0.8632 2s  eta 0.0h
 round 298/300 loss 0.8620 2s  eta 0.0h
 round 299/300 loss 0.8674 2s  eta 0.0h
 round 300/300 loss 0.8741 6s  eta 0.0h
+finetune kits_site0: best epoch 30, val 0.1658 (start 0.1544)
+finetune kits_site1: best epoch 29, val 0.1855 (start 0.1692)
+finetune kits_site2: best epoch 16, val 0.1921 (start 0.1844)
+finetune kits_site3: best epoch 0, val 0.0581 (start 0.0581)
+finetune kits_site4: best epoch 0, val 0.2651 (start 0.2651)
+finetune kits_site5: best epoch 26, val 0.2099 (start 0.1960)
+{
+  "run_name": "kits__site__in_local_1+ft30__f1__s0",
+  "n_test_cases": 21,
+  "hours": 0.24,
+  "dice_Kidney": 0.5167237084559718,
+  "dice_Tumor": 0.0006289077974141506,
+  "dice_mean": 0.258676308126693
+}
