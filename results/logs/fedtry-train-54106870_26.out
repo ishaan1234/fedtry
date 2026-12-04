@@ -1,1 +1,3 @@
 task 26: --split encoder_local --het site --fold 1
+run isles__site__encoder_local__f1__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split encoder_local: 30 shared tensors, 30 local tensors
