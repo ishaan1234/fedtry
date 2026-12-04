@@ -278,3 +278,34 @@ round 274/300 loss 0.8868 2s  eta 0.0h
 round 275/300 loss 0.8725 2s  eta 0.0h
 round 276/300 loss 0.8714 2s  eta 0.0h
 round 277/300 loss 0.8567 2s  eta 0.0h
+round 278/300 loss 0.8645 2s  eta 0.0h
+round 279/300 loss 0.8929 2s  eta 0.0h
+round 280/300 loss 0.8629 5s  eta 0.0h
+round 281/300 loss 0.8651 2s  eta 0.0h
+round 282/300 loss 0.8730 2s  eta 0.0h
+round 283/300 loss 0.8792 2s  eta 0.0h
+round 284/300 loss 0.8641 2s  eta 0.0h
+round 285/300 loss 0.8567 2s  eta 0.0h
+round 286/300 loss 0.8530 2s  eta 0.0h
+round 287/300 loss 0.8634 2s  eta 0.0h
+round 288/300 loss 0.8722 2s  eta 0.0h
+round 289/300 loss 0.8639 2s  eta 0.0h
+round 290/300 loss 0.8421 5s  eta 0.0h
+round 291/300 loss 0.8734 2s  eta 0.0h
+round 292/300 loss 0.8793 2s  eta 0.0h
+round 293/300 loss 0.8665 2s  eta 0.0h
+round 294/300 loss 0.8554 2s  eta 0.0h
+round 295/300 loss 0.8373 2s  eta 0.0h
+round 296/300 loss 0.8630 2s  eta 0.0h
+round 297/300 loss 0.8749 2s  eta 0.0h
+round 298/300 loss 0.8756 2s  eta 0.0h
+round 299/300 loss 0.8736 2s  eta 0.0h
+round 300/300 loss 0.8717 5s  eta 0.0h
+{
+  "run_name": "kits__site__local__f0__s0",
+  "n_test_cases": 22,
+  "hours": 0.2,
+  "dice_Kidney": 0.34131579393389716,
+  "dice_Tumor": 0.017227023908755388,
+  "dice_mean": 0.1792714089213263
+}
