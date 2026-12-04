@@ -1,0 +1,3 @@
+task 37: --split in_local_1 --finetune_epochs 30 --het site --fold 0
+run kits__site__in_local_1+ft30__f0__s0: 6 sites, 59 train / 15 val / 22 test cases, device cuda
+split in_local_1: 54 shared tensors, 6 local tensors
