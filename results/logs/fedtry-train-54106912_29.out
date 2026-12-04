@@ -1,0 +1,3 @@
+task 29: --split local --het site --fold 4
+run kits__site__local__f4__s0: 6 sites, 63 train / 16 val / 17 test cases, device cuda
+split local: 0 shared tensors, 60 local tensors
