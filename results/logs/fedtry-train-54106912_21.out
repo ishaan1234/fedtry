@@ -260,3 +260,52 @@ round 256/300 loss 0.8644 2s  eta 0.0h
 round 257/300 loss 0.8837 2s  eta 0.0h
 round 258/300 loss 0.9037 2s  eta 0.0h
 round 259/300 loss 0.8658 2s  eta 0.0h
+round 260/300 loss 0.8709 8s  eta 0.0h
+round 261/300 loss 0.8676 2s  eta 0.0h
+round 262/300 loss 0.8910 2s  eta 0.0h
+round 263/300 loss 0.8749 2s  eta 0.0h
+round 264/300 loss 0.8944 2s  eta 0.0h
+round 265/300 loss 0.8565 2s  eta 0.0h
+round 266/300 loss 0.8559 2s  eta 0.0h
+round 267/300 loss 0.8848 2s  eta 0.0h
+round 268/300 loss 0.8814 2s  eta 0.0h
+round 269/300 loss 0.8976 2s  eta 0.0h
+round 270/300 loss 0.8910 8s  eta 0.0h
+round 271/300 loss 0.8841 2s  eta 0.0h
+round 272/300 loss 0.8727 2s  eta 0.0h
+round 273/300 loss 0.8654 2s  eta 0.0h
+round 274/300 loss 0.8721 2s  eta 0.0h
+round 275/300 loss 0.8594 2s  eta 0.0h
+round 276/300 loss 0.8688 2s  eta 0.0h
+round 277/300 loss 0.8601 2s  eta 0.0h
+round 278/300 loss 0.8757 2s  eta 0.0h
+round 279/300 loss 0.8450 2s  eta 0.0h
+round 280/300 loss 0.8402 8s  eta 0.0h
+round 281/300 loss 0.8583 2s  eta 0.0h
+round 282/300 loss 0.8653 2s  eta 0.0h
+round 283/300 loss 0.8480 2s  eta 0.0h
+round 284/300 loss 0.8589 2s  eta 0.0h
+round 285/300 loss 0.8839 2s  eta 0.0h
+round 286/300 loss 0.8619 2s  eta 0.0h
+round 287/300 loss 0.8771 2s  eta 0.0h
+round 288/300 loss 0.8810 2s  eta 0.0h
+round 289/300 loss 0.8728 2s  eta 0.0h
+round 290/300 loss 0.8777 8s  eta 0.0h
+round 291/300 loss 0.8639 2s  eta 0.0h
+round 292/300 loss 0.8546 2s  eta 0.0h
+round 293/300 loss 0.8530 2s  eta 0.0h
+round 294/300 loss 0.8326 2s  eta 0.0h
+round 295/300 loss 0.8665 2s  eta 0.0h
+round 296/300 loss 0.8368 2s  eta 0.0h
+round 297/300 loss 0.8543 2s  eta 0.0h
+round 298/300 loss 0.8429 2s  eta 0.0h
+round 299/300 loss 0.8468 2s  eta 0.0h
+round 300/300 loss 0.8290 8s  eta 0.0h
+{
+  "run_name": "kits__site__fedavg__f3__s0",
+  "n_test_cases": 18,
+  "hours": 0.26,
+  "dice_Kidney": 0.5514627391928013,
+  "dice_Tumor": 0.0,
+  "dice_mean": 0.27573136959640066
+}
