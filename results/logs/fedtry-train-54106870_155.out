@@ -300,3 +300,15 @@ round 296/300 loss 0.2114 4s  eta 0.0h
 round 297/300 loss 0.2106 4s  eta 0.0h
 round 298/300 loss 0.2106 4s  eta 0.0h
 round 299/300 loss 0.2093 4s  eta 0.0h
+round 300/300 loss 0.2101 6s  eta 0.0h
+finetune PhilipsMedicalSystems3T: best epoch 0, val 0.7318 (start 0.7318)
+finetune SIEMENS3T: best epoch 0, val 0.8595 (start 0.8595)
+finetune unknown3T: best epoch 0, val 0.6104 (start 0.6104)
+finetune unknownnT: best epoch 28, val 0.6601 (start 0.6545)
+{
+  "run_name": "isles__site__in_local_1+ft30__f4__s0",
+  "n_test_cases": 48,
+  "hours": 0.42,
+  "dice_Lesion": 0.6548279440890952,
+  "dice_mean": 0.6548279440890952
+}
