@@ -1,3 +1,4 @@
 task 147: --split in_local_1 --finetune_epochs 30 --het modality --fold 3
 run isles__modality__in_local_1+ft30__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.4037 42s  eta 3.5h
