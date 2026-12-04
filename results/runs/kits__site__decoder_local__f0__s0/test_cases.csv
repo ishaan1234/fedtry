@@ -1,0 +1,7 @@
+case,site,dataset,het,split,method,fold,seed,n_train_site,modalities,best_round,finetune_epoch,dice_Kidney,dice_Tumor,hd95_Kidney,hd95_Tumor,dice_mean
+case_00175,kits_site0,kits,site,decoder_local,decoder_local,0,0,7,ct,300,0,0.5286417698769175,0.0,142.25592041015625,373.13,0.26432088493845873
+case_00181,kits_site0,kits,site,decoder_local,decoder_local,0,0,7,ct,300,0,0.31281356981950087,0.0,122.24974060058594,373.13,0.15640678490975043
+case_00208,kits_site0,kits,site,decoder_local,decoder_local,0,0,7,ct,300,0,0.3359858418054282,0.0,116.77391815185547,373.13,0.1679929209027141
+case_00139,kits_site1,kits,site,decoder_local,decoder_local,0,0,9,ct,300,0,0.1501675091101446,0.0,132.75918579101562,373.13,0.0750837545550723
+case_00161,kits_site1,kits,site,decoder_local,decoder_local,0,0,9,ct,300,0,0.45943947179823424,0.0,95.7757797241211,373.13,0.22971973589911712
+case_00198,kits_site1,kits,site,decoder_local,decoder_local,0,0,9,ct,300,0,0.3209396755864972,0.0,185.86553955078125,373.13,0.1604698377932486

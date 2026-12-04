@@ -1,3 +1,42 @@
 task 11: --split out_local_1 --het site --fold 1
 run kits__site__out_local_1__f1__s0: 6 sites, 59 train / 16 val / 21 test cases, device cuda
 split out_local_1: 58 shared tensors, 2 local tensors
+round 1/300 loss 1.7050 32s  eta 2.7h
+round 2/300 loss 1.6189 2s  eta 1.4h
+round 3/300 loss 1.5575 2s  eta 1.0h
+round 4/300 loss 1.5110 2s  eta 0.8h
+round 5/300 loss 1.4636 2s  eta 0.6h
+round 6/300 loss 1.4225 2s  eta 0.6h
+round 7/300 loss 1.3936 2s  eta 0.5h
+round 8/300 loss 1.3680 2s  eta 0.4h
+round 9/300 loss 1.3457 2s  eta 0.4h
+round 10/300 loss 1.3253 6s  eta 0.4h
+round 11/300 loss 1.3006 2s  eta 0.4h
+round 12/300 loss 1.2873 2s  eta 0.4h
+round 13/300 loss 1.2649 2s  eta 0.3h
+round 14/300 loss 1.2522 2s  eta 0.3h
+round 15/300 loss 1.2378 2s  eta 0.3h
+round 16/300 loss 1.2321 2s  eta 0.3h
+round 17/300 loss 1.2208 2s  eta 0.3h
+round 18/300 loss 1.2064 2s  eta 0.3h
+round 19/300 loss 1.2016 2s  eta 0.3h
+round 20/300 loss 1.1907 6s  eta 0.3h
+round 21/300 loss 1.1866 2s  eta 0.3h
+round 22/300 loss 1.1731 2s  eta 0.3h
+round 23/300 loss 1.1684 2s  eta 0.3h
+round 24/300 loss 1.1634 2s  eta 0.3h
+round 25/300 loss 1.1535 2s  eta 0.2h
+round 26/300 loss 1.1484 2s  eta 0.2h
+round 27/300 loss 1.1412 2s  eta 0.2h
+round 28/300 loss 1.1407 2s  eta 0.2h
+round 29/300 loss 1.1257 2s  eta 0.2h
+round 30/300 loss 1.1293 6s  eta 0.2h
+round 31/300 loss 1.1257 2s  eta 0.2h
+round 32/300 loss 1.1243 2s  eta 0.2h
+round 33/300 loss 1.1253 2s  eta 0.2h
+round 34/300 loss 1.1122 2s  eta 0.2h
+round 35/300 loss 1.1144 2s  eta 0.2h
+round 36/300 loss 1.0982 2s  eta 0.2h
+round 37/300 loss 1.0940 2s  eta 0.2h
+round 38/300 loss 1.0954 2s  eta 0.2h
+round 39/300 loss 1.0930 2s  eta 0.2h
