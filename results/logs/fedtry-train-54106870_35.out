@@ -1,0 +1,1 @@
+task 35: --split fedavg --het site_modality --fold 1
