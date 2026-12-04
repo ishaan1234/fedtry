@@ -1,3 +1,5 @@
 task 98: --split fedavg --het site_modality --fold 4
 run isles__site_modality__fedavg__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
 split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.4049 44s  eta 3.7h
+round 2/300 loss 1.1024 4s  eta 2.0h
