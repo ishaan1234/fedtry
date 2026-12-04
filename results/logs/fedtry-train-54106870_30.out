@@ -1,0 +1,1 @@
+task 30: --split norm_local --het modality --fold 1
