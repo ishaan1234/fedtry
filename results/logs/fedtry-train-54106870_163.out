@@ -1,3 +1,16 @@
 task 163: --split in_local_1 --finetune_epochs 30 --het site_modality --fold 4
 run isles__site_modality__in_local_1+ft30__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
 split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.4049 42s  eta 3.5h
+round 2/300 loss 1.1025 4s  eta 1.9h
+round 3/300 loss 1.0278 4s  eta 1.4h
+round 4/300 loss 0.9807 4s  eta 1.1h
+round 5/300 loss 0.9366 4s  eta 0.9h
+round 6/300 loss 0.8907 4s  eta 0.8h
+round 7/300 loss 0.8416 4s  eta 0.8h
+round 8/300 loss 0.7917 4s  eta 0.7h
+round 9/300 loss 0.7506 4s  eta 0.7h
+round 10/300 loss 0.7183 6s  eta 0.7h
+round 11/300 loss 0.6887 4s  eta 0.6h
+round 12/300 loss 0.6452 4s  eta 0.6h
+round 13/300 loss 0.6186 4s  eta 0.6h
