@@ -1,0 +1,1 @@
+task 20: --split decoder_local --het site_modality --fold 0
