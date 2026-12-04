@@ -1,3 +1,28 @@
 task 51: --split norm_local --het modality --fold 2
 run isles__modality__norm_local__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 split norm_local: 24 shared tensors, 36 local tensors
+round 1/300 loss 1.4042 40s  eta 3.3h
+round 2/300 loss 1.1020 4s  eta 1.8h
+round 3/300 loss 1.0295 4s  eta 1.3h
+round 4/300 loss 0.9820 4s  eta 1.1h
+round 5/300 loss 0.9391 4s  eta 0.9h
+round 6/300 loss 0.8994 4s  eta 0.8h
+round 7/300 loss 0.8603 4s  eta 0.8h
+round 8/300 loss 0.8273 4s  eta 0.7h
+round 9/300 loss 0.7817 4s  eta 0.7h
+round 10/300 loss 0.7627 7s  eta 0.6h
+round 11/300 loss 0.7299 4s  eta 0.6h
+round 12/300 loss 0.7270 4s  eta 0.6h
+round 13/300 loss 0.7052 4s  eta 0.6h
+round 14/300 loss 0.6559 4s  eta 0.5h
+round 15/300 loss 0.6298 4s  eta 0.5h
+round 16/300 loss 0.6113 4s  eta 0.5h
+round 17/300 loss 0.5828 4s  eta 0.5h
+round 18/300 loss 0.5623 4s  eta 0.5h
+round 19/300 loss 0.5429 4s  eta 0.5h
+round 20/300 loss 0.5442 6s  eta 0.5h
+round 21/300 loss 0.5192 4s  eta 0.5h
+round 22/300 loss 0.5072 4s  eta 0.5h
+round 23/300 loss 0.5077 4s  eta 0.5h
+round 24/300 loss 0.4902 4s  eta 0.4h
+round 25/300 loss 0.4801 4s  eta 0.4h
