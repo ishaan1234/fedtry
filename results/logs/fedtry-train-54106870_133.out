@@ -1,0 +1,1 @@
+task 133: --split fedavg --finetune_epochs 30 --het modality --fold 2
