@@ -1,1 +1,3 @@
 task 50: --split local --het modality --fold 2
+run isles__modality__local__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split local: 0 shared tensors, 60 local tensors
