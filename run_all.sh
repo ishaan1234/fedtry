@@ -18,6 +18,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p logs
+
+# Fail now, not hours later inside a job, if the environment is missing a package.
+if ! env/bin/python -c "import torch, monai, nibabel, numpy, scipy, pandas, SimpleITK" 2>/dev/null; then
+  echo "The env is missing packages. Run:  source env/bin/activate && pip install -r requirements.txt" >&2
+  exit 1
+fi
 DATASET="${DATASET:-brats}"
 GRID="${GRID:-experiments/pilot.txt}"
 MAXPAR="${MAXPAR:-3}"
