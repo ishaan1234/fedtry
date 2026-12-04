@@ -1,1 +1,3 @@
 task 74: --split out_local_1 --het modality --fold 3
+run isles__modality__out_local_1__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split out_local_1: 58 shared tensors, 2 local tensors
