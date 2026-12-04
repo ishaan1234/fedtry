@@ -1,0 +1,3 @@
+task 43: --split fedavg --finetune_epochs 30 --het site --fold 2
+run kits__site__fedavg+ft30__f2__s0: 6 sites, 62 train / 16 val / 18 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
