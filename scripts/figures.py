@@ -99,10 +99,12 @@ def main():
     ap.add_argument("--cases", default="results/final/all_cases.csv")
     ap.add_argument("--out", default="results/final/figures")
     ap.add_argument("--dataset", default="brats")
+    ap.add_argument("--tag", default="", help="only runs with this --tag (e.g. fg for KiTS)")
     a = ap.parse_args()
     df = pd.read_csv(a.cases)
     if "dataset" in df:
         df = df[df["dataset"].fillna("brats") == a.dataset]
+    df = df[(df["tag"].fillna("").astype(str) if "tag" in df else "") == a.tag]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     fig_head_vs_stem(df, out)

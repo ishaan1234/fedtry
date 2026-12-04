@@ -187,18 +187,40 @@ def cache_by_default() -> bool:
 
 
 class PatchDataset(Dataset):
-    """Random cubic patch from one case; indexed by position in ``case_ids``."""
+    """Cubic patch from one case; indexed by position in ``case_ids``.
 
-    def __init__(self, data_dir, case_ids: list[str], patch: int):
+    With probability ``fg_prob`` the patch is centred on a random voxel of a
+    randomly chosen label present in the case (nnU-Net-style foreground
+    oversampling); otherwise its position is uniformly random. Labels are used
+    only to place training patches; evaluation always covers whole volumes.
+    """
+
+    def __init__(self, data_dir, case_ids: list[str], patch: int, fg_prob: float = 0.0):
         self.data_dir, self.case_ids, self.patch = data_dir, list(case_ids), patch
+        self.fg_prob = fg_prob
+        self._fg: dict[str, dict[int, np.ndarray]] = {}  # per worker: label -> flat voxel indices
 
     def __len__(self):
         return len(self.case_ids)
 
+    def _foreground(self, cid, seg):
+        if cid not in self._fg:
+            flat = np.asarray(seg).ravel()
+            self._fg[cid] = {int(v): np.flatnonzero(flat == v) for v in np.unique(flat) if v > 0}
+        return self._fg[cid]
+
     def __getitem__(self, i):
-        img, seg = load_case(self.data_dir, self.case_ids[i], mmap=True)
+        cid = self.case_ids[i]
+        img, seg = load_case(self.data_dir, cid, mmap=True)
         p = self.patch
-        starts = [int(torch.randint(0, s - p + 1, (1,))) for s in seg.shape]
+        fg = self._foreground(cid, seg) if self.fg_prob > 0 and float(torch.rand(())) < self.fg_prob else {}
+        if fg:
+            labels = sorted(fg)
+            vox = fg[labels[int(torch.randint(len(labels), (1,)))]]
+            centre = np.unravel_index(vox[int(torch.randint(len(vox), (1,)))], seg.shape)
+            starts = [int(min(max(c - p // 2, 0), s - p)) for c, s in zip(centre, seg.shape)]
+        else:
+            starts = [int(torch.randint(0, s - p + 1, (1,))) for s in seg.shape]
         sl = tuple(slice(s, s + p) for s in starts)
         x = np.array(img[(slice(None),) + sl], copy=True)  # copy out of the memmap
         y = np.array(seg[sl], copy=True)

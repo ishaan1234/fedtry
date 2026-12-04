@@ -50,6 +50,9 @@ def parse_args(argv=None):
     ap.add_argument("--data_seed", type=int, default=0,
                     help="seed for folds, random partitions and modality assignment")
     ap.add_argument("--rounds", type=int, default=300)
+    ap.add_argument("--local_epochs", type=int, default=1, help="passes over local data per round")
+    ap.add_argument("--fg_prob", type=float, default=0.0,
+                    help="share of training patches centred on a labelled structure")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--patch", type=int, default=128)
     ap.add_argument("--lr", type=float, default=0.01)
@@ -160,7 +163,7 @@ def main(argv=None):
     train_cases = sorted({c for s in splits.values() for c in s.train})
     pos = {c: i for i, c in enumerate(train_cases)}
     sampler = RoundBatches()
-    loader = DataLoader(PatchDataset(a.data_dir, train_cases, a.patch), batch_sampler=sampler,
+    loader = DataLoader(PatchDataset(a.data_dir, train_cases, a.patch, fg_prob=a.fg_prob), batch_sampler=sampler,
                         num_workers=a.workers, persistent_workers=a.workers > 0,
                         pin_memory=dev.type == "cuda",
                         prefetch_factor=4 if a.workers > 0 else None)
@@ -182,10 +185,13 @@ def main(argv=None):
         m.update(client_local[k])
         return m
 
-    def epoch_plan(k) -> list[tuple[str, list[int]]]:
-        idx = [pos[c] for c in splits[k].train]
-        random.shuffle(idx)
-        return [(k, idx[i:i + a.batch]) for i in range(0, len(idx), a.batch)]
+    def epoch_plan(k, epochs: int = 1) -> list[tuple[str, list[int]]]:
+        out = []
+        for _ in range(epochs):
+            idx = [pos[c] for c in splits[k].train]
+            random.shuffle(idx)
+            out += [(k, idx[i:i + a.batch]) for i in range(0, len(idx), a.batch)]
+        return out
 
     def run_plan(plan, lr, on_end):
         """Train through a schedule of (site, batch) in order; returns mean loss."""
@@ -278,7 +284,7 @@ def main(argv=None):
                 acc[n].add_(p[n], alpha=weights[k] / W)
             client_local[k] = {n: p[n].clone() for n in local}
 
-        plan = [b for k in names for b in epoch_plan(k)]
+        plan = [b for k in names for b in epoch_plan(k, a.local_epochs)]
         loss = run_plan(plan, lr, end_fl)
         if shared:
             global_shared = acc
@@ -336,7 +342,7 @@ def main(argv=None):
             continue
         m = {n: t.to(dev) for n, t in best[k].items()}
         for c, d, h in evaluate_cases(k, m, splits[k].test, a.test_overlap, not a.no_hd95):
-            row = dict(case=c, site=k, dataset=a.dataset, het=a.het, split=a.split,
+            row = dict(case=c, site=k, dataset=a.dataset, tag=a.tag, het=a.het, split=a.split,
                        method=a.split + ("+ft" if a.finetune_epochs else ""),
                        fold=a.fold, seed=a.seed, n_train_site=len(splits[k].train),
                        modalities="+".join(MODALITIES[i] for i in mods[k]),

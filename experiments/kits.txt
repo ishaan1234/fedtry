@@ -1,55 +1,55 @@
---split fedavg --het site --fold 0
---split local --het site --fold 0
---split norm_local --het site --fold 0
---split in_local_1 --het site --fold 0
---split out_local_1 --het site --fold 0
---split encoder_local --het site --fold 0
---split decoder_local --het site --fold 0
---split fedavg --het site --fold 1
---split local --het site --fold 1
---split norm_local --het site --fold 1
---split in_local_1 --het site --fold 1
---split out_local_1 --het site --fold 1
---split encoder_local --het site --fold 1
---split decoder_local --het site --fold 1
---split fedavg --het site --fold 2
---split local --het site --fold 2
---split norm_local --het site --fold 2
---split in_local_1 --het site --fold 2
---split out_local_1 --het site --fold 2
---split encoder_local --het site --fold 2
---split decoder_local --het site --fold 2
---split fedavg --het site --fold 3
---split local --het site --fold 3
---split norm_local --het site --fold 3
---split in_local_1 --het site --fold 3
---split out_local_1 --het site --fold 3
---split encoder_local --het site --fold 3
---split decoder_local --het site --fold 3
---split fedavg --het site --fold 4
---split local --het site --fold 4
---split norm_local --het site --fold 4
---split in_local_1 --het site --fold 4
---split out_local_1 --het site --fold 4
---split encoder_local --het site --fold 4
---split decoder_local --het site --fold 4
---split fedavg --finetune_epochs 30 --het site --fold 0
---split norm_local --finetune_epochs 30 --het site --fold 0
---split in_local_1 --finetune_epochs 30 --het site --fold 0
---split out_local_1 --finetune_epochs 30 --het site --fold 0
---split fedavg --finetune_epochs 30 --het site --fold 1
---split norm_local --finetune_epochs 30 --het site --fold 1
---split in_local_1 --finetune_epochs 30 --het site --fold 1
---split out_local_1 --finetune_epochs 30 --het site --fold 1
---split fedavg --finetune_epochs 30 --het site --fold 2
---split norm_local --finetune_epochs 30 --het site --fold 2
---split in_local_1 --finetune_epochs 30 --het site --fold 2
---split out_local_1 --finetune_epochs 30 --het site --fold 2
---split fedavg --finetune_epochs 30 --het site --fold 3
---split norm_local --finetune_epochs 30 --het site --fold 3
---split in_local_1 --finetune_epochs 30 --het site --fold 3
---split out_local_1 --finetune_epochs 30 --het site --fold 3
---split fedavg --finetune_epochs 30 --het site --fold 4
---split norm_local --finetune_epochs 30 --het site --fold 4
---split in_local_1 --finetune_epochs 30 --het site --fold 4
---split out_local_1 --finetune_epochs 30 --het site --fold 4
+--split fedavg --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split local --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split encoder_local --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split decoder_local --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split local --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split encoder_local --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split decoder_local --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split local --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split encoder_local --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split decoder_local --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split local --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split encoder_local --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split decoder_local --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split local --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split encoder_local --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split decoder_local --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --finetune_epochs 30 --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --finetune_epochs 30 --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --finetune_epochs 30 --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --finetune_epochs 30 --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --finetune_epochs 30 --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --finetune_epochs 30 --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --finetune_epochs 30 --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --finetune_epochs 30 --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --finetune_epochs 30 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --finetune_epochs 30 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --finetune_epochs 30 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --finetune_epochs 30 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --finetune_epochs 30 --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --finetune_epochs 30 --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --finetune_epochs 30 --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --finetune_epochs 30 --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split fedavg --finetune_epochs 30 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split norm_local --finetune_epochs 30 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split in_local_1 --finetune_epochs 30 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split out_local_1 --finetune_epochs 30 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg

@@ -44,12 +44,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="runs")
     ap.add_argument("--out", default="results")
-    ap.add_argument("--dataset", default="", help="brats or hecktor; default: all")
+    ap.add_argument("--dataset", default="", help="brats, hecktor, kits or isles; default: all")
+    ap.add_argument("--tag", default="", help="only runs with this --tag (e.g. fg for KiTS)")
     a = ap.parse_args()
     df = load(a.runs)
     if "dataset" not in df:
         df["dataset"] = "brats"
     df["dataset"] = df["dataset"].fillna("brats")
+    df["tag"] = df["tag"].fillna("").astype(str) if "tag" in df else ""
+    df = df[df.tag == a.tag]
     if a.dataset:
         df = df[df.dataset == a.dataset]
         if df.empty:

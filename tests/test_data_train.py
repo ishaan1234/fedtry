@@ -131,3 +131,17 @@ def test_busy_run_is_left_alone(synthetic, tmp_path):
     os.utime(run / "lock", (old, old))                   # a dead job's lock
     main(argv)
     assert (run / "summary.json").exists() and not (run / "lock").exists()
+
+
+def test_foreground_oversampling(tmp_path):
+    from pflseg.data import PatchDataset
+    img = np.zeros((1, 64, 64, 64), np.float16)
+    seg = np.zeros((64, 64, 64), np.uint8)
+    seg[50:54, 5:9, 40:44] = 2  # a small structure far from the centre
+    np.save(tmp_path / "A_img.npy", img)
+    np.save(tmp_path / "A_seg.npy", seg)
+    always = PatchDataset(tmp_path, ["A"], 32, fg_prob=1.0)
+    assert all(int((always[0][1] > 0).sum()) > 0 for _ in range(20))
+    never = PatchDataset(tmp_path, ["A"], 32, fg_prob=0.0)
+    hits = sum(int((never[0][1] > 0).sum()) > 0 for _ in range(200))
+    assert hits < 200  # random patches miss it at least sometimes
