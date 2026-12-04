@@ -1,0 +1,1 @@
+task 141: --split fedavg --finetune_epochs 30 --het site --fold 3
