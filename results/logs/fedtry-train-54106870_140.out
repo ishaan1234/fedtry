@@ -1,3 +1,45 @@
 task 140: --split out_local_1 --finetune_epochs 30 --het site_modality --fold 2
 run isles__site_modality__out_local_1+ft30__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 split out_local_1: 58 shared tensors, 2 local tensors
+round 1/300 loss 1.4067 42s  eta 3.5h
+round 2/300 loss 1.1249 4s  eta 1.9h
+round 3/300 loss 1.0561 4s  eta 1.4h
+round 4/300 loss 1.0086 4s  eta 1.1h
+round 5/300 loss 0.9699 4s  eta 1.0h
+round 6/300 loss 0.9290 4s  eta 0.8h
+round 7/300 loss 0.8838 4s  eta 0.8h
+round 8/300 loss 0.8428 4s  eta 0.7h
+round 9/300 loss 0.7978 4s  eta 0.7h
+round 10/300 loss 0.7598 6s  eta 0.7h
+round 11/300 loss 0.7322 4s  eta 0.6h
+round 12/300 loss 0.7120 4s  eta 0.6h
+round 13/300 loss 0.6785 4s  eta 0.6h
+round 14/300 loss 0.6772 4s  eta 0.6h
+round 15/300 loss 0.6414 4s  eta 0.5h
+round 16/300 loss 0.6363 4s  eta 0.5h
+round 17/300 loss 0.5838 4s  eta 0.5h
+round 18/300 loss 0.5688 4s  eta 0.5h
+round 19/300 loss 0.5683 4s  eta 0.5h
+round 20/300 loss 0.5602 6s  eta 0.5h
+round 21/300 loss 0.5381 4s  eta 0.5h
+round 22/300 loss 0.5186 4s  eta 0.5h
+round 23/300 loss 0.5055 4s  eta 0.5h
+round 24/300 loss 0.5075 4s  eta 0.4h
+round 25/300 loss 0.5169 4s  eta 0.4h
+round 26/300 loss 0.5107 4s  eta 0.4h
+round 27/300 loss 0.4878 4s  eta 0.4h
+round 28/300 loss 0.4758 4s  eta 0.4h
+round 29/300 loss 0.4676 4s  eta 0.4h
+round 30/300 loss 0.4652 6s  eta 0.4h
+round 31/300 loss 0.4614 4s  eta 0.4h
+round 32/300 loss 0.4650 4s  eta 0.4h
+round 33/300 loss 0.4580 4s  eta 0.4h
+round 34/300 loss 0.4393 4s  eta 0.4h
+round 35/300 loss 0.4405 4s  eta 0.4h
+round 36/300 loss 0.4334 4s  eta 0.4h
+round 37/300 loss 0.4367 4s  eta 0.4h
+round 38/300 loss 0.4321 4s  eta 0.4h
+round 39/300 loss 0.4267 4s  eta 0.4h
+round 40/300 loss 0.4571 6s  eta 0.4h
+round 41/300 loss 0.4307 4s  eta 0.4h
+round 42/300 loss 0.4234 4s  eta 0.4h
