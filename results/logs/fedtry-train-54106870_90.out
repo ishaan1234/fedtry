@@ -1,3 +1,4 @@
 task 90: --split decoder_local --het site --fold 4
 run isles__site__decoder_local__f4__s0: 5 sites, 162 train / 40 val / 48 test cases, device cuda
 split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.4040 43s  eta 3.5h
