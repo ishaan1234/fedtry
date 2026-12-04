@@ -1,0 +1,9 @@
+250 cases; sites by scanner (model): {'PhilipsMedicalSystems3T': 124, 'unknownnT': 106, 'unknown3T': 15, 'SIEMENS3T': 4, 'Philips3T': 1}
+  50/250
+  100/250
+  150/250
+  200/250
+  250/250
+FLAIR covers the DWI brain: median 0.964; below 90%: 5 ['sub-strokecase0007', 'sub-strokecase0046', 'sub-strokecase0131', 'sub-strokecase0162', 'sub-strokecase0164']
+lesion volume after / before resampling: median 0.984
+done
