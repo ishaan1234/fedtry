@@ -1,0 +1,6 @@
+task 149: --split fedavg --finetune_epochs 30 --het site_modality --fold 3
+run isles__site_modality__fedavg+ft30__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.4053 39s  eta 3.3h
+round 2/300 loss 1.1000 4s  eta 1.8h
+round 3/300 loss 1.0241 4s  eta 1.3h
