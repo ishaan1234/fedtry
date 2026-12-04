@@ -1,3 +1,4 @@
 task 21: --split fedavg --het site --fold 3
 run kits__site__fedavg__f3__s0: 6 sites, 62 train / 16 val / 18 test cases, device cuda
 split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.7027 45s  eta 3.8h
