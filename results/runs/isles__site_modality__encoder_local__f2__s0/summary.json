@@ -1,0 +1,7 @@
+{
+  "run_name": "isles__site_modality__encoder_local__f2__s0",
+  "n_test_cases": 50,
+  "hours": 0.37,
+  "dice_Lesion": 0.6633540272689884,
+  "dice_mean": 0.6633540272689884
+}
