@@ -1,3 +1,6 @@
 task 68: --split encoder_local --het site --fold 3
 run isles__site__encoder_local__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 split encoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.4044 43s  eta 3.6h
+round 2/300 loss 1.0990 4s  eta 1.9h
+round 3/300 loss 1.0228 4s  eta 1.4h
