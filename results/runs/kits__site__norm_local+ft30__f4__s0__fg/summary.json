@@ -1,0 +1,8 @@
+{
+  "run_name": "kits__site__norm_local+ft30__f4__s0__fg",
+  "n_test_cases": 17,
+  "hours": 1.39,
+  "dice_Kidney": 0.8657433486437273,
+  "dice_Tumor": 0.4650072462234331,
+  "dice_mean": 0.66537529743358
+}
