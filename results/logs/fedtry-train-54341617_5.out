@@ -241,3 +241,95 @@ round 237/300 loss 0.2695 7s  eta 0.1h
 round 238/300 loss 0.2750 7s  eta 0.1h
 round 239/300 loss 0.2753 7s  eta 0.1h
 round 240/300 loss 0.2703 22s  eta 0.1h
+round 241/300 loss 0.2712 7s  eta 0.1h
+round 242/300 loss 0.2707 7s  eta 0.1h
+round 243/300 loss 0.2741 7s  eta 0.1h
+round 244/300 loss 0.2743 7s  eta 0.1h
+round 245/300 loss 0.2690 7s  eta 0.1h
+round 246/300 loss 0.2765 7s  eta 0.1h
+round 247/300 loss 0.2699 7s  eta 0.1h
+round 248/300 loss 0.2687 7s  eta 0.1h
+round 249/300 loss 0.2695 7s  eta 0.1h
+round 250/300 loss 0.2756 22s  eta 0.1h
+round 251/300 loss 0.2722 7s  eta 0.1h
+round 252/300 loss 0.2717 7s  eta 0.1h
+round 253/300 loss 0.2731 7s  eta 0.1h
+round 254/300 loss 0.2706 7s  eta 0.1h
+round 255/300 loss 0.2700 7s  eta 0.1h
+round 256/300 loss 0.2713 7s  eta 0.1h
+round 257/300 loss 0.2703 7s  eta 0.1h
+round 258/300 loss 0.2687 7s  eta 0.1h
+round 259/300 loss 0.2712 7s  eta 0.1h
+round 260/300 loss 0.2684 22s  eta 0.1h
+round 261/300 loss 0.2704 7s  eta 0.1h
+round 262/300 loss 0.2683 7s  eta 0.1h
+round 263/300 loss 0.2641 7s  eta 0.1h
+round 264/300 loss 0.2692 7s  eta 0.1h
+round 265/300 loss 0.2683 7s  eta 0.1h
+round 266/300 loss 0.2676 7s  eta 0.1h
+round 267/300 loss 0.2750 7s  eta 0.1h
+round 268/300 loss 0.2699 7s  eta 0.1h
+round 269/300 loss 0.2628 7s  eta 0.1h
+round 270/300 loss 0.2641 22s  eta 0.1h
+round 271/300 loss 0.2604 7s  eta 0.1h
+round 272/300 loss 0.2638 7s  eta 0.1h
+round 273/300 loss 0.2649 7s  eta 0.1h
+round 274/300 loss 0.2659 7s  eta 0.1h
+round 275/300 loss 0.2670 7s  eta 0.1h
+round 276/300 loss 0.2672 7s  eta 0.1h
+round 277/300 loss 0.2616 7s  eta 0.1h
+round 278/300 loss 0.2688 7s  eta 0.1h
+round 279/300 loss 0.2636 7s  eta 0.0h
+round 280/300 loss 0.2660 22s  eta 0.0h
+round 281/300 loss 0.2631 7s  eta 0.0h
+round 282/300 loss 0.2692 7s  eta 0.0h
+round 283/300 loss 0.2677 7s  eta 0.0h
+round 284/300 loss 0.2681 7s  eta 0.0h
+round 285/300 loss 0.2698 7s  eta 0.0h
+round 286/300 loss 0.2649 7s  eta 0.0h
+round 287/300 loss 0.2667 7s  eta 0.0h
+round 288/300 loss 0.2663 7s  eta 0.0h
+round 289/300 loss 0.2656 7s  eta 0.0h
+round 290/300 loss 0.2625 22s  eta 0.0h
+round 291/300 loss 0.2580 7s  eta 0.0h
+round 292/300 loss 0.2697 7s  eta 0.0h
+round 293/300 loss 0.2629 7s  eta 0.0h
+round 294/300 loss 0.2624 7s  eta 0.0h
+round 295/300 loss 0.2566 7s  eta 0.0h
+round 296/300 loss 0.2671 7s  eta 0.0h
+round 297/300 loss 0.2624 7s  eta 0.0h
+round 298/300 loss 0.2602 7s  eta 0.0h
+round 299/300 loss 0.2646 7s  eta 0.0h
+round 300/300 loss 0.2628 22s  eta 0.0h
+finetune site01: best epoch 20, val 0.8254 (start 0.8170)
+finetune site02: best epoch 0, val 0.7000 (start 0.7000)
+finetune site03: best epoch 16, val 0.4928 (start 0.4256)
+finetune site04: best epoch 29, val 0.7777 (start 0.7556)
+finetune site05: best epoch 18, val 0.8662 (start 0.8582)
+finetune site06: best epoch 2, val 0.7764 (start 0.7749)
+finetune site07: best epoch 0, val 0.7887 (start 0.7887)
+finetune site08: best epoch 0, val 0.9210 (start 0.9210)
+finetune site09: best epoch 1, val 0.8889 (start 0.8883)
+finetune site10: best epoch 6, val 0.8469 (start 0.8433)
+finetune site11: best epoch 1, val 0.8707 (start 0.8706)
+finetune site12: best epoch 4, val 0.5620 (start 0.5349)
+finetune site13: best epoch 28, val 0.6681 (start 0.6387)
+finetune site14: best epoch 30, val 0.6236 (start 0.6195)
+finetune site15: best epoch 17, val 0.4580 (start 0.4129)
+finetune site16: best epoch 21, val 0.8788 (start 0.8777)
+finetune site17: best epoch 3, val 0.7835 (start 0.7799)
+finetune site18: best epoch 13, val 0.7761 (start 0.7702)
+finetune site19: best epoch 0, val 0.8924 (start 0.8924)
+finetune site20: best epoch 27, val 0.8919 (start 0.8836)
+finetune site21: best epoch 0, val 0.8924 (start 0.8924)
+finetune site22: best epoch 10, val 0.9351 (start 0.9328)
+finetune site23: best epoch 0, val 0.4309 (start 0.4309)
+{
+  "run_name": "site__fedavg+ft30__cap10@site01+site18__f0__s0__capexp",
+  "n_test_cases": 259,
+  "hours": 0.91,
+  "dice_WT": 0.8472344370861573,
+  "dice_TC": 0.7730325100613874,
+  "dice_ET": 0.7654768381820731,
+  "dice_mean": 0.7952479284432059
+}

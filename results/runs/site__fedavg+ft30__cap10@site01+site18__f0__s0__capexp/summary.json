@@ -1,0 +1,9 @@
+{
+  "run_name": "site__fedavg+ft30__cap10@site01+site18__f0__s0__capexp",
+  "n_test_cases": 259,
+  "hours": 0.91,
+  "dice_WT": 0.8472344370861573,
+  "dice_TC": 0.7730325100613874,
+  "dice_ET": 0.7654768381820731,
+  "dice_mean": 0.7952479284432059
+}
