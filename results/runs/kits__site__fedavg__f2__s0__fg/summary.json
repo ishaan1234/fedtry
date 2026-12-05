@@ -1,0 +1,8 @@
+{
+  "run_name": "kits__site__fedavg__f2__s0__fg",
+  "n_test_cases": 18,
+  "hours": 1.34,
+  "dice_Kidney": 0.9469149757753055,
+  "dice_Tumor": 0.5007738044855532,
+  "dice_mean": 0.7238443901304294
+}
