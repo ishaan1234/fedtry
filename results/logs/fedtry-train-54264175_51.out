@@ -1,0 +1,1 @@
+task 51: --split fedavg --finetune_epochs 30 --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
