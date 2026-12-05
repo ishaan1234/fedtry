@@ -301,3 +301,11 @@ round 297/300 loss 0.1492 15s  eta 0.0h
 round 298/300 loss 0.1465 15s  eta 0.0h
 round 299/300 loss 0.1457 15s  eta 0.0h
 round 300/300 loss 0.1382 18s  eta 0.0h
+{
+  "run_name": "kits__site__norm_local__f0__s0__fg",
+  "n_test_cases": 22,
+  "hours": 1.31,
+  "dice_Kidney": 0.8997338191591088,
+  "dice_Tumor": 0.49267493247202054,
+  "dice_mean": 0.6962043758155647
+}

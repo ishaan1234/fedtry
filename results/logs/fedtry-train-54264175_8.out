@@ -1,0 +1,1 @@
+task 8: --split local --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
