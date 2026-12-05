@@ -1,0 +1,3 @@
+task 17: --split in_local_1 --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+run kits__site__in_local_1__f2__s0__fg: 6 sites, 62 train / 16 val / 18 test cases, device cuda
+split in_local_1: 54 shared tensors, 6 local tensors
