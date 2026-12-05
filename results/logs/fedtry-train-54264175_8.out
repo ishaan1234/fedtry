@@ -3,3 +3,8 @@ run kits__site__local__f1__s0__fg: 6 sites, 59 train / 16 val / 21 test cases, d
 split local: 0 shared tensors, 60 local tensors
 round 1/300 loss 1.3441 52s  eta 4.3h
 round 2/300 loss 1.0662 15s  eta 2.8h
+round 3/300 loss 1.0064 15s  eta 2.3h
+round 4/300 loss 0.9602 15s  eta 2.0h
+round 5/300 loss 0.9301 15s  eta 1.8h
+round 6/300 loss 0.8997 15s  eta 1.7h
+round 7/300 loss 0.8876 15s  eta 1.7h
