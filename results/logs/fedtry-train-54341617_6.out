@@ -249,3 +249,64 @@ round 245/300 loss 0.3072 7s  eta 0.1h
 round 246/300 loss 0.3157 7s  eta 0.1h
 round 247/300 loss 0.3061 7s  eta 0.1h
 round 248/300 loss 0.3056 7s  eta 0.1h
+round 249/300 loss 0.3074 7s  eta 0.1h
+round 250/300 loss 0.3114 22s  eta 0.1h
+round 251/300 loss 0.3082 7s  eta 0.1h
+round 252/300 loss 0.3100 7s  eta 0.1h
+round 253/300 loss 0.3095 7s  eta 0.1h
+round 254/300 loss 0.3094 7s  eta 0.1h
+round 255/300 loss 0.3060 7s  eta 0.1h
+round 256/300 loss 0.3074 7s  eta 0.1h
+round 257/300 loss 0.3057 7s  eta 0.1h
+round 258/300 loss 0.3052 7s  eta 0.1h
+round 259/300 loss 0.3057 7s  eta 0.1h
+round 260/300 loss 0.3049 22s  eta 0.1h
+round 261/300 loss 0.3064 7s  eta 0.1h
+round 262/300 loss 0.3044 7s  eta 0.1h
+round 263/300 loss 0.3004 7s  eta 0.1h
+round 264/300 loss 0.3048 7s  eta 0.1h
+round 265/300 loss 0.3046 7s  eta 0.1h
+round 266/300 loss 0.3025 7s  eta 0.1h
+round 267/300 loss 0.3098 7s  eta 0.1h
+round 268/300 loss 0.3063 7s  eta 0.1h
+round 269/300 loss 0.2975 7s  eta 0.1h
+round 270/300 loss 0.2976 22s  eta 0.1h
+round 271/300 loss 0.2947 7s  eta 0.1h
+round 272/300 loss 0.2978 7s  eta 0.1h
+round 273/300 loss 0.3022 7s  eta 0.1h
+round 274/300 loss 0.3008 7s  eta 0.1h
+round 275/300 loss 0.3026 7s  eta 0.1h
+round 276/300 loss 0.3018 7s  eta 0.1h
+round 277/300 loss 0.2955 7s  eta 0.1h
+round 278/300 loss 0.3031 7s  eta 0.1h
+round 279/300 loss 0.2969 7s  eta 0.0h
+round 280/300 loss 0.3006 22s  eta 0.0h
+round 281/300 loss 0.2974 7s  eta 0.0h
+round 282/300 loss 0.3022 7s  eta 0.0h
+round 283/300 loss 0.3016 7s  eta 0.0h
+round 284/300 loss 0.3013 7s  eta 0.0h
+round 285/300 loss 0.3017 7s  eta 0.0h
+round 286/300 loss 0.2979 7s  eta 0.0h
+round 287/300 loss 0.2996 7s  eta 0.0h
+round 288/300 loss 0.2982 7s  eta 0.0h
+round 289/300 loss 0.2994 7s  eta 0.0h
+round 290/300 loss 0.2959 22s  eta 0.0h
+round 291/300 loss 0.2919 7s  eta 0.0h
+round 292/300 loss 0.3021 7s  eta 0.0h
+round 293/300 loss 0.2964 7s  eta 0.0h
+round 294/300 loss 0.2960 7s  eta 0.0h
+round 295/300 loss 0.2896 7s  eta 0.0h
+round 296/300 loss 0.3003 7s  eta 0.0h
+round 297/300 loss 0.2952 7s  eta 0.0h
+round 298/300 loss 0.2934 7s  eta 0.0h
+round 299/300 loss 0.2953 7s  eta 0.0h
+round 300/300 loss 0.2956 22s  eta 0.0h
+{
+  "run_name": "site__out_local_1__cap10@site01+site18__f0__s0__capexp",
+  "n_test_cases": 259,
+  "hours": 0.71,
+  "dice_WT": 0.8483597762354178,
+  "dice_TC": 0.758502088021629,
+  "dice_ET": 0.7615794712515935,
+  "dice_mean": 0.7894804451695467
+}
