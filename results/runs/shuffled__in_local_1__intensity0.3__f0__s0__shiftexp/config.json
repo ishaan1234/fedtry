@@ -1,0 +1,616 @@
+{
+  "dataset": "brats",
+  "data_dir": "data/fets2022_prep",
+  "partition": "partitions/fets2022/partitioning_1.csv",
+  "split": "in_local_1",
+  "het": "shuffled",
+  "shift": "intensity",
+  "shift_strength": 0.3,
+  "cap_sites": "",
+  "fold": 0,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "rounds": 300,
+  "local_epochs": 1,
+  "fg_prob": 0.0,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "shiftexp",
+  "device": "cuda",
+  "run_name": "shuffled__in_local_1__intensity0.3__f0__s0__shiftexp",
+  "clients": {
+    "site01": {
+      "n_train": 326,
+      "n_val": 82,
+      "n_test": 103,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.9382,
+          0.9666,
+          1.5838,
+          1.0798
+        ],
+        "offset": [
+          0.1046,
+          0.2229,
+          -0.2504,
+          0.2485
+        ]
+      }
+    },
+    "site02": {
+      "n_train": 3,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.1613,
+          1.0284,
+          1.0901,
+          1.7249
+        ],
+        "offset": [
+          -0.1449,
+          -0.461,
+          0.158,
+          0.0636
+        ]
+      }
+    },
+    "site03": {
+      "n_train": 10,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          2.2632,
+          1.025,
+          0.9764,
+          1.032
+        ],
+        "offset": [
+          -0.2932,
+          0.1209,
+          0.1833,
+          0.1286
+        ]
+      }
+    },
+    "site04": {
+      "n_train": 30,
+      "n_val": 7,
+      "n_test": 10,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0611,
+          1.0684,
+          1.6507,
+          0.9724
+        ],
+        "offset": [
+          -0.0992,
+          -0.0528,
+          -0.1446,
+          -0.0286
+        ]
+      }
+    },
+    "site05": {
+      "n_train": 14,
+      "n_val": 3,
+      "n_test": 5,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.8113,
+          1.6564,
+          1.1074,
+          0.7732
+        ],
+        "offset": [
+          0.3673,
+          -0.276,
+          0.5425,
+          0.0655
+        ]
+      }
+    },
+    "site06": {
+      "n_train": 22,
+      "n_val": 5,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.7537,
+          1.3788,
+          1.1549,
+          1.5546
+        ],
+        "offset": [
+          -0.2295,
+          -0.2745,
+          -0.3856,
+          0.1882
+        ]
+      }
+    },
+    "site07": {
+      "n_train": 7,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0332,
+          1.2416,
+          0.9668,
+          1.6949
+        ],
+        "offset": [
+          -0.3622,
+          0.6957,
+          -0.3661,
+          -0.4055
+        ]
+      }
+    },
+    "site08": {
+      "n_train": 5,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0177,
+          1.1261,
+          1.1723,
+          0.9098
+        ],
+        "offset": [
+          -0.9869,
+          0.1244,
+          -0.0185,
+          -0.1716
+        ]
+      }
+    },
+    "site09": {
+      "n_train": 2,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.2718,
+          0.6574,
+          0.8627,
+          0.6942
+        ],
+        "offset": [
+          -0.4883,
+          0.7905,
+          0.4714,
+          -0.1341
+        ]
+      }
+    },
+    "site10": {
+      "n_train": 5,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.9003,
+          0.7628,
+          0.9372,
+          1.1955
+        ],
+        "offset": [
+          -0.0124,
+          0.0035,
+          -0.1991,
+          -0.44
+        ]
+      }
+    },
+    "site11": {
+      "n_train": 9,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.007,
+          1.0731,
+          0.906,
+          0.8541
+        ],
+        "offset": [
+          0.0738,
+          0.5541,
+          -0.1828,
+          -0.293
+        ]
+      }
+    },
+    "site12": {
+      "n_train": 6,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.2293,
+          1.2405,
+          0.5017,
+          1.3416
+        ],
+        "offset": [
+          -0.2761,
+          -0.1603,
+          -0.2865,
+          -0.4283
+        ]
+      }
+    },
+    "site13": {
+      "n_train": 22,
+      "n_val": 6,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.3116,
+          1.5735,
+          1.0568,
+          0.8452
+        ],
+        "offset": [
+          -0.1551,
+          -0.72,
+          -0.23,
+          0.0499
+        ]
+      }
+    },
+    "site14": {
+      "n_train": 3,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.4706,
+          1.0444,
+          1.942,
+          1.0987
+        ],
+        "offset": [
+          0.4686,
+          0.0639,
+          0.2058,
+          0.6701
+        ]
+      }
+    },
+    "site15": {
+      "n_train": 8,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.9966,
+          1.1206,
+          1.6408,
+          0.9392
+        ],
+        "offset": [
+          -0.0794,
+          0.687,
+          0.1737,
+          -0.3285
+        ]
+      }
+    },
+    "site16": {
+      "n_train": 19,
+      "n_val": 5,
+      "n_test": 6,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.1461,
+          0.7057,
+          1.0318,
+          0.5541
+        ],
+        "offset": [
+          -0.5029,
+          -0.4353,
+          0.3252,
+          0.2285
+        ]
+      }
+    },
+    "site17": {
+      "n_train": 6,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.6585,
+          1.3866,
+          0.8076,
+          0.8599
+        ],
+        "offset": [
+          -0.1109,
+          -0.0787,
+          0.1766,
+          -0.0819
+        ]
+      }
+    },
+    "site18": {
+      "n_train": 244,
+      "n_val": 61,
+      "n_test": 77,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.2648,
+          1.2011,
+          0.5817,
+          1.0957
+        ],
+        "offset": [
+          -0.2967,
+          -0.8331,
+          -0.0678,
+          -0.0925
+        ]
+      }
+    },
+    "site19": {
+      "n_train": 2,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.93,
+          0.996,
+          1.5227,
+          0.8785
+        ],
+        "offset": [
+          0.4389,
+          0.0254,
+          -0.0225,
+          0.0442
+        ]
+      }
+    },
+    "site20": {
+      "n_train": 21,
+      "n_val": 5,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.9852,
+          1.0869,
+          1.113,
+          0.8099
+        ],
+        "offset": [
+          -0.65,
+          0.0502,
+          0.3546,
+          0.2811
+        ]
+      }
+    },
+    "site21": {
+      "n_train": 22,
+      "n_val": 6,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.2102,
+          1.1404,
+          1.5341,
+          0.9119
+        ],
+        "offset": [
+          -0.1057,
+          0.2328,
+          -0.4376,
+          0.2922
+        ]
+      }
+    },
+    "site22": {
+      "n_train": 4,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.2635,
+          1.1895,
+          0.74,
+          0.7846
+        ],
+        "offset": [
+          0.1859,
+          0.235,
+          -0.1707,
+          0.2781
+        ]
+      }
+    },
+    "site23": {
+      "n_train": 3,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0692,
+          1.0266,
+          1.3884,
+          1.2612
+        ],
+        "offset": [
+          0.2871,
+          0.2752,
+          0.384,
+          -0.1316
+        ]
+      }
+    }
+  }
+}
