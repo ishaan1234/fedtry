@@ -1,3 +1,4 @@
 task 33: --split encoder_local --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
 run kits__site__encoder_local__f4__s0__fg: 6 sites, 63 train / 16 val / 17 test cases, device cuda
 split encoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.3414 47s  eta 3.9h
