@@ -1,1 +1,22 @@
 task 3: --split out_local_1 --het shuffled --fold 0 --tag shiftexp
+run shuffled__out_local_1__f0__s0__shiftexp: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+split out_local_1: 58 shared tensors, 2 local tensors
+round 1/300 loss 1.1557 89s  eta 7.4h
+round 2/300 loss 0.7326 20s  eta 4.5h
+round 3/300 loss 0.5794 20s  eta 3.5h
+round 4/300 loss 0.5242 20s  eta 3.1h
+round 5/300 loss 0.4875 20s  eta 2.8h
+round 6/300 loss 0.4603 20s  eta 2.6h
+round 7/300 loss 0.4437 20s  eta 2.4h
+round 8/300 loss 0.4245 20s  eta 2.3h
+round 9/300 loss 0.4110 20s  eta 2.2h
+round 10/300 loss 0.3976 100s  eta 2.8h
+round 11/300 loss 0.3776 20s  eta 2.7h
+round 12/300 loss 0.3711 20s  eta 2.6h
+round 13/300 loss 0.3618 20s  eta 2.5h
+round 14/300 loss 0.3510 20s  eta 2.4h
+round 15/300 loss 0.3363 20s  eta 2.4h
+round 16/300 loss 0.3281 20s  eta 2.3h
+round 17/300 loss 0.3220 20s  eta 2.3h
+round 18/300 loss 0.3144 20s  eta 2.2h
+round 19/300 loss 0.3100 20s  eta 2.2h
