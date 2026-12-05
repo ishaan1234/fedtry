@@ -315,3 +315,4 @@ finetune kits_site5: best epoch 5, val 0.7948 (start 0.7932)
   "dice_Tumor": 0.4732665217695325,
   "dice_mean": 0.7049993916626397
 }
+push_results: pushed (array task 43 ended)
