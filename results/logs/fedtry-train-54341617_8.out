@@ -1,0 +1,10 @@
+task 8: --split decoder_local --het site --fold 0 --client_cap 10 --cap_sites site01,site18 --tag capexp
+run site__decoder_local__cap10@site01+site18__f0__s0__capexp: 23 sites, 243 train / 199 val / 259 test cases, device cuda
+split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.5037 49s  eta 4.1h
+round 2/300 loss 1.4089 7s  eta 2.3h
+round 3/300 loss 1.3496 7s  eta 1.7h
+round 4/300 loss 1.3042 7s  eta 1.4h
+round 5/300 loss 1.2658 7s  eta 1.2h
+round 6/300 loss 1.2298 7s  eta 1.1h
+round 7/300 loss 1.2008 7s  eta 1.0h
