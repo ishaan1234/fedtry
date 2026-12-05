@@ -309,3 +309,4 @@ round 300/300 loss 0.1227 20s  eta 0.0h
   "dice_Tumor": 0.3600071098347331,
   "dice_mean": 0.6223327199972429
 }
+push_results: pushed (array task 19 ended)

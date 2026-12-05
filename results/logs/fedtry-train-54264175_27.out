@@ -1,0 +1,1 @@
+task 27: --split decoder_local --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
