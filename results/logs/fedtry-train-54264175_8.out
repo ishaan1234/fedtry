@@ -1,3 +1,5 @@
 task 8: --split local --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
 run kits__site__local__f1__s0__fg: 6 sites, 59 train / 16 val / 21 test cases, device cuda
 split local: 0 shared tensors, 60 local tensors
+round 1/300 loss 1.3441 52s  eta 4.3h
+round 2/300 loss 1.0662 15s  eta 2.8h
