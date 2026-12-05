@@ -1,0 +1,1 @@
+task 3: --split decoder_local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --tag capexp
