@@ -1,0 +1,382 @@
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split playerfl --het site_modality --fold 0
+--split playerfl --het site_modality --fold 1
+--split playerfl --het site_modality --fold 2
+--split playerfl --het site_modality --fold 3
+--split playerfl --het site_modality --fold 4
+--split playerfl --het modality --fold 0
+--split playerfl --het modality --fold 1
+--split playerfl --het modality --fold 2
+--split playerfl --het modality --fold 3
+--split playerfl --het modality --fold 4
+--split playerfl --het site --fold 0
+--split playerfl --het site --fold 1
+--split playerfl --het site --fold 2
+--split playerfl --het site --fold 3
+--split playerfl --het site --fold 4
+--split out_local_2 --het site_modality --fold 0
+--split out_local_2 --het site_modality --fold 1
+--split out_local_2 --het site_modality --fold 2
+--split out_local_2 --het site_modality --fold 3
+--split out_local_2 --het site_modality --fold 4
+--split out_local_3 --het site_modality --fold 0
+--split out_local_3 --het site_modality --fold 1
+--split out_local_3 --het site_modality --fold 2
+--split out_local_3 --het site_modality --fold 3
+--split out_local_3 --het site_modality --fold 4
+--split out_local_4 --het site_modality --fold 0
+--split out_local_4 --het site_modality --fold 1
+--split out_local_4 --het site_modality --fold 2
+--split out_local_4 --het site_modality --fold 3
+--split out_local_4 --het site_modality --fold 4
+--split out_local_6 --het site_modality --fold 0
+--split out_local_6 --het site_modality --fold 1
+--split out_local_6 --het site_modality --fold 2
+--split out_local_6 --het site_modality --fold 3
+--split out_local_6 --het site_modality --fold 4
+--split out_local_7 --het site_modality --fold 0
+--split out_local_7 --het site_modality --fold 1
+--split out_local_7 --het site_modality --fold 2
+--split out_local_7 --het site_modality --fold 3
+--split out_local_7 --het site_modality --fold 4
+--split out_local_8 --het site_modality --fold 0
+--split out_local_8 --het site_modality --fold 1
+--split out_local_8 --het site_modality --fold 2
+--split out_local_8 --het site_modality --fold 3
+--split out_local_8 --het site_modality --fold 4
+--split out_local_9 --het site_modality --fold 0
+--split out_local_9 --het site_modality --fold 1
+--split out_local_9 --het site_modality --fold 2
+--split out_local_9 --het site_modality --fold 3
+--split out_local_9 --het site_modality --fold 4
+--split out_local_2 --het modality --fold 0
+--split out_local_2 --het modality --fold 1
+--split out_local_2 --het modality --fold 2
+--split out_local_2 --het modality --fold 3
+--split out_local_2 --het modality --fold 4
+--split out_local_3 --het modality --fold 0
+--split out_local_3 --het modality --fold 1
+--split out_local_3 --het modality --fold 2
+--split out_local_3 --het modality --fold 3
+--split out_local_3 --het modality --fold 4
+--split out_local_4 --het modality --fold 0
+--split out_local_4 --het modality --fold 1
+--split out_local_4 --het modality --fold 2
+--split out_local_4 --het modality --fold 3
+--split out_local_4 --het modality --fold 4
+--split out_local_6 --het modality --fold 0
+--split out_local_6 --het modality --fold 1
+--split out_local_6 --het modality --fold 2
+--split out_local_6 --het modality --fold 3
+--split out_local_6 --het modality --fold 4
+--split out_local_7 --het modality --fold 0
+--split out_local_7 --het modality --fold 1
+--split out_local_7 --het modality --fold 2
+--split out_local_7 --het modality --fold 3
+--split out_local_7 --het modality --fold 4
+--split out_local_8 --het modality --fold 0
+--split out_local_8 --het modality --fold 1
+--split out_local_8 --het modality --fold 2
+--split out_local_8 --het modality --fold 3
+--split out_local_8 --het modality --fold 4
+--split out_local_9 --het modality --fold 0
+--split out_local_9 --het modality --fold 1
+--split out_local_9 --het modality --fold 2
+--split out_local_9 --het modality --fold 3
+--split out_local_9 --het modality --fold 4
+--split fedavg --finetune_epochs 30 --het site_modality --fold 0 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 1 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 2 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 3 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 4 --fusion late
+--split out_local_1 --het site_modality --fold 0 --fusion late
+--split out_local_1 --het site_modality --fold 1 --fusion late
+--split out_local_1 --het site_modality --fold 2 --fusion late
+--split out_local_1 --het site_modality --fold 3 --fusion late
+--split out_local_1 --het site_modality --fold 4 --fusion late
+--split in_local_1 --het site_modality --fold 0 --fusion late
+--split in_local_1 --het site_modality --fold 1 --fusion late
+--split in_local_1 --het site_modality --fold 2 --fusion late
+--split in_local_1 --het site_modality --fold 3 --fusion late
+--split in_local_1 --het site_modality --fold 4 --fusion late
+--split fusion_local --het site_modality --fold 0 --fusion late
+--split fusion_local --het site_modality --fold 1 --fusion late
+--split fusion_local --het site_modality --fold 2 --fusion late
+--split fusion_local --het site_modality --fold 3 --fusion late
+--split fusion_local --het site_modality --fold 4 --fusion late
+--split norm_local --het site_modality --fold 0 --fusion late
+--split norm_local --het site_modality --fold 1 --fusion late
+--split norm_local --het site_modality --fold 2 --fusion late
+--split norm_local --het site_modality --fold 3 --fusion late
+--split norm_local --het site_modality --fold 4 --fusion late
+--split fedavg --het site_modality --fold 0 --fusion late
+--split fedavg --het site_modality --fold 1 --fusion late
+--split fedavg --het site_modality --fold 2 --fusion late
+--split fedavg --het site_modality --fold 3 --fusion late
+--split fedavg --het site_modality --fold 4 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 0 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 1 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 2 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 3 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 4 --fusion late
+--split out_local_1 --het site --fold 0 --fusion late
+--split out_local_1 --het site --fold 1 --fusion late
+--split out_local_1 --het site --fold 2 --fusion late
+--split out_local_1 --het site --fold 3 --fusion late
+--split out_local_1 --het site --fold 4 --fusion late
+--split in_local_1 --het site --fold 0 --fusion late
+--split in_local_1 --het site --fold 1 --fusion late
+--split in_local_1 --het site --fold 2 --fusion late
+--split in_local_1 --het site --fold 3 --fusion late
+--split in_local_1 --het site --fold 4 --fusion late
+--split fusion_local --het site --fold 0 --fusion late
+--split fusion_local --het site --fold 1 --fusion late
+--split fusion_local --het site --fold 2 --fusion late
+--split fusion_local --het site --fold 3 --fusion late
+--split fusion_local --het site --fold 4 --fusion late
+--split norm_local --het site --fold 0 --fusion late
+--split norm_local --het site --fold 1 --fusion late
+--split norm_local --het site --fold 2 --fusion late
+--split norm_local --het site --fold 3 --fusion late
+--split norm_local --het site --fold 4 --fusion late
+--split fedavg --het site --fold 0 --fusion late
+--split fedavg --het site --fold 1 --fusion late
+--split fedavg --het site --fold 2 --fusion late
+--split fedavg --het site --fold 3 --fusion late
+--split fedavg --het site --fold 4 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 0 --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 1 --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 2 --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 3 --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 4 --norm batch
+--split norm_local --het site --fold 0 --norm batch
+--split norm_local --het site --fold 1 --norm batch
+--split norm_local --het site --fold 2 --norm batch
+--split norm_local --het site --fold 3 --norm batch
+--split norm_local --het site --fold 4 --norm batch
+--split fedavg --het site --fold 0 --norm batch
+--split fedavg --het site --fold 1 --norm batch
+--split fedavg --het site --fold 2 --norm batch
+--split fedavg --het site --fold 3 --norm batch
+--split fedavg --het site --fold 4 --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 0 --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 1 --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 2 --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 3 --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 4 --norm batch
+--split norm_local --het site_modality --fold 0 --norm batch
+--split norm_local --het site_modality --fold 1 --norm batch
+--split norm_local --het site_modality --fold 2 --norm batch
+--split norm_local --het site_modality --fold 3 --norm batch
+--split norm_local --het site_modality --fold 4 --norm batch
+--split fedavg --het site_modality --fold 0 --norm batch
+--split fedavg --het site_modality --fold 1 --norm batch
+--split fedavg --het site_modality --fold 2 --norm batch
+--split fedavg --het site_modality --fold 3 --norm batch
+--split fedavg --het site_modality --fold 4 --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 0 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 1 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 2 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 3 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 4 --arch segresnet --norm batch
+--split norm_local --het site --fold 0 --arch segresnet --norm batch
+--split norm_local --het site --fold 1 --arch segresnet --norm batch
+--split norm_local --het site --fold 2 --arch segresnet --norm batch
+--split norm_local --het site --fold 3 --arch segresnet --norm batch
+--split norm_local --het site --fold 4 --arch segresnet --norm batch
+--split fedavg --het site --fold 0 --arch segresnet --norm batch
+--split fedavg --het site --fold 1 --arch segresnet --norm batch
+--split fedavg --het site --fold 2 --arch segresnet --norm batch
+--split fedavg --het site --fold 3 --arch segresnet --norm batch
+--split fedavg --het site --fold 4 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 0 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 1 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 2 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 3 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site_modality --fold 4 --arch segresnet --norm batch
+--split norm_local --het site_modality --fold 0 --arch segresnet --norm batch
+--split norm_local --het site_modality --fold 1 --arch segresnet --norm batch
+--split norm_local --het site_modality --fold 2 --arch segresnet --norm batch
+--split norm_local --het site_modality --fold 3 --arch segresnet --norm batch
+--split norm_local --het site_modality --fold 4 --arch segresnet --norm batch
+--split fedavg --het site_modality --fold 0 --arch segresnet --norm batch
+--split fedavg --het site_modality --fold 1 --arch segresnet --norm batch
+--split fedavg --het site_modality --fold 2 --arch segresnet --norm batch
+--split fedavg --het site_modality --fold 3 --arch segresnet --norm batch
+--split fedavg --het site_modality --fold 4 --arch segresnet --norm batch
+--split fedavg --finetune_epochs 30 --het site --fold 0 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site --fold 1 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site --fold 2 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site --fold 3 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site --fold 4 --arch segresnet
+--split norm_local --het site --fold 0 --arch segresnet
+--split norm_local --het site --fold 1 --arch segresnet
+--split norm_local --het site --fold 2 --arch segresnet
+--split norm_local --het site --fold 3 --arch segresnet
+--split norm_local --het site --fold 4 --arch segresnet
+--split out_local_1 --het site --fold 0 --arch segresnet
+--split out_local_1 --het site --fold 1 --arch segresnet
+--split out_local_1 --het site --fold 2 --arch segresnet
+--split out_local_1 --het site --fold 3 --arch segresnet
+--split out_local_1 --het site --fold 4 --arch segresnet
+--split in_local_1 --het site --fold 0 --arch segresnet
+--split in_local_1 --het site --fold 1 --arch segresnet
+--split in_local_1 --het site --fold 2 --arch segresnet
+--split in_local_1 --het site --fold 3 --arch segresnet
+--split in_local_1 --het site --fold 4 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site_modality --fold 0 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site_modality --fold 1 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site_modality --fold 2 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site_modality --fold 3 --arch segresnet
+--split fedavg --finetune_epochs 30 --het site_modality --fold 4 --arch segresnet
+--split norm_local --het site_modality --fold 0 --arch segresnet
+--split norm_local --het site_modality --fold 1 --arch segresnet
+--split norm_local --het site_modality --fold 2 --arch segresnet
+--split norm_local --het site_modality --fold 3 --arch segresnet
+--split norm_local --het site_modality --fold 4 --arch segresnet
+--split out_local_1 --het site_modality --fold 0 --arch segresnet
+--split out_local_1 --het site_modality --fold 1 --arch segresnet
+--split out_local_1 --het site_modality --fold 2 --arch segresnet
+--split out_local_1 --het site_modality --fold 3 --arch segresnet
+--split out_local_1 --het site_modality --fold 4 --arch segresnet
+--split in_local_1 --het site_modality --fold 0 --arch segresnet
+--split in_local_1 --het site_modality --fold 1 --arch segresnet
+--split in_local_1 --het site_modality --fold 2 --arch segresnet
+--split in_local_1 --het site_modality --fold 3 --arch segresnet
+--split in_local_1 --het site_modality --fold 4 --arch segresnet
+--split out_local_2 --het site --fold 0
+--split out_local_2 --het site --fold 1
+--split out_local_2 --het site --fold 2
+--split out_local_2 --het site --fold 3
+--split out_local_2 --het site --fold 4
+--split out_local_3 --het site --fold 0
+--split out_local_3 --het site --fold 1
+--split out_local_3 --het site --fold 2
+--split out_local_3 --het site --fold 3
+--split out_local_3 --het site --fold 4
+--split out_local_4 --het site --fold 0
+--split out_local_4 --het site --fold 1
+--split out_local_4 --het site --fold 2
+--split out_local_4 --het site --fold 3
+--split out_local_4 --het site --fold 4
+--split out_local_6 --het site --fold 0
+--split out_local_6 --het site --fold 1
+--split out_local_6 --het site --fold 2
+--split out_local_6 --het site --fold 3
+--split out_local_6 --het site --fold 4
+--split out_local_7 --het site --fold 0
+--split out_local_7 --het site --fold 1
+--split out_local_7 --het site --fold 2
+--split out_local_7 --het site --fold 3
+--split out_local_7 --het site --fold 4
+--split out_local_8 --het site --fold 0
+--split out_local_8 --het site --fold 1
+--split out_local_8 --het site --fold 2
+--split out_local_8 --het site --fold 3
+--split out_local_8 --het site --fold 4
+--split out_local_9 --het site --fold 0
+--split out_local_9 --het site --fold 1
+--split out_local_9 --het site --fold 2
+--split out_local_9 --het site --fold 3
+--split out_local_9 --het site --fold 4
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 0
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 1
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 2
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 3
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 4
+--split fedavg --algo ditto --prox_mu 0.1 --het site --fold 0
+--split fedavg --algo ditto --prox_mu 0.1 --het site --fold 1
+--split fedavg --algo ditto --prox_mu 0.1 --het site --fold 2
+--split fedavg --algo ditto --prox_mu 0.1 --het site --fold 3
+--split fedavg --algo ditto --prox_mu 0.1 --het site --fold 4
+--split fedavg --algo ditto --prox_mu 1 --het site --fold 0
+--split fedavg --algo ditto --prox_mu 1 --het site --fold 1
+--split fedavg --algo ditto --prox_mu 1 --het site --fold 2
+--split fedavg --algo ditto --prox_mu 1 --het site --fold 3
+--split fedavg --algo ditto --prox_mu 1 --het site --fold 4
+--split out_local_1 --alternate --het site --fold 0
+--split out_local_1 --alternate --het site --fold 1
+--split out_local_1 --alternate --het site --fold 2
+--split out_local_1 --alternate --het site --fold 3
+--split out_local_1 --alternate --het site --fold 4
+--split fedavg --algo centralized --het site --fold 0
+--split fedavg --algo centralized --het site --fold 1
+--split fedavg --algo centralized --het site --fold 2
+--split fedavg --algo centralized --het site --fold 3
+--split fedavg --algo centralized --het site --fold 4
+--split fedavg --algo centralized --finetune_epochs 30 --het site --fold 0
+--split fedavg --algo centralized --finetune_epochs 30 --het site --fold 1
+--split fedavg --algo centralized --finetune_epochs 30 --het site --fold 2
+--split fedavg --algo centralized --finetune_epochs 30 --het site --fold 3
+--split fedavg --algo centralized --finetune_epochs 30 --het site --fold 4
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site_modality --fold 0
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site_modality --fold 1
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site_modality --fold 2
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site_modality --fold 3
+--split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site_modality --fold 4
+--split fedavg --algo ditto --prox_mu 0.1 --het site_modality --fold 0
+--split fedavg --algo ditto --prox_mu 0.1 --het site_modality --fold 1
+--split fedavg --algo ditto --prox_mu 0.1 --het site_modality --fold 2
+--split fedavg --algo ditto --prox_mu 0.1 --het site_modality --fold 3
+--split fedavg --algo ditto --prox_mu 0.1 --het site_modality --fold 4
+--split fedavg --algo ditto --prox_mu 1 --het site_modality --fold 0
+--split fedavg --algo ditto --prox_mu 1 --het site_modality --fold 1
+--split fedavg --algo ditto --prox_mu 1 --het site_modality --fold 2
+--split fedavg --algo ditto --prox_mu 1 --het site_modality --fold 3
+--split fedavg --algo ditto --prox_mu 1 --het site_modality --fold 4
+--split out_local_1 --alternate --het site_modality --fold 0
+--split out_local_1 --alternate --het site_modality --fold 1
+--split out_local_1 --alternate --het site_modality --fold 2
+--split out_local_1 --alternate --het site_modality --fold 3
+--split out_local_1 --alternate --het site_modality --fold 4
+--split fedavg --algo centralized --het site_modality --fold 0
+--split fedavg --algo centralized --het site_modality --fold 1
+--split fedavg --algo centralized --het site_modality --fold 2
+--split fedavg --algo centralized --het site_modality --fold 3
+--split fedavg --algo centralized --het site_modality --fold 4
+--split fedavg --algo centralized --finetune_epochs 30 --het site_modality --fold 0
+--split fedavg --algo centralized --finetune_epochs 30 --het site_modality --fold 1
+--split fedavg --algo centralized --finetune_epochs 30 --het site_modality --fold 2
+--split fedavg --algo centralized --finetune_epochs 30 --het site_modality --fold 3
+--split fedavg --algo centralized --finetune_epochs 30 --het site_modality --fold 4

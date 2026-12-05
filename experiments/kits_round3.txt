@@ -1,0 +1,5 @@
+--split playerfl --het site --fold 0 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split playerfl --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split playerfl --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split playerfl --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
+--split playerfl --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg

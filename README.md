@@ -1,10 +1,10 @@
 <div align="center">
 
-# Where to Personalize?
+# When, Where, and Why to Personalize
 
-**Which parts of a 3D segmentation network should hospitals share in federated learning, and which should each keep for itself?**
+**Reconciling conflicting findings in federated medical image segmentation: which parts of a 3D network should hospitals share, which should each keep, and when does keeping any of it local during federated training pay off?**
 
-*A controlled study across three public datasets: 23 brain-tumour hospitals, 6 kidney-CT hospitals and a multi-scanner stroke MRI set.*
+*A controlled study across three public datasets (23 brain-tumour hospitals, 6 kidney-CT hospitals, a multi-scanner stroke MRI set) that varies one factor at a time: where the network is personalized, how much data a hospital has, which sequences it holds, and how the network fuses them.*
 
 </div>
 
@@ -12,7 +12,9 @@
 
 ## Main findings
 
-1. **Where to personalize depends on what differs between hospitals.**
+Local fine-tuning is itself personalization. What this study questions is personalization *during federated training* (keeping blocks local while the rest is averaged), measured against FedAvg followed by local fine-tuning.
+
+1. **The preferred location depends on what differs between hospitals.**
    With real hospitals and all MRI sequences, keeping the output **head** local beats keeping the input **stem** local.
    When the same hospitals also lack some sequences, the stem wins instead.
 
@@ -27,13 +29,14 @@
    The head wins at 22 of 23 hospitals in each of two seeds. On kidney CT (KiTS) the head also wins at all 6 hospitals (+0.045, p = 0.004).
    On stroke MRI (ISLES) the head wins too, but the reversal with missing sequences does **not** replicate (change −0.013, p = 0.14).
 
-2. **Personalizing large blocks costs small hospitals, and the cost shrinks as hospitals grow.**
+2. **Extensive block personalization can disproportionately harm data-scarce hospitals.** The cost shrinks as hospitals grow.
    Cost against FedAvg + fine-tuning at a hospital with 8 training cases (BraTS, real hospitals):
    whole model −0.166, decoder −0.092, encoder −0.074, stem −0.043, normalization −0.007, head +0.004 (n.s.) Dice.
    The large-block costs shrink significantly with each doubling of hospital size. On KiTS, a local encoder, decoder or whole model costs small hospitals 0.17–0.23 Dice;
-   on ISLES 0.12–0.21. Large hospitals are barely affected, so heavy personalization widens the gap between large and small hospitals.
+   on ISLES 0.12–0.21 (dataset-specific estimates with confidence intervals in [mixed_models.md](results/final/mixed_models.md)). Large hospitals are barely affected, so heavy personalization widens the gap between large and small hospitals.
+   That data scarcity limits personalization is known in other settings (e.g. fine-tuning in [federated multiple-sclerosis prognosis, *npj Digital Medicine* 2025](https://www.nature.com/articles/s41746-025-01788-8)); the contribution here is how the cost depends jointly on personalization depth, hospital size and sequence availability in segmentation.
 
-3. **FedAvg followed by local fine-tuning is never reliably beaten.** On matched cases, the best alternatives (local head, with or without fine-tuning) are within 0.001 Dice of it.
+3. **The partial-personalization methods evaluated show no consistent advantage over FedAvg followed by local fine-tuning.** On matched cases, the best alternatives (local head, with or without fine-tuning) are within 0.001 Dice of it.
 
 4. **Hospitals holding a single MRI sequence are rescued cheaply.** A local stem or local normalization lifts them by 0.08–0.15 Dice over FedAvg, about as much as full fine-tuning.
 
@@ -47,6 +50,21 @@ The pipeline reproduces the published FeTS 2022 benchmark (Manthe et al., 2024) 
 
 ![Cost of keeping each block local, by hospital size](results/final/figures/fig2_size_cost.png)
 *Figure 2. Dice change against FedAvg + fine-tuning by hospital size. Large local blocks cost small hospitals up to about 0.3 Dice and the two large hospitals almost nothing.*
+
+## How this relates to recent work
+
+| | [PLayer-FL](https://arxiv.org/abs/2410.08793) (MLSys 2026) | [FL-MedSegBench](https://arxiv.org/abs/2602.04044) (2026) | This study |
+| --- | --- | --- | --- |
+| Goal | choose which layers to federate | benchmark FL algorithms | explain when and where personalization pays |
+| Personalization location | chosen by a one-epoch rule, **prefix only** (first layers federated, rest local) | fixed by each method | controlled variable, any block |
+| FeTS hospitals | — (classification) | 9 (sites with ≤ 30 patients excluded) | all 23, including 4–30-case sites |
+| Missing sequences | — | not a factor | explicit factor |
+| Hospital size | — | not manipulated | capped experimentally |
+| FedAvg + local fine-tuning | — | not among its 13 methods | primary reference |
+
+- **PLayer-FL** can only keep a *suffix* of the network local, so it cannot select stem, normalization or stem+head personalization. We compare three things separately: its own choice, the best prefix split, and the best split overall ([analysis](scripts/prefix_space.py)). The aim is to separate a weak selection rule from a restricted search space, not to show that PLayer-FL fails. A preliminary result from existing runs, before the PLayer-FL runs and with 4 of 11 prefix splits available: with sequences missing (BraTS), the best split chosen on validation beats the best prefix split by +0.0125 Dice (p = 3 × 10⁻⁷). With all sequences, on KiTS and on ISLES the two coincide ([table](results/final/prefix_space.md)).
+- **FL-MedSegBench** reports FedBN as consistently strong. Our FedBN-like split uses instance norm, so a batch-norm DynUNet and SegResNet test true FedBN, with running statistics kept local ([`arch.txt`](experiments/arch.txt)). FedRep, Ditto and FedProx are added as baselines in their own right; FedRep is not one of FL-MedSegBench's methods.
+- **[BLOSSOM](https://arxiv.org/abs/2603.27552)** and **[FedMEPD](https://github.com/ccarliu/FedMEPD)** encode each modality separately and personalize fusion or decoding; our network fuses sequences at its first convolution. A late-fusion version of the same network tests whether the best place to personalize moves with the fusion point ([`fusion.txt`](experiments/fusion.txt)). That would explain the disagreement rather than add to it. It is a hypothesis until those runs finish.
 
 ## The question
 
@@ -64,7 +82,7 @@ Hospitals train one model together by exchanging weights, never scans. Each hosp
 | `encoder_local` | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 63% |
 | `local` | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 100% |
 
-`norm_local` keeps only the normalization layers local, throughout the network. [`pflseg/splits.py`](pflseg/splits.py) defines 20 named splits (18 distinct: `encoder_local` = `in_local_5`, `decoder_local` = `out_local_5`), including a parameter-matched pair, `norm_only_stem` and `norm_only_dec4`, with exactly 128 local parameters each. Any split can be combined with 30 epochs of local fine-tuning (`+ft`). A local head has 99 parameters and a local stem 31,232, so the matched pair tests location with size held fixed.
+`norm_local` keeps only the normalization layers local, throughout the network. [`pflseg/splits.py`](pflseg/splits.py) defines 25 named splits (22 distinct on DynUNet: `encoder_local` = `in_local_5`, `decoder_local` = `out_local_5`, and `fusion_local` exists only in the late-fusion network). They include the full prefix space (`fedavg`, `out_local_1`–`out_local_9`, `local`) and a parameter-matched pair, `norm_only_stem` and `norm_only_dec4`, with exactly 128 local parameters each. Any split can be combined with 30 epochs of local fine-tuning (`+ft`). A local head has 99 parameters and a local stem 31,232, so the matched pair tests location with size held fixed.
 
 ## Datasets
 
@@ -86,6 +104,8 @@ Settings: **real hospitals** (scanner, population and annotation differences); *
 
 ## Experiments in progress
 
+Running or queued:
+
 | Grid | Question | Runs |
 | --- | --- | --: |
 | [`shift.txt`](experiments/shift.txt) | Shuffle hospitals, then inject one difference: a hospital-specific intensity calibration (input side) or annotation style (output side). Does the best split follow where the difference enters the network? | 60 |
@@ -94,7 +114,18 @@ Settings: **real hospitals** (scanner, population and annotation differences); *
 | [`modassign.txt`](experiments/modassign.txt) | Two more random assignments of which hospital lacks which sequence: is the reversal a property of one draw? | 48 |
 | [`seed1_rest.txt`](experiments/seed1_rest.txt) | Second seed for the local, encoder and decoder splits, so every main method has two seeds | 45 |
 
-`python scripts/experiment_tests.py` analyses the first two as runs arrive.
+Next, in order of priority (all in [`round3.txt`](experiments/round3.txt), 382 BraTS runs, plus [`isles_round3.txt`](experiments/isles_round3.txt) and [`kits_round3.txt`](experiments/kits_round3.txt)):
+
+| Grid | Question | Runs |
+| --- | --- | --: |
+| [`capctl.txt`](experiments/capctl.txt) | Capping a hospital cuts its data, its SGD steps per round and its aggregation weight at once. Keep the steps, the weight, or both at their uncapped values: is the cost caused by the missing information? | 42 |
+| [`playerfl.txt`](experiments/playerfl.txt) | PLayer-FL's own choice (one-epoch rule, threshold 2; the choice at 1.5, 3 and 5 is recorded) | 15 (+15 ISLES, 5 KiTS) |
+| [`prefix.txt`](experiments/prefix.txt) | The rest of PLayer-FL's search space (`out_local_2`–`4`, `6`–`9`), so the best prefix split is known | 105 |
+| [`fusion.txt`](experiments/fusion.txt) | Same network with one half-width encoder per sequence and a learned fusion block at every level (22.7M vs 22.6M parameters). Does the best location move from the stem to the fusion block? | 60 (+60 ISLES) |
+| [`arch.txt`](experiments/arch.txt) | Architecture × normalization: DynUNet or SegResNet, instance or batch norm (true FedBN) | 100 |
+| [`baselines.txt`](experiments/baselines.txt) | FedProx + fine-tuning, Ditto (λ 0.1, 1), FedRep-style alternating updates, centralized training with and without fine-tuning | 60 |
+
+Analyses: `scripts/experiment_tests.py` (injected shift, size caps and their controls), `scripts/prefix_space.py` (PLayer-FL vs best prefix vs best overall), `scripts/controls.py` (fusion, architecture, normalization).
 
 ## Running it
 
@@ -129,7 +160,9 @@ Finished runs are skipped and interrupted runs resume, so resubmitting is always
 | `scripts/key_tests.py` | hospital-level tests for the main claims ([output](results/final/key_tests.md)) |
 | `scripts/mixed_models.py` | mixed-effects models ([output](results/final/mixed_models.md)) |
 | `scripts/figures.py` | Figures 1 and 2 |
-| `scripts/experiment_tests.py` | the two controlled experiments |
+| `scripts/experiment_tests.py` | injected heterogeneity, size caps and their step/weight controls |
+| `scripts/prefix_space.py` | PLayer-FL vs best prefix split vs best split overall, chosen on validation ([output](results/final/prefix_space.md)) |
+| `scripts/controls.py` | early vs late fusion, DynUNet vs SegResNet, instance vs batch norm |
 | `scripts/progress.py` | how far a grid has got, with an ETA |
 
 `--tag` selects tagged runs (e.g. `--tag fg` for the KiTS rerun); untagged runs are the default.

@@ -1,6 +1,7 @@
 """Collect finished runs into the study's results tables.
 
-Per dataset and heterogeneity setting:
+Per dataset, network (column ``model``: dynunet unless a run used --arch, --norm
+or --fusion) and heterogeneity setting:
 
 - Seeds are averaged per test case first, so a case counts once in every test,
   however many seeds a method was run with (the "Seeds" column says how many).
@@ -53,6 +54,7 @@ def load(runs: str) -> pd.DataFrame:
     df = pd.concat(frames, ignore_index=True)
     df["dataset"] = df["dataset"].fillna("brats") if "dataset" in df else "brats"
     df["tag"] = df["tag"].fillna("").astype(str) if "tag" in df else ""
+    df["model"] = df["model"].fillna("dynunet") if "model" in df else "dynunet"
     if "hd95_units" not in df:
         df["hd95_units"] = np.nan
     df["hd95_units"] = df["hd95_units"].astype(object)
@@ -75,7 +77,7 @@ def hd95_to_mm(df: pd.DataFrame) -> pd.DataFrame:
 
 def seed_average(df: pd.DataFrame, regions) -> pd.DataFrame:
     """One row per (dataset, het, method, case, fold): metrics averaged over seeds."""
-    keys = ["dataset", "het", "method", "case", "fold", "site"]
+    keys = ["dataset", "model", "het", "method", "case", "fold", "site"]
     cols = ["dice_mean"] + [f"dice_{r}" for r in regions] + [f"hd95_{r}" for r in regions]
     agg = {c: "mean" for c in cols}
     agg.update(n_train_site=("n_train_site", "first"), modalities=("modalities", "first"),
@@ -110,7 +112,7 @@ def main():
     cases["tag"] = a.tag
     cases.to_csv(out / "cases_seed_averaged.csv", index=False)
 
-    site = (cases.groupby(["dataset", "het", "method", "site"])
+    site = (cases.groupby(["dataset", "model", "het", "method", "site"])
                  .agg(n_test=("case", "size"), n_train=("n_train_site", "first"),
                       modalities=("modalities", "first"), dice=("dice_mean", "mean"))
                  .reset_index())
@@ -122,7 +124,7 @@ def main():
              "before any test. p: paired two-sided Wilcoxon on per-case Dice against the reference, Holm-corrected "
              "within each setting.", ""]
     best_rows = []
-    for (dset, het), g in cases.groupby(["dataset", "het"]):
+    for (dset, model, het), g in cases.groupby(["dataset", "model", "het"]):
         methods = sorted(g.method.unique())
         ref = "fedavg+ft" if "fedavg+ft" in methods else ("fedavg" if "fedavg" in methods else methods[0])
         universe = set(map(tuple, g[KEY].drop_duplicates().to_numpy()))
@@ -130,11 +132,12 @@ def main():
         complete = [m for m in methods if cover[m] == universe]
         partial = [m for m in methods if m not in complete]
         r = g[g.method == ref].set_index(KEY)
-        rs = site[(site.dataset == dset) & (site.het == het) & (site.method == ref)].set_index("site")["dice"]
+        S = site[(site.dataset == dset) & (site.model == model) & (site.het == het)]
+        rs = S[S.method == ref].set_index("site")["dice"]
 
         def row(m):
             x = g[g.method == m]
-            xs = site[(site.dataset == dset) & (site.het == het) & (site.method == m)].set_index("site")["dice"]
+            xs = S[S.method == m].set_index("site")["dice"]
             pr = x.set_index(KEY)[["dice_mean"]].join(r[["dice_mean"]], rsuffix="_ref", how="inner")
             diff = pr.dice_mean - pr.dice_mean_ref
             p = (float(wilcoxon(pr.dice_mean, pr.dice_mean_ref).pvalue)
@@ -152,11 +155,12 @@ def main():
         adj = holm(dict(zip(t.method, t.p)))
         t["p_holm"] = t.method.map(adj)
         t = t.sort_values("dice", ascending=False)
-        prefix = "" if dset == "brats" else f"{dset}_"
+        prefix = ("" if dset == "brats" else f"{dset}_") + ("" if model == "dynunet" else f"{model}_")
         t.to_csv(out / f"table_{prefix}{het}.csv", index=False)
-        best_rows.append(dict(het=f"{dset} / {het}", best=t.iloc[0].method, dice=t.iloc[0].dice, ref=ref))
+        label = f"{dset} / {het}" if model == "dynunet" else f"{dset} / {model} / {het}"
+        best_rows.append(dict(het=label, best=t.iloc[0].method, dice=t.iloc[0].dice, ref=ref))
 
-        lines += [f"## {dset} / {het}", "",
+        lines += [f"## {label}", "",
                   f"Reference: `{ref}`. All methods below cover the same {len(universe)} test cases.", "",
                   "| Method | Seeds | Dice | " + " | ".join(REG) + " | HD95 (mm) | Site mean | Worst site "
                   "| Δ vs ref | Sites better / worse | p (Holm) |",

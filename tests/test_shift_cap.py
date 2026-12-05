@@ -77,7 +77,8 @@ def test_parameter_matched_norm_splits():
     b = S["norm_only_dec4"].local_names(sizes)
     assert sum(sizes[n] for n in a) == sum(sizes[n] for n in b) == 128
     assert not a & b
-    assert len({frozenset(s.local_names(sizes)) for s in S.values()}) == 18
+    # 25 names; on DynUNet fusion_local equals fedavg, encoder_local in_local_5, decoder_local out_local_5
+    assert len({frozenset(s.local_names(sizes)) for s in S.values()}) == 22
 
 
 def test_modality_seed_changes_only_the_assignment_and_name():

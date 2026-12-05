@@ -1,0 +1,75 @@
+--split playerfl --het site_modality --fold 0
+--split playerfl --het site_modality --fold 1
+--split playerfl --het site_modality --fold 2
+--split playerfl --het site_modality --fold 3
+--split playerfl --het site_modality --fold 4
+--split playerfl --het modality --fold 0
+--split playerfl --het modality --fold 1
+--split playerfl --het modality --fold 2
+--split playerfl --het modality --fold 3
+--split playerfl --het modality --fold 4
+--split playerfl --het site --fold 0
+--split playerfl --het site --fold 1
+--split playerfl --het site --fold 2
+--split playerfl --het site --fold 3
+--split playerfl --het site --fold 4
+--split fedavg --finetune_epochs 30 --het site_modality --fold 0 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 1 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 2 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 3 --fusion late
+--split fedavg --finetune_epochs 30 --het site_modality --fold 4 --fusion late
+--split out_local_1 --het site_modality --fold 0 --fusion late
+--split out_local_1 --het site_modality --fold 1 --fusion late
+--split out_local_1 --het site_modality --fold 2 --fusion late
+--split out_local_1 --het site_modality --fold 3 --fusion late
+--split out_local_1 --het site_modality --fold 4 --fusion late
+--split in_local_1 --het site_modality --fold 0 --fusion late
+--split in_local_1 --het site_modality --fold 1 --fusion late
+--split in_local_1 --het site_modality --fold 2 --fusion late
+--split in_local_1 --het site_modality --fold 3 --fusion late
+--split in_local_1 --het site_modality --fold 4 --fusion late
+--split fusion_local --het site_modality --fold 0 --fusion late
+--split fusion_local --het site_modality --fold 1 --fusion late
+--split fusion_local --het site_modality --fold 2 --fusion late
+--split fusion_local --het site_modality --fold 3 --fusion late
+--split fusion_local --het site_modality --fold 4 --fusion late
+--split norm_local --het site_modality --fold 0 --fusion late
+--split norm_local --het site_modality --fold 1 --fusion late
+--split norm_local --het site_modality --fold 2 --fusion late
+--split norm_local --het site_modality --fold 3 --fusion late
+--split norm_local --het site_modality --fold 4 --fusion late
+--split fedavg --het site_modality --fold 0 --fusion late
+--split fedavg --het site_modality --fold 1 --fusion late
+--split fedavg --het site_modality --fold 2 --fusion late
+--split fedavg --het site_modality --fold 3 --fusion late
+--split fedavg --het site_modality --fold 4 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 0 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 1 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 2 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 3 --fusion late
+--split fedavg --finetune_epochs 30 --het site --fold 4 --fusion late
+--split out_local_1 --het site --fold 0 --fusion late
+--split out_local_1 --het site --fold 1 --fusion late
+--split out_local_1 --het site --fold 2 --fusion late
+--split out_local_1 --het site --fold 3 --fusion late
+--split out_local_1 --het site --fold 4 --fusion late
+--split in_local_1 --het site --fold 0 --fusion late
+--split in_local_1 --het site --fold 1 --fusion late
+--split in_local_1 --het site --fold 2 --fusion late
+--split in_local_1 --het site --fold 3 --fusion late
+--split in_local_1 --het site --fold 4 --fusion late
+--split fusion_local --het site --fold 0 --fusion late
+--split fusion_local --het site --fold 1 --fusion late
+--split fusion_local --het site --fold 2 --fusion late
+--split fusion_local --het site --fold 3 --fusion late
+--split fusion_local --het site --fold 4 --fusion late
+--split norm_local --het site --fold 0 --fusion late
+--split norm_local --het site --fold 1 --fusion late
+--split norm_local --het site --fold 2 --fusion late
+--split norm_local --het site --fold 3 --fusion late
+--split norm_local --het site --fold 4 --fusion late
+--split fedavg --het site --fold 0 --fusion late
+--split fedavg --het site --fold 1 --fusion late
+--split fedavg --het site --fold 2 --fusion late
+--split fedavg --het site --fold 3 --fusion late
+--split fedavg --het site --fold 4 --fusion late

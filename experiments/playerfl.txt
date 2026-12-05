@@ -1,0 +1,15 @@
+--split playerfl --het site_modality --fold 0
+--split playerfl --het site_modality --fold 1
+--split playerfl --het site_modality --fold 2
+--split playerfl --het site_modality --fold 3
+--split playerfl --het site_modality --fold 4
+--split playerfl --het modality --fold 0
+--split playerfl --het modality --fold 1
+--split playerfl --het modality --fold 2
+--split playerfl --het modality --fold 3
+--split playerfl --het modality --fold 4
+--split playerfl --het site --fold 0
+--split playerfl --het site --fold 1
+--split playerfl --het site --fold 2
+--split playerfl --het site --fold 3
+--split playerfl --het site --fold 4

@@ -108,6 +108,25 @@ An external review of the repository found five problems; all are fixed in the c
 
 ## Pending
 
-- Controlled experiments in `experiments/README.md`: injected heterogeneity, hospital-size caps, parameter-matched normalization pair, alternative missing-sequence assignments, second seed for the large-block splits.
-- A second network architecture; a centralized-training reference; Ditto, FedRep, FedProx and PLayer-FL baselines; the one-epoch split diagnostic.
-- HECKTOR 2025, if data access is granted.
+Priorities, highest first:
+
+1. Hospital-size experiment, with controls for SGD steps and aggregation weight (`cap.txt`, `capctl.txt`).
+2. Injected heterogeneity (`shift.txt`).
+3. PLayer-FL, its full prefix search space and the unrestricted space (`playerfl.txt`, `prefix.txt`).
+4. Early versus late fusion (`fusion.txt`).
+5. Architecture × normalization, including true FedBN (`arch.txt`).
+6. Parameter-matched normalization pair (`matched.txt`), other missing-sequence assignments (`modassign.txt`), second seeds (`seed1_rest.txt`).
+7. Ditto, FedProx, FedRep-style baselines and the centralized reference (`baselines.txt`).
+8. HECKTOR 2025, if data access is granted.
+
+Dropped: a new one-epoch split diagnostic as a contribution. PLayer-FL already proposes a one-epoch rule; it is evaluated here as a baseline instead.
+
+## Wording of claims
+
+| Avoid | Use |
+| --- | --- |
+| Personalization hurts small hospitals | Extensive block personalization can disproportionately harm data-scarce hospitals |
+| Personalized FL adds nothing | The partial-personalization methods evaluated show no consistent advantage over FedAvg + local fine-tuning |
+| PLayer-FL fails | Prefix-constrained selection can exclude effective input-side personalization |
+| Missing sequences require stem personalization | The preferred location depends on what differs between hospitals (and, under test, on how sequences are fused) |
+| Up to 0.2 Dice loss on all three datasets | Dataset-specific losses with their confidence intervals |

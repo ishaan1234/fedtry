@@ -1,0 +1,42 @@
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split out_local_1 --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split norm_local --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split decoder_local --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 0 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split local --het site --fold 2 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+--split local --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp

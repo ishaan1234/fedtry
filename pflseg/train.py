@@ -33,9 +33,9 @@ from .data import (PatchDataset, RoundBatches, VolumeCache, cache_by_default,
                    labels_to_regions, load_index, make_clients, split_folds)
 from .datasets import get as get_dataset
 from .evaluate import dice_scores, hd95_scores, predict_regions
-from .model import build_unet
 from .shift import apply_intensity, apply_label, site_params
-from .splits import all_splits
+from .model import ALL_BLOCKS, block_of, build_model, model_label, norm_state_names, state_tensors
+from .splits import Split, all_splits
 
 
 def parse_args(argv=None):
@@ -43,13 +43,32 @@ def parse_args(argv=None):
     ap.add_argument("--dataset", default="brats", choices=["brats", "hecktor", "kits", "isles"])
     ap.add_argument("--data_dir", required=True)
     ap.add_argument("--partition", required=True)
-    ap.add_argument("--split", required=True, choices=sorted(all_splits()))
+    ap.add_argument("--split", required=True, choices=sorted(all_splits()) + ["playerfl"],
+                    help="playerfl: choose a prefix split with PLayer-FL's one-epoch rule")
+    ap.add_argument("--algo", default="split", choices=["split", "fedprox", "ditto", "centralized"],
+                    help="split: partial sharing; fedprox: proximal term on shared weights; "
+                         "ditto: FedAvg global model plus a personal model per client; "
+                         "centralized: one model trained on the pooled data (reference, --split fedavg)")
+    ap.add_argument("--arch", default="dynunet", choices=["dynunet", "segresnet"])
+    ap.add_argument("--norm", default="instance", choices=["instance", "batch"])
+    ap.add_argument("--fusion", default="early", choices=["early", "late"],
+                    help="early: sequences stacked at the input; late: one encoder per sequence")
+    ap.add_argument("--prox_mu", type=float, default=0.01, help="FedProx mu or Ditto lambda")
+    ap.add_argument("--alternate", action="store_true",
+                    help="FedRep-style: train local weights (shared frozen), then shared (local frozen)")
+    ap.add_argument("--alt_local_epochs", type=int, default=1,
+                    help="epochs on the local weights per round when --alternate")
+    ap.add_argument("--playerfl_t", type=float, default=2.0,
+                    help="PLayer-FL threshold on the cumulative-sensitivity ratio")
     ap.add_argument("--het", default="site", choices=["site", "modality", "site_modality", "shuffled"])
     ap.add_argument("--shift", default="none", choices=["none", "intensity", "label"],
                     help="inject hospital-specific heterogeneity (see pflseg/shift.py)")
     ap.add_argument("--shift_strength", type=float, default=0.0)
     ap.add_argument("--cap_sites", default="",
                     help="comma-separated sites that --client_cap applies to (default: all)")
+    ap.add_argument("--cap_control", default="none", choices=["none", "steps", "weight", "both"],
+                    help="capped sites keep their uncapped number of SGD steps per epoch (steps), "
+                         "their uncapped aggregation weight (weight), or both")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--n_folds", type=int, default=5)
     ap.add_argument("--seed", type=int, default=0, help="training seed")
@@ -91,17 +110,38 @@ def parse_args(argv=None):
 LOCK_STALE = 1800  # seconds
 
 
+def method_name(a) -> str:
+    """Method label without fine-tuning: the split, or the algorithm for FedProx/Ditto."""
+    if a.algo == "centralized":
+        m = "centralized"
+    elif a.algo == "fedprox":
+        m = f"fedprox{a.prox_mu:g}" + ("" if a.split == "fedavg" else f"@{a.split}")
+    elif a.algo == "ditto":
+        m = f"ditto{a.prox_mu:g}"
+    else:
+        m = a.split
+    if a.alternate:
+        m += "+alt" + (f"{a.alt_local_epochs}" if a.alt_local_epochs != 1 else "")
+    if a.split == "playerfl" and a.playerfl_t != 2.0:
+        m += f"t{a.playerfl_t:g}"
+    return m
+
+
 def run_name(a) -> str:
-    m = a.split + (f"+ft{a.finetune_epochs}" if a.finetune_epochs else "")
+    m = method_name(a) + (f"+ft{a.finetune_epochs}" if a.finetune_epochs else "")
     cap = f"__cap{a.client_cap}" if a.client_cap else ""
     if a.client_cap and a.cap_sites:
         cap += "@" + "+".join(s.strip() for s in a.cap_sites.split(","))
+    if a.client_cap and a.cap_control != "none":
+        cap += f"~{a.cap_control}"
     if a.shift != "none":
         cap += f"__{a.shift}{a.shift_strength:g}"
     if a.modality_seed >= 0 and a.modality_seed != a.data_seed:
         cap += f"__ms{a.modality_seed}"
     tag = f"__{a.tag}" if a.tag else ""
     ds = "" if a.dataset == "brats" else f"{a.dataset}__"
+    ml = model_label(a.arch, a.norm, a.fusion)
+    ds += f"{ml}__" if ml else ""
     return f"{ds}{a.het}__{m}{cap}__f{a.fold}__s{a.seed}{tag}"
 
 
@@ -145,6 +185,7 @@ def main(argv=None):
     if a.min_cases:
         clients = {k: v for k, v in clients.items() if len(v) >= a.min_cases}
     splits = split_folds(clients, a.fold, a.n_folds, seed=a.data_seed)
+    n_full = {k: len(s.train) for k, s in splits.items()}   # before any cap
     cap_training(splits, a.client_cap, seed=a.data_seed,
                  sites={s.strip() for s in a.cap_sites.split(",") if s.strip()} or None)
     splits = {k: s for k, s in splits.items() if s.train}
@@ -162,11 +203,19 @@ def main(argv=None):
     shift = site_params(names, a.shift, a.shift_strength, nch, seed=a.data_seed)
     x_shift = {k: shift[k] if a.shift == "intensity" else None for k in names}
     y_shift = {k: shift[k] if a.shift == "label" else 0 for k in names}
-    weights = {k: float(len(splits[k].train)) for k in names}
-    split = all_splits()[a.split]
+    ctl_w, ctl_s = a.cap_control in ("weight", "both"), a.cap_control in ("steps", "both")
+    weights = {k: float(n_full[k] if ctl_w else len(splits[k].train)) for k in names}
+    if a.algo in ("ditto", "centralized") and a.split != "fedavg":
+        raise SystemExit(f"{a.algo} trains one global model: use --split fedavg")
+    if a.fusion == "late" and nch == 1:
+        raise SystemExit("late fusion needs more than one input channel")
+    split = all_splits().get(a.split)  # None for playerfl: chosen after one epoch below
 
     cfg = dict(vars(a), run_name=run_name(a), device=str(dev),
-               clients={k: dict(n_train=len(s.train), n_val=len(s.val), n_test=len(s.test),
+               model=model_label(a.arch, a.norm, a.fusion) or "dynunet",
+               clients={k: dict(n_train=len(s.train), n_train_uncapped=n_full[k], weight=weights[k],
+                                steps_per_epoch=-(-(n_full[k] if ctl_s else len(s.train)) // a.batch),
+                                n_val=len(s.val), n_test=len(s.test),
                                 modalities=[MODALITIES[i] for i in mods[k]],
                                 shift=None if shift[k] is None else
                                 (shift[k] if isinstance(shift[k], int) else
@@ -179,12 +228,15 @@ def main(argv=None):
           f"{sum(len(s.val) for s in splits.values())} val / "
           f"{sum(len(s.test) for s in splits.values())} test cases, device {dev}")
 
-    net = build_unet(in_channels=nch, out_channels=len(REGIONS)).to(dev)
-    pnames = [n for n, _ in net.named_parameters()]
-    shared = sorted(split.shared_names(pnames))
-    local = sorted(split.local_names(pnames))
-    init = {n: p.detach().clone() for n, p in net.named_parameters()}
-    print(f"split {a.split}: {len(shared)} shared tensors, {len(local)} local tensors")
+    net = build_model(nch, len(REGIONS), a.arch, a.norm, a.fusion).to(dev)
+    params = dict(net.named_parameters())        # trainable weights
+    live = state_tensors(net)                     # weights + batch-norm running statistics
+    pnames = list(params)
+    snames = list(live)
+    norm_names = norm_state_names(net)
+    init = {n: t_.detach().clone() for n, t_ in live.items()}
+    print(f"model {cfg['model']}: {sum(q.numel() for q in params.values()) / 1e6:.1f}M parameters, "
+          f"{len(snames) - len(pnames)} running-statistics buffers")
 
     train_cases = sorted({c for s in splits.values() for c in s.train})
     pos = {c: i for i, c in enumerate(train_cases)}
@@ -200,13 +252,15 @@ def main(argv=None):
 
     def load_model(full: dict):
         with torch.no_grad():
-            for n, p in net.named_parameters():
+            for n, p in live.items():
                 p.copy_(full[n])
 
     def snapshot() -> dict:
-        return {n: p.detach().clone() for n, p in net.named_parameters()}
+        return {n: p.detach().clone() for n, p in live.items()}
 
     def site_model(k) -> dict:
+        if a.algo == "ditto":
+            return personal[k]
         m = dict(global_shared)
         m.update(client_local[k])
         return m
@@ -216,23 +270,46 @@ def main(argv=None):
         for _ in range(epochs):
             idx = [pos[c] for c in splits[k].train]
             random.shuffle(idx)
+            if ctl_s and n_full[k] > len(idx):   # capped site: as many steps as uncapped
+                more = []
+                while len(idx) + len(more) < n_full[k]:
+                    nxt = [pos[c] for c in splits[k].train]
+                    random.shuffle(nxt)
+                    more += nxt
+                idx = (idx + more)[:n_full[k]]
             out += [(k, idx[i:i + a.batch]) for i in range(0, len(idx), a.batch)]
         return out
 
-    def run_plan(plan, lr, on_end):
-        """Train through a schedule of (site, batch) in order; returns mean loss."""
-        sampler.batches = [b for _, b in plan]
-        owners = [k for k, _ in plan]
-        losses, cur, opt = [], None, None
+    def run_plan(plan, lr, on_end, prox=None, continuous=False):
+        """Train through a schedule of (site, batch[, phase]) in order; returns mean loss.
+
+        phase "all" trains every weight, "local" only the client's local weights,
+        "shared" only the shared ones (FedRep-style alternation). prox = (ref(k), mu)
+        adds mu/2 * ||w - ref||^2 over the weights in ref(k) (FedProx, Ditto).
+        continuous: one model throughout, batches from any site (centralized training);
+        on_end is called once, with the last site.
+        """
+        sampler.batches = [it[1] for it in plan]
+        owners = [(it[0], it[2] if len(it) > 2 else "all") for it in plan]
+        losses, cur, cur_phase, opt, ref = [], None, None, None, None
         net.train()
-        for (x, y), k in zip(loader, owners):
-            if k != cur:
-                if cur is not None:
-                    on_end(cur)
+        for (x, y), (k, phase) in zip(loader, owners):
+            if continuous and cur is not None:
                 cur = k
-                load_model(start_of[k])
-                opt = torch.optim.SGD(net.parameters(), lr=lr, momentum=a.momentum,
-                                      nesterov=a.momentum > 0, weight_decay=a.wd)
+            elif k != cur or phase != cur_phase:
+                if k != cur:
+                    if cur is not None:
+                        on_end(cur)
+                    load_model(start_of[k])
+                    ref = ({n: t.detach() for n, t in prox[0](k).items() if n in params}
+                           if prox else None)
+                cur, cur_phase = k, phase
+                train_set = set(pnames) if phase == "all" else \
+                    set(local if phase == "local" else shared) & set(pnames)
+                for n, q in net.named_parameters():
+                    q.requires_grad_(n in train_set)
+                opt = torch.optim.SGD([q for n, q in net.named_parameters() if n in train_set], lr=lr,
+                                      momentum=a.momentum, nesterov=a.momentum > 0, weight_decay=a.wd)
             x = apply_intensity(x.to(dev, non_blocking=True).float(), x_shift[k])
             y = apply_label(labels_to_regions(y.to(dev, non_blocking=True), a.dataset).float(), y_shift[k])
             x, y = augment(x, y)
@@ -241,6 +318,9 @@ def main(argv=None):
             with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=amp):
                 logits = net(x)
             loss = dice_loss(logits.float(), y) + bce(logits.float(), y)
+            if ref:
+                loss = loss + prox[1] / 2 * sum(((params[n] - r_) ** 2).sum() for n, r_ in ref.items()
+                                               if params[n].requires_grad)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), a.clip)
             opt.step()
@@ -248,6 +328,8 @@ def main(argv=None):
             touch()
         if cur is not None:
             on_end(cur)
+        for q in net.parameters():
+            q.requires_grad_(True)
         return float(np.mean(losses)) if losses else float("nan")
 
     def evaluate_cases(k, model: dict, cases, overlap, with_hd):
@@ -270,9 +352,61 @@ def main(argv=None):
         rows = evaluate_cases(k, model, splits[k].val, a.val_overlap, False)
         return float(np.mean([np.mean(d) for _, d, _ in rows]))
 
+    # ---------------------------------------------------------------- PLayer-FL split choice
+    if a.split == "playerfl":
+        sel_path = run_dir / "playerfl.json"
+        if sel_path.exists():                      # resumed run: keep the original choice
+            sel = json.loads(sel_path.read_text())
+        else:
+            shared, local = list(pnames), []       # one epoch of independent local training
+            order = [b for b in ALL_BLOCKS if any(block_of(n) == b for n in pnames)]
+            imp_sum = {b: 0.0 for b in order}
+            numel = {b: 0 for b in order}
+            for n in pnames:
+                numel[block_of(n)] += params[n].numel()
+            for k in names:
+                start_of = {k: dict(init)}
+                run_plan(epoch_plan(k, 1), a.lr, lambda kk: None)
+                # gradient on random training batches at the one-epoch weights (PLayer-FL)
+                idx = [pos[c] for c in splits[k].train]
+                sampler.batches = [random.sample(idx, min(a.batch, len(idx))) for _ in range(4)]
+                net.train()
+                net.zero_grad(set_to_none=True)
+                for x, y in loader:
+                    x = apply_intensity(x.to(dev).float(), x_shift[k]) * masks[k]
+                    y = apply_label(labels_to_regions(y.to(dev), a.dataset).float(), y_shift[k])
+                    with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=amp):
+                        logits = net(x)
+                    (dice_loss(logits.float(), y) + bce(logits.float(), y)).backward()
+                for n, q in net.named_parameters():
+                    if q.grad is not None:
+                        imp_sum[block_of(n)] += float((q.detach() * q.grad).pow(2).sum()) / numel[block_of(n)]
+            # cumulative sensitivity in forward order; first jump by more than a factor t
+            cum = np.cumsum([imp_sum[b] / max(imp_sum[order[0]], 1e-30) for b in order])
+
+            def choose(t_):
+                for i in range(len(order) - 1):
+                    if cum[i + 1] / cum[i] > t_:
+                        return i
+                return len(order) - 1
+            p_ = choose(a.playerfl_t)
+            sel = dict(importance={b: imp_sum[b] for b in order}, cumulative=dict(zip(order, cum.tolist())),
+                       threshold=a.playerfl_t, last_shared_block=order[p_], local_blocks=list(order[p_ + 1:]),
+                       choice_by_threshold={str(t_): order[choose(t_)] for t_ in (1.5, 2.0, 3.0, 5.0)})
+            sel_path.write_text(json.dumps(sel, indent=2))
+        split = Split("playerfl", local_blocks=frozenset(sel["local_blocks"]))
+        cfg["playerfl"] = sel
+        (run_dir / "config.json").write_text(json.dumps(cfg, indent=2))
+        print(f"PLayer-FL: share up to {sel['last_shared_block']}, local {sel['local_blocks']}")
+
+    shared = sorted(split.shared_names(snames, norm_names))
+    local = sorted(split.local_names(snames, norm_names))
+    print(f"split {a.split}: {len(shared)} shared tensors, {len(local)} local tensors")
+
     # ---------------------------------------------------------------- state
     global_shared = {n: init[n].clone() for n in shared}
     client_local = {k: {n: init[n].clone() for n in local} for k in names}
+    personal = {k: {n: init[n].clone() for n in snames} for k in names} if a.algo == "ditto" else {}
     best = {k: None for k in names}
     best_score = {k: -1.0 for k in names}
     best_round = {k: -1 for k in names}
@@ -284,13 +418,15 @@ def main(argv=None):
         global_shared = {n: t.to(dev) for n, t in st["global_shared"].items()}
         client_local = {k: {n: t.to(dev) for n, t in v.items()} for k, v in st["client_local"].items()}
         best, best_score, best_round = st["best"], st["best_score"], st["best_round"]
+        personal = {k: {n: t.to(dev) for n, t in v.items()} for k, v in st.get("personal", {}).items()} or personal
         print(f"resumed from round {start_round}")
 
     def save_ckpt(r):
         st = dict(round=r,
                   global_shared={n: t.cpu() for n, t in global_shared.items()},
                   client_local={k: {n: t.cpu() for n, t in v.items()} for k, v in client_local.items()},
-                  best=best, best_score=best_score, best_round=best_round)
+                  best=best, best_score=best_score, best_round=best_round,
+                  personal={k: {n: t.cpu() for n, t in v.items()} for k, v in personal.items()})
         tmp = ckpt.with_suffix(".tmp")
         torch.save(st, tmp)
         os.replace(tmp, ckpt)
@@ -301,19 +437,47 @@ def main(argv=None):
     for r in range(start_round, a.rounds):
         tr = time.time()
         lr = a.lr * a.lr_decay ** r
-        start_of = {k: site_model(k) for k in names}
+        if a.algo == "ditto":
+            start_of = {k: dict(global_shared) for k in names}
+        else:
+            start_of = {k: site_model(k) for k in names}
+        round_global = {n: t.clone() for n, t in global_shared.items()}
         acc = {n: torch.zeros_like(t) for n, t in global_shared.items()}
 
         def end_fl(k):
-            p = {n: q.detach() for n, q in net.named_parameters()}
+            p = {n: q.detach() for n, q in live.items()}
             for n in shared:
                 acc[n].add_(p[n], alpha=weights[k] / W)
             client_local[k] = {n: p[n].clone() for n in local}
 
-        plan = [b for k in names for b in epoch_plan(k, a.local_epochs)]
-        loss = run_plan(plan, lr, end_fl)
+        if a.algo == "centralized":   # one model, every site's batches in random order
+            plan = [b for k in names for b in epoch_plan(k, a.local_epochs)]
+            random.shuffle(plan)
+            start_of = {plan[0][0]: dict(global_shared)}
+
+            def end_central(k):
+                acc.update(snapshot())
+            loss = run_plan(plan, lr, end_central, continuous=True)
+        elif a.alternate and local:
+            plan = []
+            for k in names:
+                plan += [(k, idx, "local") for _, idx in epoch_plan(k, a.alt_local_epochs)]
+                if shared:
+                    plan += [(k, idx, "shared") for _, idx in epoch_plan(k, a.local_epochs)]
+        else:
+            plan = [b for k in names for b in epoch_plan(k, a.local_epochs)]
+        if a.algo != "centralized":
+            prox = ((lambda k: {n: round_global[n] for n in shared}), a.prox_mu) if a.algo == "fedprox" else None
+            loss = run_plan(plan, lr, end_fl, prox=prox)
         if shared:
             global_shared = acc
+        if a.algo == "ditto":   # personal step, pulled towards this round's global model
+            start_of = {k: personal[k] for k in names}
+
+            def end_personal(k):
+                personal[k] = snapshot()
+            run_plan([b for k in names for b in epoch_plan(k, a.local_epochs)], lr, end_personal,
+                     prox=((lambda k: round_global), a.prox_mu))
 
         last = r == a.rounds - 1
         if (r + 1) % a.val_every == 0 or last:
@@ -368,12 +532,13 @@ def main(argv=None):
             continue
         m = {n: t.to(dev) for n, t in best[k].items()}
         for c, d, h in evaluate_cases(k, m, splits[k].test, a.test_overlap, not a.no_hd95):
-            row = dict(case=c, site=k, dataset=a.dataset, tag=a.tag, het=a.het, split=a.split,
+            row = dict(case=c, site=k, dataset=a.dataset, model=cfg["model"], tag=a.tag, het=a.het,
+                       split=a.split, cap_control=a.cap_control,
                        shift=a.shift, shift_strength=a.shift_strength, client_cap=a.client_cap,
                        hd95_units="mm", voxel_mm=spacing_mm,
                        modality_seed=mod_seed,
                        shift_param=str(shift[k]) if shift[k] is not None else "",
-                       method=a.split + ("+ft" if a.finetune_epochs else ""),
+                       method=method_name(a) + ("+ft" if a.finetune_epochs else ""),
                        fold=a.fold, seed=a.seed, n_train_site=len(splits[k].train),
                        modalities="+".join(MODALITIES[i] for i in mods[k]),
                        best_round=best_round[k], finetune_epoch=finetuned.get(k, 0))

@@ -11,6 +11,10 @@
 #   GRID=experiments/matched.txt bash run_all.sh  # 30 runs: 128-parameter normalization pair
 #   GRID=experiments/modassign.txt bash run_all.sh # 48 runs: other missing-sequence assignments
 #   GRID=experiments/seed1_rest.txt bash run_all.sh # 45 runs: seed 1 for local/encoder/decoder
+#   GRID=experiments/round3.txt bash run_all.sh   # 382 runs: size controls, PLayer-FL + prefix space,
+#                                                 #   late fusion, architecture x norm, baselines
+#   DATASET=isles GRID=experiments/isles_round3.txt bash run_all.sh  # 75 runs: PLayer-FL, late fusion
+#   DATASET=kits GRID=experiments/kits_round3.txt bash run_all.sh    # 5 runs: PLayer-FL
 #   DATASET=kits GRID=experiments/kits.txt bash run_all.sh       # KiTS19 under data/kits19
 #   DATASET=isles GRID=experiments/isles.txt bash run_all.sh     # ISLES 2022 under data/isles
 #   DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh # HECKTOR under data/hecktor

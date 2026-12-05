@@ -26,12 +26,13 @@ def load(runs):
     fr = [pd.read_csv(Path(p).parent / "test_cases.csv") for p in glob.glob(f"{runs}/*/summary.json")
           if (Path(p).parent / "test_cases.csv").exists()]
     df = pd.concat(fr, ignore_index=True)
-    for c, v in (("dataset", "brats"), ("tag", ""), ("shift", "none"), ("shift_strength", 0.0), ("client_cap", 0)):
+    for c, v in (("dataset", "brats"), ("tag", ""), ("shift", "none"), ("shift_strength", 0.0), ("client_cap", 0),
+                 ("cap_control", "none"), ("model", "dynunet")):
         if c not in df:
             df[c] = v
         df[c] = df[c].fillna(v)
     df["tag"] = df["tag"].astype(str).replace("nan", "")
-    return df[df.dataset == "brats"]
+    return df[(df.dataset == "brats") & (df.model == "dynunet")]
 
 
 def p_fmt(p):
@@ -80,7 +81,7 @@ def shift_section(df):
 
 
 def cap_section(df):
-    capx = df[(df.tag == "capexp") & df.site.isin(BIG)]
+    capx = df[(df.tag == "capexp") & df.site.isin(BIG) & (df.cap_control == "none")]
     if capx.empty:
         return ["## Size experiment", "", "No runs yet.", ""]
     folds = sorted(int(f) for f in capx.fold.unique())
@@ -116,13 +117,45 @@ def cap_section(df):
     return L + [""]
 
 
+def cap_control_section(df):
+    """Capping cuts information, SGD steps per round and aggregation weight at once.
+
+    steps: capped hospitals keep their uncapped steps per epoch; weight: they keep
+    their uncapped aggregation weight; both: only the information is cut.
+    """
+    x = df[(df.tag == "capexp") & df.site.isin(BIG)]
+    ctl = x[x.cap_control != "none"]
+    if ctl.empty:
+        return ["## Size experiment: controls", "", "No runs yet.", ""]
+    key = ["case", "fold"]
+    L = ["## Size experiment: controls for SGD steps and aggregation weight", "",
+         "Δ = method minus FedAvg+ft under the same cap and control, on the capped hospitals' test cases "
+         "(folds with runs under every control shown). 'none' is the plain cap from the table above.", "",
+         "| Cap | Method | Control | Cases | Dice | Δ vs FedAvg+ft | p |", "| --: | --- | --- | --: | --: | --: | --: |"]
+    for c in sorted(ctl.client_cap.unique()):
+        y = x[x.client_cap == c]
+        folds = sorted(set.intersection(*[set(y[y.cap_control == k].fold) for k in y.cap_control.unique()]))
+        y = y[y.fold.isin(folds)]
+        for m in sorted(y.method.unique()):
+            for k in ("none", "steps", "weight", "both"):
+                z = y[(y.cap_control == k)]
+                d = z[z.method == m].set_index(key).dice_mean
+                if d.empty:
+                    continue
+                ref = z[z.method == "fedavg+ft"].set_index(key).dice_mean
+                dl, p, _, n = paired(d, ref) if m != "fedavg+ft" and not ref.empty else (np.nan, np.nan, 0, len(d))
+                L.append(f"| {int(c)} | `{m}` | {k} | {len(d)} | {d.mean():.4f} | "
+                         f"{'' if np.isnan(dl) else f'{dl:+.4f}'} | {p_fmt(p)} |")
+    return L + [""]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="results/runs")
     ap.add_argument("--out", default="results/final/experiments")
     a = ap.parse_args()
     df = load(a.runs)
-    L = ["# Controlled experiments", ""] + shift_section(df) + cap_section(df)
+    L = ["# Controlled experiments", ""] + shift_section(df) + cap_section(df) + cap_control_section(df)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "experiments.md").write_text("\n".join(L) + "\n")
