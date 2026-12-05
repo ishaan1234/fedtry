@@ -1,0 +1,1 @@
+task 9: --split local --het site --fold 0 --client_cap 10 --cap_sites site01,site18 --tag capexp
