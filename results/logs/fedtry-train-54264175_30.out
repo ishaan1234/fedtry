@@ -1,0 +1,5 @@
+task 30: --split norm_local --het site --fold 4 --fg_prob 0.33 --local_epochs 10 --tag fg
+run kits__site__norm_local__f4__s0__fg: 6 sites, 63 train / 16 val / 17 test cases, device cuda
+split norm_local: 24 shared tensors, 36 local tensors
+round 1/300 loss 1.3414 47s  eta 3.9h
+round 2/300 loss 1.0499 16s  eta 2.6h
