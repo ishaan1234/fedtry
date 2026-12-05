@@ -39,8 +39,12 @@ def dice_scores(pred: torch.Tensor, gt: torch.Tensor) -> list[float]:
     return out
 
 
-def hd95_scores(pred: torch.Tensor, gt: torch.Tensor) -> list[float]:
-    """Per region in voxels (= mm for BraTS); NaN when the ground truth is empty."""
+def hd95_scores(pred: torch.Tensor, gt: torch.Tensor, spacing_mm: float = 1.0) -> list[float]:
+    """Per region in mm (distances in voxels times the isotropic voxel size).
+
+    NaN when the ground truth is empty; HD95_EMPTY_PRED (already in mm) when the
+    prediction misses a non-empty region.
+    """
     out = []
     for c in range(pred.shape[0]):
         p, g = pred[c].cpu(), gt[c].cpu()
@@ -53,7 +57,7 @@ def hd95_scores(pred: torch.Tensor, gt: torch.Tensor) -> list[float]:
                 warnings.simplefilter("ignore")
                 d = compute_hausdorff_distance(p[None, None].float(), g[None, None].float(),
                                                include_background=True, percentile=95)
-            out.append(float(d.item()))
+            out.append(float(d.item()) * spacing_mm)
     return out
 
 

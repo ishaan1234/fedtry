@@ -1,100 +1,97 @@
 # Mixed-effects models
 
-Outcomes are paired per test case and averaged over seeds; random intercept per hospital. Estimates are in Dice points (0-1 scale).
+One row per test case in every model (seeds averaged, settings and methods fitted separately, differences between settings taken within case). Random intercept per client; estimates in Dice points on a 0-1 scale. 'At 8 cases' = estimate for a client with 8 training cases; 'all cases' = intercept-only model (each case weighted, so large hospitals dominate).
 
-## Model 1: local head minus local stem, by setting
+## Model 1: local head minus local stem
 
-### brats (3753 case-setting pairs, 23 hospital groups)
+### brats
 
-Gap within each setting:
+| Setting | Cases | Clients | All cases | 95% CI | p | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| site | 1251 | 23 | +0.0412 | [+0.0244, +0.0580] | 1.4e-06 | +0.0471 | [+0.0317, +0.0625] | 2.0e-09 | -0.0105 | [-0.0184, -0.0027] | 0.009 |
+| modality | 1251 | 23 | +0.0035 | [-0.0327, +0.0398] | 0.849 | +0.0032 | [-0.0352, +0.0416] | 0.870 | +0.0006 | [-0.0195, +0.0208] | 0.950 |
+| site_modality | 1251 | 23 | -0.0488 | [-0.0909, -0.0068] | 0.023 | -0.0543 | [-0.0978, -0.0108] | 0.014 | +0.0114 | [-0.0115, +0.0342] | 0.330 |
 
-| Term | Estimate | 95% CI | p |
-| --- | --: | --: | --: |
-| site | +0.0088 | [-0.0167, +0.0343] | 0.500 |
-| modality | +0.0011 | [-0.0244, +0.0266] | 0.931 |
-| site_modality | -0.0132 | [-0.0387, +0.0123] | 0.311 |
+Model 1c: change in the gap, taken within each case (vs real hospitals, all sequences):
 
-Change relative to real hospitals with all sequences:
+| Compared with | Cases | All cases | 95% CI | p | At 8 cases | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| site_modality | 1251 | -0.0909 | [-0.1380, -0.0437] | 1.6e-04 | -0.1014 | [-0.1479, -0.0548] | 2.0e-05 |
+| modality (clients differ between settings; size of the real hospital) | 1251 | -0.0387 | [-0.0585, -0.0189] | 1.3e-04 | -0.0456 | [-0.0647, -0.0266] | 2.7e-06 |
 
-| Term | Estimate | 95% CI | p |
-| --- | --: | --: | --: |
-| modality | -0.0077 | [-0.0125, -0.0028] | 0.002 |
-| site_modality | -0.0220 | [-0.0268, -0.0171] | 5.4e-19 |
+### isles
 
-### isles (747 case-setting pairs, 4 hospital groups)
+| Setting | Cases | Clients | All cases | 95% CI | p | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| site | 249 | 4 | +0.0690 | [-0.0228, +0.1607] | 0.141 | +0.1085 | [+0.0508, +0.1662] | 2.3e-04 | -0.0317 | [-0.0544, -0.0091] | 0.006 |
+| modality | 249 | 4 | -0.0020 | [-0.0254, +0.0214] | 0.869 | +0.0081 | [-0.0482, +0.0643] | 0.779 | -0.0037 | [-0.0229, +0.0154] | 0.702 |
+| site_modality | 249 | 4 | +0.0600 | [-0.0600, +0.1799] | 0.327 | +0.1128 | [+0.0118, +0.2139] | 0.029 | -0.0409 | [-0.0807, -0.0010] | 0.044 |
 
-Gap within each setting:
+Model 1c: change in the gap, taken within each case (vs real hospitals, all sequences):
 
-| Term | Estimate | 95% CI | p |
-| --- | --: | --: | --: |
-| site | +0.0574 | [-0.0209, +0.1356] | 0.151 |
-| modality | +0.0361 | [-0.0422, +0.1143] | 0.366 |
-| site_modality | +0.0448 | [-0.0334, +0.1230] | 0.262 |
+| Compared with | Cases | All cases | 95% CI | p | At 8 cases | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| site_modality | 249 | -0.0126 | [-0.0294, +0.0042] | 0.143 | -0.0211 | [-0.0779, +0.0357] | 0.467 |
+| modality (clients differ between settings; size of the real hospital) | 248 | +0.0109 | not estimable |  | -0.0727 | [-0.1469, +0.0015] | 0.055 |
 
-Change relative to real hospitals with all sequences:
+isles: only 4 client groups, so the random intercept is poorly estimated; treat these as case-level estimates.
 
-| Term | Estimate | 95% CI | p |
-| --- | --: | --: | --: |
-| modality | -0.0213 | [-0.0407, -0.0019] | 0.031 |
-| site_modality | -0.0126 | [-0.0319, +0.0068] | 0.203 |
+### kits
 
-Only 4 hospital groups: the random intercept is poorly estimated; read these as case-level estimates.
+| Setting | Cases | Clients | All cases | 95% CI | p | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| site | 96 | 6 | +0.0453 | [+0.0142, +0.0764] | 0.004 | +0.0632 | [+0.0276, +0.0987] | 5.0e-04 | -0.0410 | [-0.0907, +0.0087] | 0.106 |
 
-### brats, with hospital size (Model 1b)
+Model 1c: change in the gap, taken within each case (vs real hospitals, all sequences):
 
-The gap concentrates in small hospitals, so it is estimated at 8 training cases, with its change per doubling of hospital size.
+| Compared with | Cases | All cases | 95% CI | p | At 8 cases | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
 
-| Setting | Gap at 8 training cases | 95% CI | p | Slope per doubling | 95% CI | p |
-| --- | --: | --: | --: | --: | --: | --: |
-| site | +0.0396 | [+0.0121, +0.0670] | 0.005 | -0.0074 | [-0.0216, +0.0068] | 0.309 |
-| modality | +0.0060 | [-0.0214, +0.0335] | 0.668 | -0.0008 | [-0.0150, +0.0134] | 0.915 |
-| site_modality | -0.0496 | [-0.0771, -0.0222] | 4.0e-04 | +0.0097 | [-0.0044, +0.0239] | 0.178 |
+## Model 2: cost of each local block against FedAvg + fine-tuning
 
-Change in the gap at 8 training cases, relative to real hospitals with all sequences:
-
-- modality: -0.0336 [-0.0437, -0.0234], p = 9.6e-11
-- site_modality: -0.0892 [-0.0993, -0.0790], p = 2.5e-66
-
-### kits (96 cases, 6 hospitals; CT only, so one setting)
-
-| Term | Estimate | 95% CI | p |
-| --- | --: | --: | --: |
-| site | +0.0453 | [+0.0142, +0.0764] | 0.004 |
-
-## Model 2: cost of each local block against hospital size
-
-Slope = change in cost per doubling of the hospital's training cases (positive: the cost shrinks as hospitals grow).
+Fitted separately per method. Positive slope: the cost shrinks as clients grow.
 
 ### brats / site
 
-| Kept local | Cost at 8 training cases | 95% CI | Slope per doubling | 95% CI | p (slope) |
-| --- | --: | --: | --: | --: | --: |
-| norm_local | -0.0204 | [-0.0328, -0.0081] | +0.0090 | [+0.0031, +0.0150] | 0.003 |
-| out_local_1 | -0.0089 | [-0.0212, +0.0035] | +0.0067 | [+0.0007, +0.0126] | 0.028 |
-| in_local_1 | -0.0501 | [-0.0625, -0.0378] | +0.0145 | [+0.0086, +0.0205] | 1.7e-06 |
-| encoder_local | -0.0752 | [-0.0876, -0.0629] | +0.0195 | [+0.0136, +0.0255] | 1.4e-10 |
-| decoder_local | -0.0799 | [-0.0923, -0.0676] | +0.0208 | [+0.0149, +0.0268] | 7.2e-12 |
-| local | -0.1458 | [-0.1582, -0.1335] | +0.0333 | [+0.0274, +0.0393] | 5.7e-28 |
+| Kept local | Cases | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| norm_local | 1251 | -0.0071 | [-0.0131, -0.0011] | 0.021 | +0.0011 | [-0.0018, +0.0040] | 0.446 |
+| out_local_1 | 1251 | +0.0043 | [-0.0040, +0.0127] | 0.307 | -0.0006 | [-0.0047, +0.0035] | 0.771 |
+| in_local_1 | 1251 | -0.0426 | [-0.0527, -0.0325] | 1.7e-16 | +0.0099 | [+0.0050, +0.0148] | 7.7e-05 |
+| encoder_local | 1251 | -0.0741 | [-0.0889, -0.0592] | 1.2e-22 | +0.0186 | [+0.0112, +0.0259] | 7.4e-07 |
+| decoder_local | 1251 | -0.0923 | [-0.1156, -0.0690] | 7.4e-15 | +0.0281 | [+0.0160, +0.0402] | 5.4e-06 |
+| local | 1251 | -0.1656 | [-0.1945, -0.1367] | 2.5e-29 | +0.0450 | [+0.0301, +0.0600] | 3.5e-09 |
 
 ### brats / site_modality
 
-| Kept local | Cost at 8 training cases | 95% CI | Slope per doubling | 95% CI | p (slope) |
-| --- | --: | --: | --: | --: | --: |
-| norm_local | -0.0263 | [-0.0496, -0.0031] | +0.0086 | [-0.0032, +0.0204] | 0.153 |
-| out_local_1 | -0.0816 | [-0.1049, -0.0583] | +0.0194 | [+0.0076, +0.0312] | 0.001 |
-| in_local_1 | -0.0337 | [-0.0570, -0.0104] | +0.0102 | [-0.0016, +0.0220] | 0.091 |
-| encoder_local | -0.0655 | [-0.0888, -0.0422] | +0.0171 | [+0.0052, +0.0289] | 0.005 |
-| decoder_local | -0.1144 | [-0.1377, -0.0912] | +0.0261 | [+0.0143, +0.0379] | 1.5e-05 |
-| local | -0.1516 | [-0.1749, -0.1284] | +0.0340 | [+0.0222, +0.0459] | 1.6e-08 |
+| Kept local | Cases | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| norm_local | 1251 | -0.0207 | [-0.0290, -0.0124] | 9.9e-07 | +0.0064 | [+0.0024, +0.0104] | 0.002 |
+| out_local_1 | 1251 | -0.0820 | [-0.1242, -0.0398] | 1.4e-04 | +0.0190 | [-0.0032, +0.0413] | 0.094 |
+| in_local_1 | 1251 | -0.0271 | [-0.0423, -0.0118] | 4.9e-04 | +0.0074 | [-0.0001, +0.0149] | 0.054 |
+| encoder_local | 1251 | -0.0539 | [-0.0733, -0.0345] | 5.2e-08 | +0.0110 | [+0.0014, +0.0206] | 0.025 |
+| decoder_local | 1251 | -0.1290 | [-0.1739, -0.0841] | 1.8e-08 | +0.0333 | [+0.0097, +0.0569] | 0.006 |
+| local | 1251 | -0.1590 | [-0.1987, -0.1193] | 4.2e-15 | +0.0376 | [+0.0169, +0.0583] | 3.7e-04 |
 
 ### kits / site
 
-| Kept local | Cost at 8 training cases | 95% CI | Slope per doubling | 95% CI | p (slope) |
-| --- | --: | --: | --: | --: | --: |
-| norm_local | -0.0313 | [-0.0796, +0.0171] | +0.0171 | [-0.0582, +0.0923] | 0.657 |
-| out_local_1 | +0.0025 | [-0.0459, +0.0509] | -0.0056 | [-0.0809, +0.0696] | 0.883 |
-| in_local_1 | -0.0607 | [-0.1091, -0.0123] | +0.0353 | [-0.0399, +0.1106] | 0.357 |
-| encoder_local | -0.2040 | [-0.2524, -0.1556] | +0.0957 | [+0.0205, +0.1710] | 0.013 |
-| decoder_local | -0.1669 | [-0.2153, -0.1185] | +0.0441 | [-0.0311, +0.1194] | 0.251 |
-| local | -0.2289 | [-0.2773, -0.1805] | +0.0913 | [+0.0160, +0.1666] | 0.017 |
+| Kept local | Cases | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| norm_local | 96 | -0.0313 | [-0.0619, -0.0007] | 0.045 | +0.0178 | [-0.0261, +0.0616] | 0.428 |
+| out_local_1 | 96 | +0.0024 | [-0.0169, +0.0218] | 0.807 | -0.0048 | [-0.0329, +0.0233] | 0.736 |
+| in_local_1 | 96 | -0.0511 | not estimable |  | +0.2259 | not estimable |  |
+| encoder_local | 96 | -0.2040 | [-0.2557, -0.1524] | 1.0e-14 | +0.0964 | [+0.0234, +0.1694] | 0.010 |
+| decoder_local | 96 | -0.1669 | [-0.2161, -0.1177] | 2.9e-11 | +0.0445 | [-0.0273, +0.1164] | 0.224 |
+| local | 96 | -0.2280 | [-0.2883, -0.1677] | 1.3e-13 | +0.0888 | [-0.0053, +0.1828] | 0.064 |
+
+### isles / site_modality
+
+| Kept local | Cases | At 8 cases | 95% CI | p | Per doubling of size | 95% CI | p |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| norm_local | 249 | -0.0256 | [-0.0646, +0.0135] | 0.199 | +0.0085 | [-0.0066, +0.0235] | 0.269 |
+| out_local_1 | 249 | -0.0198 | [-0.0566, +0.0170] | 0.293 | +0.0069 | [-0.0049, +0.0187] | 0.252 |
+| in_local_1 | 249 | -0.1456 | [-0.2648, -0.0264] | 0.017 | +0.0538 | [+0.0062, +0.1014] | 0.027 |
+| encoder_local | 249 | -0.1156 | [-0.1661, -0.0651] | 7.2e-06 | +0.0343 | [+0.0173, +0.0512] | 7.6e-05 |
+| decoder_local | 249 | -0.1823 | [-0.3055, -0.0590] | 0.004 | +0.0614 | [+0.0122, +0.1106] | 0.014 |
+| local | 249 | -0.2053 | [-0.2920, -0.1186] | 3.5e-06 | +0.0654 | [+0.0315, +0.0993] | 1.5e-04 |
 

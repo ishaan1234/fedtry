@@ -55,6 +55,8 @@ def parse_args(argv=None):
     ap.add_argument("--seed", type=int, default=0, help="training seed")
     ap.add_argument("--data_seed", type=int, default=0,
                     help="seed for folds, random partitions and modality assignment")
+    ap.add_argument("--modality_seed", type=int, default=-1,
+                    help="seed for which client holds which sequences only (default: --data_seed)")
     ap.add_argument("--rounds", type=int, default=300)
     ap.add_argument("--local_epochs", type=int, default=1, help="passes over local data per round")
     ap.add_argument("--fg_prob", type=float, default=0.0,
@@ -96,6 +98,8 @@ def run_name(a) -> str:
         cap += "@" + "+".join(s.strip() for s in a.cap_sites.split(","))
     if a.shift != "none":
         cap += f"__{a.shift}{a.shift_strength:g}"
+    if a.modality_seed >= 0 and a.modality_seed != a.data_seed:
+        cap += f"__ms{a.modality_seed}"
     tag = f"__{a.tag}" if a.tag else ""
     ds = "" if a.dataset == "brats" else f"{a.dataset}__"
     return f"{ds}{a.het}__{m}{cap}__f{a.fold}__s{a.seed}{tag}"
@@ -147,9 +151,13 @@ def main(argv=None):
     names = list(splits)
     spec = get_dataset(a.dataset)
     MODALITIES, REGIONS, nch = spec.channels, spec.regions, len(spec.channels)
+    meta = Path(a.data_dir) / "meta.json"
+    spacing_mm = float(json.loads(meta.read_text()).get("spacing_mm", spec.spacing_mm)) if meta.exists() \
+        else spec.spacing_mm
     if nch == 1 and a.het != "site":
         raise SystemExit(f"{a.dataset} has a single input channel: only --het site applies")
-    mods = assign_modalities(names, a.het, seed=a.data_seed, n_channels=nch)
+    mod_seed = a.data_seed if a.modality_seed < 0 else a.modality_seed
+    mods = assign_modalities(names, a.het, seed=mod_seed, n_channels=nch)
     masks = {k: channel_mask(mods[k], dev, nch) for k in names}
     shift = site_params(names, a.shift, a.shift_strength, nch, seed=a.data_seed)
     x_shift = {k: shift[k] if a.shift == "intensity" else None for k in names}
@@ -252,7 +260,7 @@ def main(argv=None):
             gt = apply_label(labels_to_regions(torch.from_numpy(seg).to(dev)[None], a.dataset), y_shift[k])[0]
             pred = predict_regions(net, x, a.patch, overlap, amp)
             d = dice_scores(pred, gt)
-            h = hd95_scores(pred, gt) if with_hd else [float("nan")] * len(REGIONS)
+            h = hd95_scores(pred, gt, spacing_mm) if with_hd else [float("nan")] * len(REGIONS)
             rows.append((c, d, h))
         return rows
 
@@ -362,6 +370,8 @@ def main(argv=None):
         for c, d, h in evaluate_cases(k, m, splits[k].test, a.test_overlap, not a.no_hd95):
             row = dict(case=c, site=k, dataset=a.dataset, tag=a.tag, het=a.het, split=a.split,
                        shift=a.shift, shift_strength=a.shift_strength, client_cap=a.client_cap,
+                       hd95_units="mm", voxel_mm=spacing_mm,
+                       modality_seed=mod_seed,
                        shift_param=str(shift[k]) if shift[k] is not None else "",
                        method=a.split + ("+ft" if a.finetune_epochs else ""),
                        fold=a.fold, seed=a.seed, n_train_site=len(splits[k].train),

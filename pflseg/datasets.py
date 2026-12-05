@@ -31,6 +31,7 @@ class DatasetSpec:
     channels: tuple[str, ...]
     regions: tuple[str, ...]
     to_regions: Callable[[torch.Tensor], torch.Tensor]  # (B, D, H, W) labels -> (B, R, D, H, W) bool
+    spacing_mm: float = 1.0  # isotropic voxel size of the default preprocessing
 
 
 def _kits_regions(lab: torch.Tensor) -> torch.Tensor:
@@ -45,8 +46,8 @@ def _isles_regions(lab: torch.Tensor) -> torch.Tensor:
 DATASETS = {
     "brats": DatasetSpec("brats", ("t1", "t1ce", "t2", "flair"), ("WT", "TC", "ET"), _brats_regions),
     "hecktor": DatasetSpec("hecktor", ("ct", "pet"), ("GTVp", "GTVn"), _hecktor_regions),
-    "kits": DatasetSpec("kits", ("ct",), ("Kidney", "Tumor"), _kits_regions),
-    "isles": DatasetSpec("isles", ("dwi", "adc", "flair"), ("Lesion",), _isles_regions),
+    "kits": DatasetSpec("kits", ("ct",), ("Kidney", "Tumor"), _kits_regions, 1.5),
+    "isles": DatasetSpec("isles", ("dwi", "adc", "flair"), ("Lesion",), _isles_regions, 1.5),
 }
 
 

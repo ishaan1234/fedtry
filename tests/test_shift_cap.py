@@ -65,3 +65,26 @@ def test_shift_and_cap_runs(tmp_path):
     cfg = json.loads((run / "config.json").read_text())
     assert cfg["clients"]["site01"]["n_train"] == 2 and cfg["clients"]["site02"]["n_train"] >= 1
     assert "__cap2@site01" in run.name
+
+
+def test_parameter_matched_norm_splits():
+    from pflseg.model import build_unet
+    from pflseg.splits import all_splits
+    net = build_unet()
+    sizes = {n: p.numel() for n, p in net.named_parameters()}
+    S = all_splits()
+    a = S["norm_only_stem"].local_names(sizes)
+    b = S["norm_only_dec4"].local_names(sizes)
+    assert sum(sizes[n] for n in a) == sum(sizes[n] for n in b) == 128
+    assert not a & b
+    assert len({frozenset(s.local_names(sizes)) for s in S.values()}) == 18
+
+
+def test_modality_seed_changes_only_the_assignment_and_name():
+    from pflseg.data import assign_modalities
+    from pflseg.train import parse_args, run_name
+    names = [f"site{i:02d}" for i in range(1, 24)]
+    assert assign_modalities(names, "site_modality", seed=1) != assign_modalities(names, "site_modality", seed=0)
+    base = ["--data_dir", "x", "--partition", "y", "--split", "fedavg", "--het", "site_modality"]
+    assert run_name(parse_args(base)) == "site_modality__fedavg__f0__s0"
+    assert run_name(parse_args(base + ["--modality_seed", "2"])) == "site_modality__fedavg__ms2__f0__s0"

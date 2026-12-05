@@ -143,6 +143,7 @@ def main():
             if i % 50 == 0 or i == len(jobs):
                 print(f"  {i}/{len(jobs)}", flush=True)
     rows.sort(key=lambda r: r["case_id"])
+    (out / "meta.json").write_text(json.dumps({"spacing_mm": a.spacing}))
     with open(out / "index.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["case_id", "D", "H", "W"])

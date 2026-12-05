@@ -8,6 +8,9 @@
 #   GRID=experiments/seed1.txt bash run_all.sh    # 120 runs: key methods again with seed 1
 #   GRID=experiments/shift.txt bash run_all.sh    # 60 runs: injected input vs output heterogeneity
 #   GRID=experiments/cap.txt bash run_all.sh      # 75 runs: large hospitals capped to 5-80 cases
+#   GRID=experiments/matched.txt bash run_all.sh  # 30 runs: 128-parameter normalization pair
+#   GRID=experiments/modassign.txt bash run_all.sh # 48 runs: other missing-sequence assignments
+#   GRID=experiments/seed1_rest.txt bash run_all.sh # 45 runs: seed 1 for local/encoder/decoder
 #   DATASET=kits GRID=experiments/kits.txt bash run_all.sh       # KiTS19 under data/kits19
 #   DATASET=isles GRID=experiments/isles.txt bash run_all.sh     # ISLES 2022 under data/isles
 #   DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh # HECKTOR under data/hecktor

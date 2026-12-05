@@ -12,38 +12,41 @@
 
 ## Main findings
 
-1. **At small hospitals, the best place to personalize reverses with what differs between hospitals.**
+1. **Where to personalize depends on what differs between hospitals.**
    With real hospitals and all MRI sequences, keeping the output **head** local beats keeping the input **stem** local.
-   When hospitals lack some sequences, the stem wins instead.
+   When the same hospitals also lack some sequences, the stem wins instead.
 
-   | BraTS / FeTS 2022, hospital with 8 training cases | Local head − local stem (Dice) | 95% CI | p |
-   | --- | --: | --: | --: |
-   | Real hospitals, all four sequences | **+0.040** | [+0.012, +0.067] | 0.005 |
-   | Shuffled hospitals, sequences missing | +0.006 | [−0.021, +0.034] | 0.67 |
-   | Real hospitals, sequences missing | **−0.050** | [−0.077, −0.022] | 0.0004 |
-   | Change, first to last row | −0.089 | [−0.099, −0.079] | 2.5 × 10⁻⁶⁶ |
+   | BraTS / FeTS 2022: local head − local stem (Dice) | All cases | At a hospital with 8 training cases |
+   | --- | --: | --: |
+   | Real hospitals, all four sequences | **+0.041** (p = 10⁻⁶) | **+0.047** (p = 10⁻⁹) |
+   | Shuffled hospitals, sequences missing | +0.004 (p = 0.85) | +0.003 (p = 0.87) |
+   | Real hospitals, sequences missing | **−0.049** (p = 0.02) | **−0.054** (p = 0.01) |
+   | Change, first to last row, within each case | −0.091 (p = 2 × 10⁻⁴) | −0.101 (p = 2 × 10⁻⁵) |
 
-   Mixed-effects model, two seeds, all 1,251 cases ([details](results/final/mixed_models.md)).
-   The head wins at 22 of 23 hospitals in both seeds.
-   The same direction holds on kidney CT (KiTS: +0.045, p = 0.004, all 6 hospitals) and stroke MRI (ISLES: +0.019, p = 0.01; the advantage shrinks when sequences are missing, p = 0.02).
+   Mixed-effects models with one row per case, seeds averaged, random intercept per hospital ([details](results/final/mixed_models.md)).
+   The head wins at 22 of 23 hospitals in each of two seeds. On kidney CT (KiTS) the head also wins at all 6 hospitals (+0.045, p = 0.004).
+   On stroke MRI (ISLES) the head wins too, but the reversal with missing sequences does **not** replicate (change −0.013, p = 0.14).
 
 2. **Personalizing large blocks costs small hospitals, and the cost shrinks as hospitals grow.**
-   Estimated cost against FedAvg + fine-tuning at a hospital with 8 training cases (BraTS, real hospitals):
-   whole model −0.146, decoder −0.080, encoder −0.075, stem −0.050, normalization −0.020, head −0.009 Dice.
-   Every cost shrinks significantly with each doubling of hospital size. On KiTS, local encoder, decoder or whole model cost 0.17–0.23 Dice.
+   Cost against FedAvg + fine-tuning at a hospital with 8 training cases (BraTS, real hospitals):
+   whole model −0.166, decoder −0.092, encoder −0.074, stem −0.043, normalization −0.007, head +0.004 (n.s.) Dice.
+   The large-block costs shrink significantly with each doubling of hospital size. On KiTS, a local encoder, decoder or whole model costs small hospitals 0.17–0.23 Dice;
+   on ISLES 0.12–0.21. Large hospitals are barely affected, so heavy personalization widens the gap between large and small hospitals.
 
-3. **FedAvg followed by local fine-tuning is never beaten.** No split, with or without fine-tuning, beats it reliably on any dataset.
+3. **FedAvg followed by local fine-tuning is never reliably beaten.** On matched cases, the best alternatives (local head, with or without fine-tuning) are within 0.001 Dice of it.
 
-4. **Hospitals holding a single MRI sequence are rescued cheaply.** A local stem or local normalization lifts them by 0.06–0.10 Dice over FedAvg, about as much as full fine-tuning.
+4. **Hospitals holding a single MRI sequence are rescued cheaply.** A local stem or local normalization lifts them by 0.08–0.15 Dice over FedAvg, about as much as full fine-tuning.
+
+5. **Personalizing little saves no communication; personalizing a lot hurts.** Head, stem and normalization splits still share about 100% of the weights each round. Only local encoders or decoders cut traffic (to 37% or 63%), and those are the splits that cost small hospitals most.
 
 The pipeline reproduces the published FeTS 2022 benchmark (Manthe et al., 2024) to within 0.003 Dice.
-[What did not hold](docs/results.md#what-did-not-hold) is documented as carefully as what did.
+[What did not hold](docs/results.md#what-did-not-hold), and the [corrections made after an external review](docs/results.md#corrections-after-review), are documented as carefully as what did.
 
 ![Per-hospital gap between a local head and a local stem](results/final/figures/fig1_head_vs_stem.png)
-*Figure 1. Each dot is a hospital (BraTS, seed 0, five folds). With all sequences the head wins at 22 of 23 hospitals; with sequences missing the advantage disappears.*
+*Figure 1. Each dot is a hospital (BraTS, five folds, seeds averaged). With all sequences the head wins at 22 of 23 hospitals; with sequences missing it no longer does.*
 
 ![Cost of keeping each block local, by hospital size](results/final/figures/fig2_size_cost.png)
-*Figure 2. Dice change against FedAvg + fine-tuning by hospital size. Large local blocks cost small hospitals up to 0.29 Dice and the two large hospitals almost nothing.*
+*Figure 2. Dice change against FedAvg + fine-tuning by hospital size. Large local blocks cost small hospitals up to about 0.3 Dice and the two large hospitals almost nothing.*
 
 ## The question
 
@@ -61,7 +64,7 @@ Hospitals train one model together by exchanging weights, never scans. Each hosp
 | `encoder_local` | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 63% |
 | `local` | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 100% |
 
-`norm_local` keeps only the normalization layers local, throughout the network. 18 splits in all are defined in [`pflseg/splits.py`](pflseg/splits.py); any split can be combined with 30 epochs of local fine-tuning (`+ft`).
+`norm_local` keeps only the normalization layers local, throughout the network. [`pflseg/splits.py`](pflseg/splits.py) defines 20 named splits (18 distinct: `encoder_local` = `in_local_5`, `decoder_local` = `out_local_5`), including a parameter-matched pair, `norm_only_stem` and `norm_only_dec4`, with exactly 128 local parameters each. Any split can be combined with 30 epochs of local fine-tuning (`+ft`). A local head has 99 parameters and a local stem 31,232, so the matched pair tests location with size held fixed.
 
 ## Datasets
 
@@ -78,17 +81,20 @@ Settings: **real hospitals** (scanner, population and annotation differences); *
 
 - **Network:** 3D U-Net (MONAI `DynUNet`, 22.6M parameters, five levels, instance normalization with learnable affine), as in Manthe et al.
 - **Training:** 300 federated rounds, SGD (lr 0.01, ×0.995 per round, momentum 0.9), batch 4, 128³ patches, Dice + cross-entropy; validation every 10 rounds; each hospital keeps the round with its best validation Dice.
-- **Evaluation:** five-fold cross-validation drawn inside each hospital, so every case is tested once; per-case Dice and HD95 on whole volumes.
-- **Statistics:** paired Wilcoxon tests with Holm correction, tests weighting each hospital equally, and mixed-effects models with a random intercept per hospital.
+- **Evaluation:** five-fold cross-validation drawn inside each hospital, so every case is tested once; per-case Dice and HD95 (mm) on whole volumes.
+- **Statistics:** seeds averaged per case before testing; methods ranked only on identical case sets; paired Wilcoxon tests with Holm correction; tests weighting each hospital equally; mixed-effects models with one row per case and a random intercept per hospital.
 
-## Controlled experiments (running)
+## Experiments in progress
 
-| Experiment | Question | Runs | Status |
-| --- | --- | --: | --- |
-| [Injected difference](experiments/shift.txt) | Shuffle hospitals, then inject one difference: a hospital-specific intensity calibration (input side) or annotation style (output side). Does the best split follow where the difference enters the network? | 60 | running |
-| [Hospital size](experiments/cap.txt) | Cap the two large hospitals at 5–80 training cases, rest unchanged. Is the cost of large local blocks caused by hospital size? | 75 | running |
+| Grid | Question | Runs |
+| --- | --- | --: |
+| [`shift.txt`](experiments/shift.txt) | Shuffle hospitals, then inject one difference: a hospital-specific intensity calibration (input side) or annotation style (output side). Does the best split follow where the difference enters the network? | 60 |
+| [`cap.txt`](experiments/cap.txt) | Cap the two large hospitals at 5–80 training cases, rest unchanged. Is the cost of large local blocks caused by hospital size? | 75 |
+| [`matched.txt`](experiments/matched.txt) | Normalization of the first block vs of the last decoder stage, 128 parameters each: does location matter when the number of local parameters is equal? | 30 |
+| [`modassign.txt`](experiments/modassign.txt) | Two more random assignments of which hospital lacks which sequence: is the reversal a property of one draw? | 48 |
+| [`seed1_rest.txt`](experiments/seed1_rest.txt) | Second seed for the local, encoder and decoder splits, so every main method has two seeds | 45 |
 
-`python scripts/experiment_tests.py` analyses both as runs arrive.
+`python scripts/experiment_tests.py` analyses the first two as runs arrive.
 
 ## Running it
 

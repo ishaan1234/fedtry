@@ -27,7 +27,7 @@ def holm(p: dict) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cases", default="results/final/all_cases.csv")
+    ap.add_argument("--cases", default="results/final/brats_both_seeds/cases_seed_averaged.csv")
     ap.add_argument("--out", default="results/final")
     ap.add_argument("--dataset", default="brats")
     ap.add_argument("--tag", default="", help="only runs with this --tag (e.g. fg for KiTS)")

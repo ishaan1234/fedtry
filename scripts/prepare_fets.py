@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -105,6 +106,7 @@ def main():
             rows.append((cid, *shape))
             if i % 50 == 0 or i == len(jobs):
                 print(f"  {i}/{len(jobs)}", flush=True)
+    (out / "meta.json").write_text(json.dumps({"spacing_mm": 1.0 * a.stride}))
     with open(out / "index.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["case_id", "D", "H", "W"])
