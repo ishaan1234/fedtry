@@ -3,3 +3,8 @@ run kits__site__encoder_local__f4__s0__fg: 6 sites, 63 train / 16 val / 17 test 
 split encoder_local: 30 shared tensors, 30 local tensors
 round 1/300 loss 1.3414 47s  eta 3.9h
 round 2/300 loss 1.0485 16s  eta 2.6h
+round 3/300 loss 0.9779 16s  eta 2.1h
+round 4/300 loss 0.9324 16s  eta 1.9h
+round 5/300 loss 0.8910 16s  eta 1.8h
+round 6/300 loss 0.8612 16s  eta 1.7h
+round 7/300 loss 0.8245 16s  eta 1.6h
