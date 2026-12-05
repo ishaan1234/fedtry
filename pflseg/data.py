@@ -22,7 +22,7 @@ from .datasets import get as get_dataset
 # BraTS defaults, kept for backward compatibility; other datasets go through datasets.py.
 MODALITIES = get_dataset("brats").channels
 REGIONS = get_dataset("brats").regions
-HETEROGENEITY = ("site", "modality", "site_modality")
+HETEROGENEITY = ("site", "modality", "site_modality", "shuffled")
 
 
 # ----------------------------------------------------------------- labels
@@ -63,13 +63,14 @@ def make_clients(partition_csv, available, het: str, seed: int = 0) -> dict[str,
     """Clients for a heterogeneity setting.
 
     site, site_modality: the real institutions.
-    modality: the same client sizes, but cases dealt out at random, so the only
-    difference between clients is which MRI sequences they hold.
+    modality, shuffled: the same client sizes, but cases dealt out at random. With
+    "modality" clients then differ only in which sequences they hold; "shuffled"
+    keeps all sequences, as a clean base for injected shifts (see shift.py).
     """
     if het not in HETEROGENEITY:
         raise ValueError(f"het must be one of {HETEROGENEITY}")
     real = read_partition(partition_csv, available)
-    if het != "modality":
+    if het not in ("modality", "shuffled"):
         return real
     pool = sorted(c for v in real.values() for c in v)
     np.random.default_rng(seed).shuffle(pool)
@@ -108,11 +109,17 @@ def split_folds(clients: dict[str, list[str]], fold: int, n_folds: int = 5,
     return out
 
 
-def cap_training(splits: dict[str, ClientSplit], cap: int, seed: int = 0) -> None:
-    """Subsample each client's training cases to at most ``cap`` (site-size factor)."""
+def cap_training(splits: dict[str, ClientSplit], cap: int, seed: int = 0, sites=None) -> None:
+    """Subsample training cases to at most ``cap`` (site-size factor).
+
+    ``sites``: only these clients are capped (default: all), so the rest of the
+    federation stays exactly as it was.
+    """
     if cap <= 0:
         return
     for k, (name, s) in enumerate(splits.items()):
+        if sites and name not in sites:
+            continue
         if len(s.train) > cap:
             rng = np.random.default_rng([seed, k, 7])
             s.train = sorted(rng.choice(s.train, size=cap, replace=False).tolist())
@@ -129,7 +136,7 @@ def assign_modalities(client_names, het: str, seed: int = 0,
     split in the grid sees the same assignment.
     """
     names = list(client_names)
-    if het == "site":
+    if het in ("site", "shuffled"):
         return {n: tuple(range(n_channels)) for n in names}
     rng = np.random.default_rng(seed)
     order = rng.permutation(len(names))

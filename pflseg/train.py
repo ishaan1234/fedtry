@@ -34,6 +34,7 @@ from .data import (PatchDataset, RoundBatches, VolumeCache, cache_by_default,
 from .datasets import get as get_dataset
 from .evaluate import dice_scores, hd95_scores, predict_regions
 from .model import build_unet
+from .shift import apply_intensity, apply_label, site_params
 from .splits import all_splits
 
 
@@ -43,7 +44,12 @@ def parse_args(argv=None):
     ap.add_argument("--data_dir", required=True)
     ap.add_argument("--partition", required=True)
     ap.add_argument("--split", required=True, choices=sorted(all_splits()))
-    ap.add_argument("--het", default="site", choices=["site", "modality", "site_modality"])
+    ap.add_argument("--het", default="site", choices=["site", "modality", "site_modality", "shuffled"])
+    ap.add_argument("--shift", default="none", choices=["none", "intensity", "label"],
+                    help="inject hospital-specific heterogeneity (see pflseg/shift.py)")
+    ap.add_argument("--shift_strength", type=float, default=0.0)
+    ap.add_argument("--cap_sites", default="",
+                    help="comma-separated sites that --client_cap applies to (default: all)")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--n_folds", type=int, default=5)
     ap.add_argument("--seed", type=int, default=0, help="training seed")
@@ -86,6 +92,10 @@ LOCK_STALE = 1800  # seconds
 def run_name(a) -> str:
     m = a.split + (f"+ft{a.finetune_epochs}" if a.finetune_epochs else "")
     cap = f"__cap{a.client_cap}" if a.client_cap else ""
+    if a.client_cap and a.cap_sites:
+        cap += "@" + "+".join(s.strip() for s in a.cap_sites.split(","))
+    if a.shift != "none":
+        cap += f"__{a.shift}{a.shift_strength:g}"
     tag = f"__{a.tag}" if a.tag else ""
     ds = "" if a.dataset == "brats" else f"{a.dataset}__"
     return f"{ds}{a.het}__{m}{cap}__f{a.fold}__s{a.seed}{tag}"
@@ -131,7 +141,8 @@ def main(argv=None):
     if a.min_cases:
         clients = {k: v for k, v in clients.items() if len(v) >= a.min_cases}
     splits = split_folds(clients, a.fold, a.n_folds, seed=a.data_seed)
-    cap_training(splits, a.client_cap, seed=a.data_seed)
+    cap_training(splits, a.client_cap, seed=a.data_seed,
+                 sites={s.strip() for s in a.cap_sites.split(",") if s.strip()} or None)
     splits = {k: s for k, s in splits.items() if s.train}
     names = list(splits)
     spec = get_dataset(a.dataset)
@@ -140,12 +151,19 @@ def main(argv=None):
         raise SystemExit(f"{a.dataset} has a single input channel: only --het site applies")
     mods = assign_modalities(names, a.het, seed=a.data_seed, n_channels=nch)
     masks = {k: channel_mask(mods[k], dev, nch) for k in names}
+    shift = site_params(names, a.shift, a.shift_strength, nch, seed=a.data_seed)
+    x_shift = {k: shift[k] if a.shift == "intensity" else None for k in names}
+    y_shift = {k: shift[k] if a.shift == "label" else 0 for k in names}
     weights = {k: float(len(splits[k].train)) for k in names}
     split = all_splits()[a.split]
 
     cfg = dict(vars(a), run_name=run_name(a), device=str(dev),
                clients={k: dict(n_train=len(s.train), n_val=len(s.val), n_test=len(s.test),
-                                modalities=[MODALITIES[i] for i in mods[k]])
+                                modalities=[MODALITIES[i] for i in mods[k]],
+                                shift=None if shift[k] is None else
+                                (shift[k] if isinstance(shift[k], int) else
+                                 {"scale": [round(float(v), 4) for v in shift[k][0]],
+                                  "offset": [round(float(v), 4) for v in shift[k][1]]}))
                         for k, s in splits.items()})
     (run_dir / "config.json").write_text(json.dumps(cfg, indent=2))
     print(f"run {run_dir.name}: {len(names)} sites, "
@@ -207,8 +225,8 @@ def main(argv=None):
                 load_model(start_of[k])
                 opt = torch.optim.SGD(net.parameters(), lr=lr, momentum=a.momentum,
                                       nesterov=a.momentum > 0, weight_decay=a.wd)
-            x = x.to(dev, non_blocking=True).float()
-            y = labels_to_regions(y.to(dev, non_blocking=True), a.dataset).float()
+            x = apply_intensity(x.to(dev, non_blocking=True).float(), x_shift[k])
+            y = apply_label(labels_to_regions(y.to(dev, non_blocking=True), a.dataset).float(), y_shift[k])
             x, y = augment(x, y)
             x = x * masks[k]
             opt.zero_grad(set_to_none=True)
@@ -230,8 +248,8 @@ def main(argv=None):
         for c in cases:
             touch()
             img, seg = cache.get(c)
-            x = torch.from_numpy(img).to(dev).float()[None] * masks[k]
-            gt = labels_to_regions(torch.from_numpy(seg).to(dev)[None], a.dataset)[0]
+            x = apply_intensity(torch.from_numpy(img).to(dev).float()[None], x_shift[k]) * masks[k]
+            gt = apply_label(labels_to_regions(torch.from_numpy(seg).to(dev)[None], a.dataset), y_shift[k])[0]
             pred = predict_regions(net, x, a.patch, overlap, amp)
             d = dice_scores(pred, gt)
             h = hd95_scores(pred, gt) if with_hd else [float("nan")] * len(REGIONS)
@@ -343,6 +361,8 @@ def main(argv=None):
         m = {n: t.to(dev) for n, t in best[k].items()}
         for c, d, h in evaluate_cases(k, m, splits[k].test, a.test_overlap, not a.no_hd95):
             row = dict(case=c, site=k, dataset=a.dataset, tag=a.tag, het=a.het, split=a.split,
+                       shift=a.shift, shift_strength=a.shift_strength, client_cap=a.client_cap,
+                       shift_param=str(shift[k]) if shift[k] is not None else "",
                        method=a.split + ("+ft" if a.finetune_epochs else ""),
                        fold=a.fold, seed=a.seed, n_train_site=len(splits[k].train),
                        modalities="+".join(MODALITIES[i] for i in mods[k]),

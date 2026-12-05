@@ -6,6 +6,8 @@
 #   ARRAY=2-29 bash run_all.sh            # only these grid lines (0-based)
 #   GRID=experiments/round2.txt bash run_all.sh   # 141 runs: 5 folds + split+fine-tuning
 #   GRID=experiments/seed1.txt bash run_all.sh    # 120 runs: key methods again with seed 1
+#   GRID=experiments/shift.txt bash run_all.sh    # 60 runs: injected input vs output heterogeneity
+#   GRID=experiments/cap.txt bash run_all.sh      # 75 runs: large hospitals capped to 5-80 cases
 #   DATASET=kits GRID=experiments/kits.txt bash run_all.sh       # KiTS19 under data/kits19
 #   DATASET=isles GRID=experiments/isles.txt bash run_all.sh     # ISLES 2022 under data/isles
 #   DATASET=hecktor GRID=experiments/hecktor.txt bash run_all.sh # HECKTOR under data/hecktor
