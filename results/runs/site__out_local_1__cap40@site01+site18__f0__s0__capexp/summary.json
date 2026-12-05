@@ -1,0 +1,9 @@
+{
+  "run_name": "site__out_local_1__cap40@site01+site18__f0__s0__capexp",
+  "n_test_cases": 259,
+  "hours": 0.83,
+  "dice_WT": 0.872112260721856,
+  "dice_TC": 0.8252217926958356,
+  "dice_ET": 0.7974546274856658,
+  "dice_mean": 0.8315962269677858
+}
