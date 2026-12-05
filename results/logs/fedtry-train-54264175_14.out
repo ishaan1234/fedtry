@@ -1,0 +1,4 @@
+task 14: --split fedavg --het site --fold 2 --fg_prob 0.33 --local_epochs 10 --tag fg
+run kits__site__fedavg__f2__s0__fg: 6 sites, 62 train / 16 val / 18 test cases, device cuda
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.3411 51s  eta 4.3h
