@@ -1,0 +1,21 @@
+task 42: --split in_local_1 --het shuffled --fold 2 --tag shiftexp
+run shuffled__in_local_1__f2__s0__shiftexp: 23 sites, 800 train / 201 val / 250 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split in_local_1: 54 shared tensors, 6 local tensors
+round 1/300 loss 1.1586 67s  eta 5.5h
+round 2/300 loss 0.6757 20s  eta 3.6h
+round 3/300 loss 0.4734 20s  eta 2.9h
+round 4/300 loss 0.3888 20s  eta 2.6h
+round 5/300 loss 0.3430 20s  eta 2.4h
+round 6/300 loss 0.3215 20s  eta 2.3h
+round 7/300 loss 0.3032 21s  eta 2.2h
+round 8/300 loss 0.2872 20s  eta 2.1h
+round 9/300 loss 0.2729 20s  eta 2.1h
+round 10/300 loss 0.2608 102s  eta 2.7h
+round 11/300 loss 0.2501 20s  eta 2.6h
+round 12/300 loss 0.2398 20s  eta 2.5h
+round 13/300 loss 0.2251 20s  eta 2.4h
+round 14/300 loss 0.2189 20s  eta 2.3h
+round 15/300 loss 0.2175 20s  eta 2.3h
+round 16/300 loss 0.2135 20s  eta 2.2h
+round 17/300 loss 0.2079 20s  eta 2.2h
