@@ -1,0 +1,6 @@
+task 44: --split local --het site --fold 1 --client_cap 40 --cap_sites site01,site18 --tag capexp
+run site__local__cap40@site01+site18__f1__s0__capexp: 23 sites, 306 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split local: 0 shared tensors, 60 local tensors
+round 1/300 loss 1.4871 52s  eta 4.3h
+round 2/300 loss 1.3762 8s  eta 2.5h
