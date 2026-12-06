@@ -1,0 +1,4 @@
+task 28: --split fedavg --finetune_epochs 30 --het shuffled --fold 1 --shift intensity --shift_strength 0.6 --tag shiftexp
+run shuffled__fedavg+ft30__intensity0.6__f1__s0__shiftexp: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
