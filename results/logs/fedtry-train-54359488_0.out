@@ -311,3 +311,4 @@ push_results: pushed (progress: array task 0)
   "dice_ET": 0.8565385743392974,
   "dice_mean": 0.8938555543846525
 }
+push_results: pushed (array task 0 ended)
