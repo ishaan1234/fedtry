@@ -253,3 +253,61 @@ round 248/300 loss 0.2031 10s  eta 0.2h
 round 249/300 loss 0.2090 10s  eta 0.2h
 round 250/300 loss 0.2000 25s  eta 0.2h
 round 251/300 loss 0.2042 10s  eta 0.2h
+round 252/300 loss 0.2083 10s  eta 0.2h
+round 253/300 loss 0.2016 10s  eta 0.2h
+round 254/300 loss 0.2026 10s  eta 0.1h
+round 255/300 loss 0.2025 10s  eta 0.1h
+round 256/300 loss 0.1996 10s  eta 0.1h
+round 257/300 loss 0.2016 10s  eta 0.1h
+round 258/300 loss 0.2007 10s  eta 0.1h
+round 259/300 loss 0.1951 10s  eta 0.1h
+round 260/300 loss 0.2000 26s  eta 0.1h
+round 261/300 loss 0.2052 10s  eta 0.1h
+round 262/300 loss 0.1999 10s  eta 0.1h
+round 263/300 loss 0.2005 10s  eta 0.1h
+round 264/300 loss 0.1997 10s  eta 0.1h
+round 265/300 loss 0.2025 10s  eta 0.1h
+round 266/300 loss 0.1999 10s  eta 0.1h
+round 267/300 loss 0.1974 10s  eta 0.1h
+round 268/300 loss 0.2027 10s  eta 0.1h
+round 269/300 loss 0.2022 10s  eta 0.1h
+round 270/300 loss 0.2000 25s  eta 0.1h
+round 271/300 loss 0.1978 10s  eta 0.1h
+round 272/300 loss 0.2047 10s  eta 0.1h
+round 273/300 loss 0.2012 10s  eta 0.1h
+round 274/300 loss 0.2013 10s  eta 0.1h
+round 275/300 loss 0.1983 10s  eta 0.1h
+round 276/300 loss 0.1961 10s  eta 0.1h
+round 277/300 loss 0.2036 10s  eta 0.1h
+round 278/300 loss 0.1977 10s  eta 0.1h
+round 279/300 loss 0.1976 10s  eta 0.1h
+round 280/300 loss 0.1993 25s  eta 0.1h
+round 281/300 loss 0.1987 10s  eta 0.1h
+round 282/300 loss 0.1987 10s  eta 0.1h
+round 283/300 loss 0.1991 10s  eta 0.1h
+round 284/300 loss 0.1956 10s  eta 0.1h
+round 285/300 loss 0.2017 10s  eta 0.0h
+round 286/300 loss 0.1967 10s  eta 0.0h
+round 287/300 loss 0.1973 10s  eta 0.0h
+round 288/300 loss 0.1941 10s  eta 0.0h
+round 289/300 loss 0.1976 10s  eta 0.0h
+round 290/300 loss 0.1980 25s  eta 0.0h
+round 291/300 loss 0.1923 10s  eta 0.0h
+round 292/300 loss 0.1953 10s  eta 0.0h
+round 293/300 loss 0.1935 10s  eta 0.0h
+round 294/300 loss 0.1974 10s  eta 0.0h
+round 295/300 loss 0.1963 10s  eta 0.0h
+round 296/300 loss 0.1948 10s  eta 0.0h
+round 297/300 loss 0.1941 10s  eta 0.0h
+round 298/300 loss 0.1991 10s  eta 0.0h
+round 299/300 loss 0.1919 10s  eta 0.0h
+round 300/300 loss 0.1950 25s  eta 0.0h
+{
+  "run_name": "site__out_local_1__cap80@site01+site18__f1__s0__capexp",
+  "n_test_cases": 255,
+  "hours": 1.0,
+  "dice_WT": 0.8934100068185612,
+  "dice_TC": 0.8705000473422381,
+  "dice_ET": 0.8239276573965081,
+  "dice_mean": 0.8626125705191026
+}
