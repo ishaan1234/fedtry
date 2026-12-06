@@ -257,3 +257,57 @@ round 252/300 loss 0.3090 7s  eta 0.1h
 round 253/300 loss 0.3089 7s  eta 0.1h
 round 254/300 loss 0.3158 7s  eta 0.1h
 round 255/300 loss 0.3136 7s  eta 0.1h
+round 256/300 loss 0.3149 7s  eta 0.1h
+round 257/300 loss 0.3146 7s  eta 0.1h
+round 258/300 loss 0.3092 7s  eta 0.1h
+round 259/300 loss 0.3099 7s  eta 0.1h
+round 260/300 loss 0.3083 22s  eta 0.1h
+round 261/300 loss 0.3140 7s  eta 0.1h
+round 262/300 loss 0.3097 7s  eta 0.1h
+round 263/300 loss 0.3047 7s  eta 0.1h
+round 264/300 loss 0.3172 7s  eta 0.1h
+round 265/300 loss 0.3118 7s  eta 0.1h
+round 266/300 loss 0.3028 7s  eta 0.1h
+round 267/300 loss 0.3124 7s  eta 0.1h
+round 268/300 loss 0.3090 7s  eta 0.1h
+round 269/300 loss 0.3090 7s  eta 0.1h
+round 270/300 loss 0.3118 22s  eta 0.1h
+round 271/300 loss 0.3100 7s  eta 0.1h
+round 272/300 loss 0.3081 7s  eta 0.1h
+round 273/300 loss 0.3047 7s  eta 0.1h
+round 274/300 loss 0.3086 7s  eta 0.1h
+round 275/300 loss 0.3033 7s  eta 0.1h
+round 276/300 loss 0.3008 7s  eta 0.1h
+round 277/300 loss 0.3054 7s  eta 0.1h
+round 278/300 loss 0.3150 7s  eta 0.1h
+round 279/300 loss 0.3063 7s  eta 0.1h
+round 280/300 loss 0.3058 23s  eta 0.0h
+round 281/300 loss 0.3011 7s  eta 0.0h
+round 282/300 loss 0.3044 7s  eta 0.0h
+round 283/300 loss 0.3073 7s  eta 0.0h
+round 284/300 loss 0.3101 7s  eta 0.0h
+round 285/300 loss 0.3075 7s  eta 0.0h
+round 286/300 loss 0.3087 7s  eta 0.0h
+round 287/300 loss 0.3023 7s  eta 0.0h
+round 288/300 loss 0.3033 7s  eta 0.0h
+round 289/300 loss 0.3038 7s  eta 0.0h
+round 290/300 loss 0.3049 22s  eta 0.0h
+round 291/300 loss 0.3035 7s  eta 0.0h
+round 292/300 loss 0.2985 7s  eta 0.0h
+round 293/300 loss 0.2990 7s  eta 0.0h
+round 294/300 loss 0.3024 7s  eta 0.0h
+round 295/300 loss 0.3020 7s  eta 0.0h
+round 296/300 loss 0.2960 7s  eta 0.0h
+round 297/300 loss 0.3014 7s  eta 0.0h
+round 298/300 loss 0.2972 7s  eta 0.0h
+round 299/300 loss 0.3014 7s  eta 0.0h
+round 300/300 loss 0.2970 22s  eta 0.0h
+{
+  "run_name": "site__out_local_1__cap20@site01+site18__f2__s0__capexp",
+  "n_test_cases": 250,
+  "hours": 0.75,
+  "dice_WT": 0.8524786993251994,
+  "dice_TC": 0.7733678304611049,
+  "dice_ET": 0.7637465111338281,
+  "dice_mean": 0.7965310136400441
+}
