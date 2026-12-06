@@ -259,3 +259,55 @@ round 254/300 loss 0.2311 10s  eta 0.2h
 round 255/300 loss 0.2347 10s  eta 0.1h
 round 256/300 loss 0.2310 10s  eta 0.1h
 round 257/300 loss 0.2353 10s  eta 0.1h
+round 258/300 loss 0.2381 10s  eta 0.1h
+round 259/300 loss 0.2346 10s  eta 0.1h
+round 260/300 loss 0.2289 26s  eta 0.1h
+round 261/300 loss 0.2371 10s  eta 0.1h
+round 262/300 loss 0.2353 10s  eta 0.1h
+round 263/300 loss 0.2352 10s  eta 0.1h
+round 264/300 loss 0.2356 10s  eta 0.1h
+round 265/300 loss 0.2318 10s  eta 0.1h
+round 266/300 loss 0.2330 10s  eta 0.1h
+round 267/300 loss 0.2315 10s  eta 0.1h
+round 268/300 loss 0.2373 10s  eta 0.1h
+round 269/300 loss 0.2307 10s  eta 0.1h
+round 270/300 loss 0.2338 26s  eta 0.1h
+round 271/300 loss 0.2271 10s  eta 0.1h
+round 272/300 loss 0.2284 10s  eta 0.1h
+round 273/300 loss 0.2284 10s  eta 0.1h
+round 274/300 loss 0.2281 10s  eta 0.1h
+round 275/300 loss 0.2277 10s  eta 0.1h
+round 276/300 loss 0.2264 10s  eta 0.1h
+round 277/300 loss 0.2322 10s  eta 0.1h
+round 278/300 loss 0.2302 10s  eta 0.1h
+round 279/300 loss 0.2341 10s  eta 0.1h
+round 280/300 loss 0.2282 26s  eta 0.1h
+round 281/300 loss 0.2310 10s  eta 0.1h
+round 282/300 loss 0.2344 10s  eta 0.1h
+round 283/300 loss 0.2253 10s  eta 0.1h
+round 284/300 loss 0.2268 10s  eta 0.1h
+round 285/300 loss 0.2289 10s  eta 0.0h
+round 286/300 loss 0.2278 10s  eta 0.0h
+round 287/300 loss 0.2263 10s  eta 0.0h
+round 288/300 loss 0.2264 10s  eta 0.0h
+round 289/300 loss 0.2272 10s  eta 0.0h
+round 290/300 loss 0.2236 26s  eta 0.0h
+round 291/300 loss 0.2216 10s  eta 0.0h
+round 292/300 loss 0.2241 10s  eta 0.0h
+round 293/300 loss 0.2274 10s  eta 0.0h
+round 294/300 loss 0.2287 10s  eta 0.0h
+round 295/300 loss 0.2271 10s  eta 0.0h
+round 296/300 loss 0.2247 10s  eta 0.0h
+round 297/300 loss 0.2227 10s  eta 0.0h
+round 298/300 loss 0.2224 10s  eta 0.0h
+round 299/300 loss 0.2238 10s  eta 0.0h
+round 300/300 loss 0.2240 26s  eta 0.0h
+{
+  "run_name": "site__decoder_local__cap80@site01+site18__f2__s0__capexp",
+  "n_test_cases": 250,
+  "hours": 1.0,
+  "dice_WT": 0.8912247114504708,
+  "dice_TC": 0.8525489330343714,
+  "dice_ET": 0.8169201563110959,
+  "dice_mean": 0.8535646002653127
+}
