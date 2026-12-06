@@ -1,0 +1,30 @@
+task 33: --split decoder_local --het site --fold 1 --client_cap 10 --cap_sites site01,site18 --tag capexp
+run site__decoder_local__cap10@site01+site18__f1__s0__capexp: 23 sites, 246 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.5010 49s  eta 4.1h
+round 2/300 loss 1.4053 7s  eta 2.3h
+round 3/300 loss 1.3432 7s  eta 1.7h
+round 4/300 loss 1.2971 7s  eta 1.4h
+round 5/300 loss 1.2587 7s  eta 1.2h
+round 6/300 loss 1.2271 7s  eta 1.1h
+round 7/300 loss 1.1931 7s  eta 1.0h
+round 8/300 loss 1.1640 7s  eta 1.0h
+round 9/300 loss 1.1420 7s  eta 0.9h
+round 10/300 loss 1.1159 30s  eta 1.1h
+round 11/300 loss 1.0960 7s  eta 1.0h
+round 12/300 loss 1.0761 7s  eta 1.0h
+round 13/300 loss 1.0563 7s  eta 0.9h
+round 14/300 loss 1.0312 7s  eta 0.9h
+round 15/300 loss 1.0095 7s  eta 0.9h
+round 16/300 loss 0.9950 7s  eta 0.8h
+round 17/300 loss 0.9764 7s  eta 0.8h
+round 18/300 loss 0.9586 7s  eta 0.8h
+round 19/300 loss 0.9441 7s  eta 0.8h
+round 20/300 loss 0.9227 23s  eta 0.8h
+round 21/300 loss 0.9132 7s  eta 0.8h
+round 22/300 loss 0.8992 7s  eta 0.8h
+round 23/300 loss 0.8838 7s  eta 0.8h
+round 24/300 loss 0.8671 7s  eta 0.8h
+round 25/300 loss 0.8538 7s  eta 0.8h
+round 26/300 loss 0.8384 7s  eta 0.7h
