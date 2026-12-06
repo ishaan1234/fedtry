@@ -1,0 +1,36 @@
+task 69: --split local --het site --fold 2 --client_cap 40 --cap_sites site01,site18 --tag capexp
+run site__local__cap40@site01+site18__f2__s0__capexp: 23 sites, 308 train / 201 val / 250 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split local: 0 shared tensors, 60 local tensors
+round 1/300 loss 1.4883 50s  eta 4.2h
+round 2/300 loss 1.3761 8s  eta 2.4h
+round 3/300 loss 1.3072 8s  eta 1.8h
+round 4/300 loss 1.2528 8s  eta 1.5h
+round 5/300 loss 1.2064 8s  eta 1.4h
+round 6/300 loss 1.1695 8s  eta 1.2h
+round 7/300 loss 1.1316 8s  eta 1.2h
+round 8/300 loss 1.0978 8s  eta 1.1h
+round 9/300 loss 1.0689 8s  eta 1.0h
+round 10/300 loss 1.0398 34s  eta 1.2h
+round 11/300 loss 1.0125 8s  eta 1.1h
+round 12/300 loss 0.9869 8s  eta 1.1h
+round 13/300 loss 0.9649 8s  eta 1.1h
+round 14/300 loss 0.9387 8s  eta 1.0h
+round 15/300 loss 0.9145 8s  eta 1.0h
+round 16/300 loss 0.8899 8s  eta 1.0h
+round 17/300 loss 0.8724 8s  eta 1.0h
+round 18/300 loss 0.8498 8s  eta 0.9h
+round 19/300 loss 0.8331 8s  eta 0.9h
+round 20/300 loss 0.8093 27s  eta 1.0h
+round 21/300 loss 0.7962 8s  eta 0.9h
+round 22/300 loss 0.7761 8s  eta 0.9h
+round 23/300 loss 0.7656 8s  eta 0.9h
+round 24/300 loss 0.7472 8s  eta 0.9h
+round 25/300 loss 0.7330 8s  eta 0.9h
+round 26/300 loss 0.7220 8s  eta 0.9h
+round 27/300 loss 0.7044 8s  eta 0.9h
+round 28/300 loss 0.6968 8s  eta 0.8h
+round 29/300 loss 0.6860 8s  eta 0.8h
+round 30/300 loss 0.6798 26s  eta 0.9h
+round 31/300 loss 0.6629 8s  eta 0.9h
+round 32/300 loss 0.6513 8s  eta 0.8h
