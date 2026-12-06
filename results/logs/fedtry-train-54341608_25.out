@@ -1,0 +1,4 @@
+task 25: --split norm_local --het shuffled --fold 1 --shift intensity --shift_strength 0.3 --tag shiftexp
+run shuffled__norm_local__intensity0.3__f1__s0__shiftexp: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split norm_local: 24 shared tensors, 36 local tensors
