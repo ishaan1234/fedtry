@@ -253,3 +253,84 @@ round 248/300 loss 0.2694 6s  eta 0.1h
 round 249/300 loss 0.2721 6s  eta 0.1h
 round 250/300 loss 0.2741 22s  eta 0.1h
 round 251/300 loss 0.2673 6s  eta 0.1h
+round 252/300 loss 0.2697 6s  eta 0.1h
+round 253/300 loss 0.2695 6s  eta 0.1h
+round 254/300 loss 0.2734 6s  eta 0.1h
+round 255/300 loss 0.2652 6s  eta 0.1h
+round 256/300 loss 0.2693 6s  eta 0.1h
+round 257/300 loss 0.2700 6s  eta 0.1h
+round 258/300 loss 0.2709 6s  eta 0.1h
+round 259/300 loss 0.2705 6s  eta 0.1h
+round 260/300 loss 0.2701 22s  eta 0.1h
+round 261/300 loss 0.2700 6s  eta 0.1h
+round 262/300 loss 0.2679 6s  eta 0.1h
+round 263/300 loss 0.2667 6s  eta 0.1h
+round 264/300 loss 0.2767 6s  eta 0.1h
+round 265/300 loss 0.2681 6s  eta 0.1h
+round 266/300 loss 0.2708 6s  eta 0.1h
+round 267/300 loss 0.2656 6s  eta 0.1h
+round 268/300 loss 0.2743 6s  eta 0.1h
+round 269/300 loss 0.2665 6s  eta 0.1h
+round 270/300 loss 0.2678 22s  eta 0.1h
+round 271/300 loss 0.2654 7s  eta 0.1h
+round 272/300 loss 0.2664 6s  eta 0.1h
+round 273/300 loss 0.2634 6s  eta 0.1h
+round 274/300 loss 0.2620 7s  eta 0.1h
+round 275/300 loss 0.2686 7s  eta 0.1h
+round 276/300 loss 0.2616 6s  eta 0.1h
+round 277/300 loss 0.2628 6s  eta 0.1h
+round 278/300 loss 0.2661 6s  eta 0.0h
+round 279/300 loss 0.2660 6s  eta 0.0h
+round 280/300 loss 0.2626 22s  eta 0.0h
+round 281/300 loss 0.2662 6s  eta 0.0h
+round 282/300 loss 0.2641 6s  eta 0.0h
+round 283/300 loss 0.2571 6s  eta 0.0h
+round 284/300 loss 0.2746 6s  eta 0.0h
+round 285/300 loss 0.2711 6s  eta 0.0h
+round 286/300 loss 0.2673 6s  eta 0.0h
+round 287/300 loss 0.2650 6s  eta 0.0h
+round 288/300 loss 0.2664 6s  eta 0.0h
+round 289/300 loss 0.2648 6s  eta 0.0h
+round 290/300 loss 0.2626 22s  eta 0.0h
+round 291/300 loss 0.2686 6s  eta 0.0h
+round 292/300 loss 0.2722 6s  eta 0.0h
+round 293/300 loss 0.2587 6s  eta 0.0h
+round 294/300 loss 0.2648 6s  eta 0.0h
+round 295/300 loss 0.2585 6s  eta 0.0h
+round 296/300 loss 0.2618 6s  eta 0.0h
+round 297/300 loss 0.2599 6s  eta 0.0h
+round 298/300 loss 0.2565 6s  eta 0.0h
+round 299/300 loss 0.2598 6s  eta 0.0h
+round 300/300 loss 0.2654 22s  eta 0.0h
+finetune site01: best epoch 1, val 0.8168 (start 0.8123)
+finetune site02: best epoch 0, val 0.8180 (start 0.8180)
+finetune site03: best epoch 5, val 0.6080 (start 0.5828)
+finetune site04: best epoch 29, val 0.7692 (start 0.7524)
+finetune site05: best epoch 7, val 0.8098 (start 0.8061)
+finetune site06: best epoch 1, val 0.7875 (start 0.7802)
+finetune site07: best epoch 0, val 0.8303 (start 0.8303)
+finetune site08: best epoch 29, val 0.7169 (start 0.6213)
+finetune site09: best epoch 0, val 0.5087 (start 0.5087)
+finetune site10: best epoch 20, val 0.8858 (start 0.8680)
+finetune site11: best epoch 30, val 0.7472 (start 0.7075)
+finetune site12: best epoch 4, val 0.5340 (start 0.5176)
+finetune site13: best epoch 24, val 0.6375 (start 0.6108)
+finetune site14: best epoch 0, val 0.7419 (start 0.7419)
+finetune site15: best epoch 30, val 0.5899 (start 0.5458)
+finetune site16: best epoch 27, val 0.9063 (start 0.8937)
+finetune site17: best epoch 4, val 0.8377 (start 0.8358)
+finetune site18: best epoch 3, val 0.7539 (start 0.7486)
+finetune site19: best epoch 8, val 0.9057 (start 0.8991)
+finetune site20: best epoch 25, val 0.8881 (start 0.8811)
+finetune site21: best epoch 0, val 0.9026 (start 0.9026)
+finetune site22: best epoch 28, val 0.8940 (start 0.8926)
+finetune site23: best epoch 0, val 0.8723 (start 0.8723)
+{
+  "run_name": "site__fedavg+ft30__cap5@site01+site18__f1__s0__capexp",
+  "n_test_cases": 255,
+  "hours": 0.89,
+  "dice_WT": 0.8375038477292507,
+  "dice_TC": 0.7669764099678127,
+  "dice_ET": 0.7445992583076645,
+  "dice_mean": 0.7830265053349093
+}
