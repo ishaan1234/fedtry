@@ -293,3 +293,21 @@ round 288/300 loss 0.1894 21s  eta 0.1h
 round 289/300 loss 0.1899 21s  eta 0.1h
 round 290/300 loss 0.1858 37s  eta 0.1h
 round 291/300 loss 0.1896 22s  eta 0.1h
+round 292/300 loss 0.1879 21s  eta 0.1h
+round 293/300 loss 0.1878 21s  eta 0.0h
+round 294/300 loss 0.1838 21s  eta 0.0h
+round 295/300 loss 0.1852 21s  eta 0.0h
+round 296/300 loss 0.1866 21s  eta 0.0h
+round 297/300 loss 0.1848 21s  eta 0.0h
+round 298/300 loss 0.1858 21s  eta 0.0h
+round 299/300 loss 0.1851 21s  eta 0.0h
+round 300/300 loss 0.1826 37s  eta 0.0h
+{
+  "run_name": "shuffled__in_local_1__label4__f0__s0__shiftexp",
+  "n_test_cases": 259,
+  "hours": 1.99,
+  "dice_WT": 0.8465147783613153,
+  "dice_TC": 0.800864526294263,
+  "dice_ET": 0.6368315195523877,
+  "dice_mean": 0.761403608069322
+}
