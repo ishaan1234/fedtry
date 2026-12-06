@@ -261,3 +261,53 @@ round 256/300 loss 0.2803 7s  eta 0.1h
 round 257/300 loss 0.2736 7s  eta 0.1h
 round 258/300 loss 0.2744 7s  eta 0.1h
 round 259/300 loss 0.2700 7s  eta 0.1h
+round 260/300 loss 0.2687 23s  eta 0.1h
+round 261/300 loss 0.2758 7s  eta 0.1h
+round 262/300 loss 0.2722 7s  eta 0.1h
+round 263/300 loss 0.2822 7s  eta 0.1h
+round 264/300 loss 0.2693 7s  eta 0.1h
+round 265/300 loss 0.2687 7s  eta 0.1h
+round 266/300 loss 0.2754 7s  eta 0.1h
+round 267/300 loss 0.2695 7s  eta 0.1h
+round 268/300 loss 0.2692 7s  eta 0.1h
+round 269/300 loss 0.2689 7s  eta 0.1h
+round 270/300 loss 0.2681 23s  eta 0.1h
+round 271/300 loss 0.2676 7s  eta 0.1h
+round 272/300 loss 0.2705 7s  eta 0.1h
+round 273/300 loss 0.2663 7s  eta 0.1h
+round 274/300 loss 0.2713 7s  eta 0.1h
+round 275/300 loss 0.2684 7s  eta 0.1h
+round 276/300 loss 0.2661 7s  eta 0.1h
+round 277/300 loss 0.2728 7s  eta 0.1h
+round 278/300 loss 0.2656 7s  eta 0.1h
+round 279/300 loss 0.2683 7s  eta 0.1h
+round 280/300 loss 0.2645 22s  eta 0.0h
+round 281/300 loss 0.2657 7s  eta 0.0h
+round 282/300 loss 0.2626 7s  eta 0.0h
+round 283/300 loss 0.2661 7s  eta 0.0h
+round 284/300 loss 0.2716 7s  eta 0.0h
+round 285/300 loss 0.2602 7s  eta 0.0h
+round 286/300 loss 0.2674 7s  eta 0.0h
+round 287/300 loss 0.2663 7s  eta 0.0h
+round 288/300 loss 0.2692 7s  eta 0.0h
+round 289/300 loss 0.2613 7s  eta 0.0h
+round 290/300 loss 0.2621 23s  eta 0.0h
+round 291/300 loss 0.2679 7s  eta 0.0h
+round 292/300 loss 0.2623 7s  eta 0.0h
+round 293/300 loss 0.2611 7s  eta 0.0h
+round 294/300 loss 0.2621 7s  eta 0.0h
+round 295/300 loss 0.2609 7s  eta 0.0h
+round 296/300 loss 0.2585 7s  eta 0.0h
+round 297/300 loss 0.2678 7s  eta 0.0h
+round 298/300 loss 0.2572 7s  eta 0.0h
+round 299/300 loss 0.2616 7s  eta 0.0h
+round 300/300 loss 0.2612 23s  eta 0.0h
+{
+  "run_name": "site__norm_local__cap20@site01+site18__f1__s0__capexp",
+  "n_test_cases": 255,
+  "hours": 0.76,
+  "dice_WT": 0.8427223614756995,
+  "dice_TC": 0.7707634722012634,
+  "dice_ET": 0.7559682753715631,
+  "dice_mean": 0.7898180363495088
+}
