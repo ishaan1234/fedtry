@@ -302,3 +302,13 @@ round 297/300 loss 0.2365 22s  eta 0.0h
 round 298/300 loss 0.2375 22s  eta 0.0h
 round 299/300 loss 0.2413 22s  eta 0.0h
 round 300/300 loss 0.2444 37s  eta 0.0h
+push_results: pushed (progress: array task 37)
+{
+  "run_name": "shuffled__norm_local__label4__f1__s0__shiftexp",
+  "n_test_cases": 255,
+  "hours": 2.06,
+  "dice_WT": 0.8444200134245963,
+  "dice_TC": 0.7998410058908241,
+  "dice_ET": 0.5802776590896421,
+  "dice_mean": 0.7415128928016875
+}
