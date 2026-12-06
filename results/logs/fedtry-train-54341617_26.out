@@ -298,3 +298,16 @@ round 293/300 loss 0.3008 7s  eta 0.0h
 round 294/300 loss 0.3064 6s  eta 0.0h
 round 295/300 loss 0.3015 6s  eta 0.0h
 round 296/300 loss 0.3041 6s  eta 0.0h
+round 297/300 loss 0.2998 6s  eta 0.0h
+round 298/300 loss 0.2968 6s  eta 0.0h
+round 299/300 loss 0.3011 6s  eta 0.0h
+round 300/300 loss 0.3073 22s  eta 0.0h
+{
+  "run_name": "site__out_local_1__cap5@site01+site18__f1__s0__capexp",
+  "n_test_cases": 255,
+  "hours": 0.7,
+  "dice_WT": 0.839549164542681,
+  "dice_TC": 0.766179153288251,
+  "dice_ET": 0.7398201891593271,
+  "dice_mean": 0.7818495023300864
+}
