@@ -1,0 +1,9 @@
+{
+  "run_name": "site__norm_only_stem__f1__s0",
+  "n_test_cases": 255,
+  "hours": 1.83,
+  "dice_WT": 0.9161495866335171,
+  "dice_TC": 0.8886345245584859,
+  "dice_ET": 0.8381802389292425,
+  "dice_mean": 0.8809881167070819
+}
