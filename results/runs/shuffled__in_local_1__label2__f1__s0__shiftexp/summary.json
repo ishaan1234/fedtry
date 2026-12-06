@@ -1,0 +1,9 @@
+{
+  "run_name": "shuffled__in_local_1__label2__f1__s0__shiftexp",
+  "n_test_cases": 255,
+  "hours": 2.06,
+  "dice_WT": 0.8773110345561359,
+  "dice_TC": 0.8384646400848882,
+  "dice_ET": 0.6757421221300582,
+  "dice_mean": 0.7971725989236941
+}
