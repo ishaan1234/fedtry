@@ -302,3 +302,36 @@ round 297/300 loss 0.3567 21s  eta 0.0h
 round 298/300 loss 0.3536 21s  eta 0.0h
 round 299/300 loss 0.3577 21s  eta 0.0h
 round 300/300 loss 0.3594 36s  eta 0.0h
+push_results: pushed (progress: array task 36)
+finetune site01: best epoch 19, val 0.7854 (start 0.7379)
+finetune site02: best epoch 29, val 0.6912 (start 0.4810)
+finetune site03: best epoch 29, val 0.7222 (start 0.6656)
+finetune site04: best epoch 27, val 0.8097 (start 0.6758)
+finetune site05: best epoch 16, val 0.6945 (start 0.6772)
+finetune site06: best epoch 27, val 0.7834 (start 0.5948)
+finetune site07: best epoch 4, val 0.7528 (start 0.7196)
+finetune site08: best epoch 0, val 0.7124 (start 0.7124)
+finetune site09: best epoch 30, val 0.5494 (start 0.3702)
+finetune site10: best epoch 29, val 0.4213 (start 0.3431)
+finetune site11: best epoch 30, val 0.7139 (start 0.4675)
+finetune site12: best epoch 30, val 0.5424 (start 0.3000)
+finetune site13: best epoch 30, val 0.8054 (start 0.6506)
+finetune site14: best epoch 30, val 0.6933 (start 0.5930)
+finetune site15: best epoch 30, val 0.7560 (start 0.5411)
+finetune site16: best epoch 30, val 0.8131 (start 0.6282)
+finetune site17: best epoch 30, val 0.7842 (start 0.5789)
+finetune site18: best epoch 26, val 0.7470 (start 0.6681)
+finetune site19: best epoch 17, val 0.5680 (start 0.5354)
+finetune site20: best epoch 27, val 0.7916 (start 0.6319)
+finetune site21: best epoch 7, val 0.7538 (start 0.7190)
+finetune site22: best epoch 30, val 0.7330 (start 0.5810)
+finetune site23: best epoch 30, val 0.5391 (start 0.5084)
+{
+  "run_name": "shuffled__fedavg+ft30__label4__f1__s0__shiftexp",
+  "n_test_cases": 255,
+  "hours": 2.23,
+  "dice_WT": 0.8269274766508958,
+  "dice_TC": 0.7959576317644441,
+  "dice_ET": 0.5792981129433719,
+  "dice_mean": 0.7340610737862373
+}
