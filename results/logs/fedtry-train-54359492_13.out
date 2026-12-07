@@ -295,3 +295,20 @@ round 290/300 loss 0.1487 41s  eta 0.1h
 round 291/300 loss 0.1490 28s  eta 0.1h
 round 292/300 loss 0.1491 22s  eta 0.1h
 round 293/300 loss 0.1496 21s  eta 0.0h
+push_results: pushed (progress: array task 13)
+round 294/300 loss 0.1503 21s  eta 0.0h
+round 295/300 loss 0.1487 21s  eta 0.0h
+round 296/300 loss 0.1483 20s  eta 0.0h
+round 297/300 loss 0.1496 25s  eta 0.0h
+round 298/300 loss 0.1476 23s  eta 0.0h
+round 299/300 loss 0.1483 20s  eta 0.0h
+round 300/300 loss 0.1482 38s  eta 0.0h
+{
+  "run_name": "modality__encoder_local__f1__s1",
+  "n_test_cases": 255,
+  "hours": 2.12,
+  "dice_WT": 0.8691887986731253,
+  "dice_TC": 0.753039330120341,
+  "dice_ET": 0.6706860543433971,
+  "dice_mean": 0.7643047277122877
+}
