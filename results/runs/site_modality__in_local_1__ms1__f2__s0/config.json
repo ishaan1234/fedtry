@@ -1,0 +1,364 @@
+{
+  "dataset": "brats",
+  "data_dir": "data/fets2022_prep",
+  "partition": "partitions/fets2022/partitioning_1.csv",
+  "split": "in_local_1",
+  "algo": "split",
+  "arch": "dynunet",
+  "norm": "instance",
+  "fusion": "early",
+  "prox_mu": 0.01,
+  "alternate": false,
+  "alt_local_epochs": 1,
+  "playerfl_t": 2.0,
+  "het": "site_modality",
+  "shift": "none",
+  "shift_strength": 0.0,
+  "cap_sites": "",
+  "cap_control": "none",
+  "fold": 2,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "modality_seed": 1,
+  "rounds": 300,
+  "local_epochs": 1,
+  "fg_prob": 0.0,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "",
+  "device": "cuda",
+  "run_name": "site_modality__in_local_1__ms1__f2__s0",
+  "model": "dynunet",
+  "clients": {
+    "site01": {
+      "n_train": 327,
+      "n_train_uncapped": 327,
+      "weight": 327.0,
+      "steps_per_epoch": 82,
+      "n_val": 82,
+      "n_test": 102,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site02": {
+      "n_train": 4,
+      "n_train_uncapped": 4,
+      "weight": 4.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site03": {
+      "n_train": 10,
+      "n_train_uncapped": 10,
+      "weight": 10.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2"
+      ],
+      "shift": null
+    },
+    "site04": {
+      "n_train": 30,
+      "n_train_uncapped": 30,
+      "weight": 30.0,
+      "steps_per_epoch": 8,
+      "n_val": 8,
+      "n_test": 9,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site05": {
+      "n_train": 14,
+      "n_train_uncapped": 14,
+      "weight": 14.0,
+      "steps_per_epoch": 4,
+      "n_val": 4,
+      "n_test": 4,
+      "modalities": [
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site06": {
+      "n_train": 22,
+      "n_train_uncapped": 22,
+      "weight": 22.0,
+      "steps_per_epoch": 6,
+      "n_val": 5,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t2"
+      ],
+      "shift": null
+    },
+    "site07": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2"
+      ],
+      "shift": null
+    },
+    "site08": {
+      "n_train": 5,
+      "n_train_uncapped": 5,
+      "weight": 5.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site09": {
+      "n_train": 2,
+      "n_train_uncapped": 2,
+      "weight": 2.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t2"
+      ],
+      "shift": null
+    },
+    "site10": {
+      "n_train": 5,
+      "n_train_uncapped": 5,
+      "weight": 5.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site11": {
+      "n_train": 9,
+      "n_train_uncapped": 9,
+      "weight": 9.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1ce"
+      ],
+      "shift": null
+    },
+    "site12": {
+      "n_train": 7,
+      "n_train_uncapped": 7,
+      "weight": 7.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site13": {
+      "n_train": 22,
+      "n_train_uncapped": 22,
+      "weight": 22.0,
+      "steps_per_epoch": 6,
+      "n_val": 6,
+      "n_test": 7,
+      "modalities": [
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site14": {
+      "n_train": 4,
+      "n_train_uncapped": 4,
+      "weight": 4.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site15": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce"
+      ],
+      "shift": null
+    },
+    "site16": {
+      "n_train": 19,
+      "n_train_uncapped": 19,
+      "weight": 19.0,
+      "steps_per_epoch": 5,
+      "n_val": 5,
+      "n_test": 6,
+      "modalities": [
+        "flair"
+      ],
+      "shift": null
+    },
+    "site17": {
+      "n_train": 6,
+      "n_train_uncapped": 6,
+      "weight": 6.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1ce"
+      ],
+      "shift": null
+    },
+    "site18": {
+      "n_train": 245,
+      "n_train_uncapped": 245,
+      "weight": 245.0,
+      "steps_per_epoch": 62,
+      "n_val": 61,
+      "n_test": 76,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": null
+    },
+    "site19": {
+      "n_train": 2,
+      "n_train_uncapped": 2,
+      "weight": 2.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "flair"
+      ],
+      "shift": null
+    },
+    "site20": {
+      "n_train": 21,
+      "n_train_uncapped": 21,
+      "weight": 21.0,
+      "steps_per_epoch": 6,
+      "n_val": 5,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t2"
+      ],
+      "shift": null
+    },
+    "site21": {
+      "n_train": 22,
+      "n_train_uncapped": 22,
+      "weight": 22.0,
+      "steps_per_epoch": 6,
+      "n_val": 6,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2"
+      ],
+      "shift": null
+    },
+    "site22": {
+      "n_train": 5,
+      "n_train_uncapped": 5,
+      "weight": 5.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce"
+      ],
+      "shift": null
+    },
+    "site23": {
+      "n_train": 3,
+      "n_train_uncapped": 3,
+      "weight": 3.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "flair"
+      ],
+      "shift": null
+    }
+  }
+}
