@@ -1,0 +1,4 @@
+task 8: --split fedavg --finetune_epochs 30 --het modality --fold 1 --modality_seed 1
+run modality__fedavg+ft30__ms1__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
