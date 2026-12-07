@@ -1,0 +1,15 @@
+task 24: --split norm_only_stem --het site --fold 4
+run site__norm_only_stem__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split norm_only_stem: 56 shared tensors, 4 local tensors
+round 1/300 loss 1.1569 75s  eta 6.2h
+round 2/300 loss 0.6415 20s  eta 4.0h
+round 3/300 loss 0.4129 20s  eta 3.2h
+round 4/300 loss 0.3388 20s  eta 2.8h
+round 5/300 loss 0.3028 21s  eta 2.6h
+round 6/300 loss 0.2865 20s  eta 2.4h
+round 7/300 loss 0.2664 21s  eta 2.3h
+round 8/300 loss 0.2479 21s  eta 2.2h
+round 9/300 loss 0.2423 20s  eta 2.1h
+round 10/300 loss 0.2380 102s  eta 2.7h
+round 11/300 loss 0.2264 20s  eta 2.6h
