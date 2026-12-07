@@ -1,0 +1,696 @@
+{
+  "dataset": "brats",
+  "data_dir": "data/fets2022_prep",
+  "partition": "partitions/fets2022/partitioning_1.csv",
+  "split": "norm_local",
+  "algo": "split",
+  "arch": "dynunet",
+  "norm": "instance",
+  "fusion": "early",
+  "prox_mu": 0.01,
+  "alternate": false,
+  "alt_local_epochs": 1,
+  "playerfl_t": 2.0,
+  "het": "shuffled",
+  "shift": "intensity",
+  "shift_strength": 0.6,
+  "cap_sites": "",
+  "cap_control": "none",
+  "fold": 2,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "modality_seed": -1,
+  "rounds": 300,
+  "local_epochs": 1,
+  "fg_prob": 0.0,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "shiftexp",
+  "device": "cuda",
+  "run_name": "shuffled__norm_local__intensity0.6__f2__s0__shiftexp",
+  "model": "dynunet",
+  "clients": {
+    "site01": {
+      "n_train": 327,
+      "n_train_uncapped": 327,
+      "weight": 327.0,
+      "steps_per_epoch": 82,
+      "n_val": 82,
+      "n_test": 102,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.8803,
+          0.9344,
+          2.5084,
+          1.166
+        ],
+        "offset": [
+          0.2093,
+          0.4458,
+          -0.5009,
+          0.497
+        ]
+      }
+    },
+    "site02": {
+      "n_train": 4,
+      "n_train_uncapped": 4,
+      "weight": 4.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.3487,
+          1.0576,
+          1.1883,
+          2.9751
+        ],
+        "offset": [
+          -0.2898,
+          -0.9221,
+          0.3159,
+          0.1272
+        ]
+      }
+    },
+    "site03": {
+      "n_train": 10,
+      "n_train_uncapped": 10,
+      "weight": 10.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          5.1222,
+          1.0507,
+          0.9534,
+          1.065
+        ],
+        "offset": [
+          -0.5865,
+          0.2417,
+          0.3667,
+          0.2573
+        ]
+      }
+    },
+    "site04": {
+      "n_train": 30,
+      "n_train_uncapped": 30,
+      "weight": 30.0,
+      "steps_per_epoch": 8,
+      "n_val": 8,
+      "n_test": 9,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.1259,
+          1.1414,
+          2.7247,
+          0.9456
+        ],
+        "offset": [
+          -0.1984,
+          -0.1056,
+          -0.2892,
+          -0.0572
+        ]
+      }
+    },
+    "site05": {
+      "n_train": 14,
+      "n_train_uncapped": 14,
+      "weight": 14.0,
+      "steps_per_epoch": 4,
+      "n_val": 4,
+      "n_test": 4,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.6583,
+          2.7437,
+          1.2264,
+          0.5978
+        ],
+        "offset": [
+          0.7347,
+          -0.552,
+          1.0849,
+          0.1311
+        ]
+      }
+    },
+    "site06": {
+      "n_train": 22,
+      "n_train_uncapped": 22,
+      "weight": 22.0,
+      "steps_per_epoch": 6,
+      "n_val": 5,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.568,
+          1.9012,
+          1.3337,
+          2.4168
+        ],
+        "offset": [
+          -0.4589,
+          -0.549,
+          -0.7712,
+          0.3764
+        ]
+      }
+    },
+    "site07": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0674,
+          1.5417,
+          0.9347,
+          2.8727
+        ],
+        "offset": [
+          -0.7243,
+          1.3915,
+          -0.7322,
+          -0.8111
+        ]
+      }
+    },
+    "site08": {
+      "n_train": 5,
+      "n_train_uncapped": 5,
+      "weight": 5.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0356,
+          1.2682,
+          1.3742,
+          0.8278
+        ],
+        "offset": [
+          -1.9737,
+          0.2489,
+          -0.037,
+          -0.3432
+        ]
+      }
+    },
+    "site09": {
+      "n_train": 2,
+      "n_train_uncapped": 2,
+      "weight": 2.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.6175,
+          0.4322,
+          0.7443,
+          0.4819
+        ],
+        "offset": [
+          -0.9766,
+          1.581,
+          0.9427,
+          -0.2681
+        ]
+      }
+    },
+    "site10": {
+      "n_train": 5,
+      "n_train_uncapped": 5,
+      "weight": 5.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.8106,
+          0.5818,
+          0.8783,
+          1.4291
+        ],
+        "offset": [
+          -0.0249,
+          0.007,
+          -0.3983,
+          -0.8799
+        ]
+      }
+    },
+    "site11": {
+      "n_train": 9,
+      "n_train_uncapped": 9,
+      "weight": 9.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.0141,
+          1.1514,
+          0.8208,
+          0.7294
+        ],
+        "offset": [
+          0.1475,
+          1.1082,
+          -0.3656,
+          -0.586
+        ]
+      }
+    },
+    "site12": {
+      "n_train": 7,
+      "n_train_uncapped": 7,
+      "weight": 7.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.5112,
+          1.5388,
+          0.2517,
+          1.7998
+        ],
+        "offset": [
+          -0.5523,
+          -0.3206,
+          -0.573,
+          -0.8566
+        ]
+      }
+    },
+    "site13": {
+      "n_train": 22,
+      "n_train_uncapped": 22,
+      "weight": 22.0,
+      "steps_per_epoch": 6,
+      "n_val": 6,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.7204,
+          2.4758,
+          1.1168,
+          0.7143
+        ],
+        "offset": [
+          -0.3101,
+          -1.44,
+          -0.46,
+          0.0997
+        ]
+      }
+    },
+    "site14": {
+      "n_train": 4,
+      "n_train_uncapped": 4,
+      "weight": 4.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.2214,
+          1.0907,
+          3.7715,
+          1.2072
+        ],
+        "offset": [
+          0.9372,
+          0.1277,
+          0.4116,
+          1.3401
+        ]
+      }
+    },
+    "site15": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.9932,
+          1.2558,
+          2.6922,
+          0.882
+        ],
+        "offset": [
+          -0.1588,
+          1.374,
+          0.3475,
+          -0.657
+        ]
+      }
+    },
+    "site16": {
+      "n_train": 19,
+      "n_train_uncapped": 19,
+      "weight": 19.0,
+      "steps_per_epoch": 5,
+      "n_val": 5,
+      "n_test": 6,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.3136,
+          0.4979,
+          1.0647,
+          0.307
+        ],
+        "offset": [
+          -1.0059,
+          -0.8707,
+          0.6503,
+          0.457
+        ]
+      }
+    },
+    "site17": {
+      "n_train": 6,
+      "n_train_uncapped": 6,
+      "weight": 6.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 2,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.4336,
+          1.9226,
+          0.6522,
+          0.7395
+        ],
+        "offset": [
+          -0.2218,
+          -0.1573,
+          0.3532,
+          -0.1637
+        ]
+      }
+    },
+    "site18": {
+      "n_train": 245,
+      "n_train_uncapped": 245,
+      "weight": 245.0,
+      "steps_per_epoch": 62,
+      "n_val": 61,
+      "n_test": 76,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.5996,
+          1.4427,
+          0.3384,
+          1.2006
+        ],
+        "offset": [
+          -0.5935,
+          -1.6662,
+          -0.1355,
+          -0.185
+        ]
+      }
+    },
+    "site19": {
+      "n_train": 2,
+      "n_train_uncapped": 2,
+      "weight": 2.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.8648,
+          0.992,
+          2.3187,
+          0.7718
+        ],
+        "offset": [
+          0.8778,
+          0.0508,
+          -0.045,
+          0.0883
+        ]
+      }
+    },
+    "site20": {
+      "n_train": 21,
+      "n_train_uncapped": 21,
+      "weight": 21.0,
+      "steps_per_epoch": 6,
+      "n_val": 5,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          0.9706,
+          1.1812,
+          1.2387,
+          0.6559
+        ],
+        "offset": [
+          -1.3,
+          0.1003,
+          0.7092,
+          0.5622
+        ]
+      }
+    },
+    "site21": {
+      "n_train": 22,
+      "n_train_uncapped": 22,
+      "weight": 22.0,
+      "steps_per_epoch": 6,
+      "n_val": 6,
+      "n_test": 7,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.4646,
+          1.3005,
+          2.3536,
+          0.8316
+        ],
+        "offset": [
+          -0.2114,
+          0.4655,
+          -0.8752,
+          0.5844
+        ]
+      }
+    },
+    "site22": {
+      "n_train": 5,
+      "n_train_uncapped": 5,
+      "weight": 5.0,
+      "steps_per_epoch": 2,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.5966,
+          1.4148,
+          0.5475,
+          0.6155
+        ],
+        "offset": [
+          0.3718,
+          0.47,
+          -0.3414,
+          0.5561
+        ]
+      }
+    },
+    "site23": {
+      "n_train": 3,
+      "n_train_uncapped": 3,
+      "weight": 3.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "t1",
+        "t1ce",
+        "t2",
+        "flair"
+      ],
+      "shift": {
+        "scale": [
+          1.1431,
+          1.054,
+          1.9277,
+          1.5907
+        ],
+        "offset": [
+          0.5742,
+          0.5504,
+          0.7679,
+          -0.2632
+        ]
+      }
+    }
+  }
+}
