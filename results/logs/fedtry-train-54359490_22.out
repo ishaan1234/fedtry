@@ -286,3 +286,28 @@ round 281/300 loss 0.1321 20s  eta 0.1h
 round 282/300 loss 0.1328 20s  eta 0.1h
 round 283/300 loss 0.1362 20s  eta 0.1h
 round 284/300 loss 0.1313 20s  eta 0.1h
+round 285/300 loss 0.1309 20s  eta 0.1h
+round 286/300 loss 0.1318 20s  eta 0.1h
+round 287/300 loss 0.1297 20s  eta 0.1h
+round 288/300 loss 0.1296 20s  eta 0.1h
+round 289/300 loss 0.1316 20s  eta 0.1h
+round 290/300 loss 0.1311 36s  eta 0.1h
+round 291/300 loss 0.1328 20s  eta 0.1h
+round 292/300 loss 0.1329 20s  eta 0.0h
+round 293/300 loss 0.1324 20s  eta 0.0h
+round 294/300 loss 0.1297 20s  eta 0.0h
+round 295/300 loss 0.1310 20s  eta 0.0h
+round 296/300 loss 0.1334 20s  eta 0.0h
+round 297/300 loss 0.1309 20s  eta 0.0h
+round 298/300 loss 0.1307 20s  eta 0.0h
+round 299/300 loss 0.1329 20s  eta 0.0h
+round 300/300 loss 0.1342 35s  eta 0.0h
+{
+  "run_name": "site_modality__in_local_1__ms1__f2__s0",
+  "n_test_cases": 250,
+  "hours": 1.84,
+  "dice_WT": 0.8970382093853894,
+  "dice_TC": 0.8500110150367377,
+  "dice_ET": 0.7893314829750527,
+  "dice_mean": 0.84546023579906
+}
