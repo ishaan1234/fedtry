@@ -1,0 +1,38 @@
+task 14: --split decoder_local --het modality --fold 1 --seed 1
+run modality__decoder_local__f1__s1: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.2678 65s  eta 5.4h
+round 2/300 loss 0.8964 20s  eta 3.5h
+round 3/300 loss 0.7870 20s  eta 2.9h
+round 4/300 loss 0.7423 20s  eta 2.6h
+round 5/300 loss 0.7140 20s  eta 2.4h
+round 6/300 loss 0.6883 20s  eta 2.3h
+round 7/300 loss 0.6683 20s  eta 2.2h
+round 8/300 loss 0.6556 20s  eta 2.1h
+round 9/300 loss 0.6391 20s  eta 2.0h
+round 10/300 loss 0.6340 42s  eta 2.2h
+round 11/300 loss 0.6126 20s  eta 2.1h
+round 12/300 loss 0.6045 20s  eta 2.1h
+round 13/300 loss 0.5882 20s  eta 2.0h
+round 14/300 loss 0.5791 20s  eta 2.0h
+round 15/300 loss 0.5714 20s  eta 1.9h
+round 16/300 loss 0.5679 20s  eta 1.9h
+round 17/300 loss 0.5529 20s  eta 1.9h
+round 18/300 loss 0.5499 20s  eta 1.9h
+round 19/300 loss 0.5432 20s  eta 1.8h
+round 20/300 loss 0.5463 37s  eta 1.9h
+round 21/300 loss 0.5283 20s  eta 1.9h
+round 22/300 loss 0.5210 20s  eta 1.8h
+round 23/300 loss 0.5195 20s  eta 1.8h
+round 24/300 loss 0.5071 20s  eta 1.8h
+round 25/300 loss 0.5034 21s  eta 1.8h
+round 26/300 loss 0.4995 20s  eta 1.8h
+round 27/300 loss 0.4970 20s  eta 1.8h
+round 28/300 loss 0.4850 20s  eta 1.7h
+round 29/300 loss 0.4892 20s  eta 1.7h
+round 30/300 loss 0.4794 37s  eta 1.8h
+round 31/300 loss 0.4792 20s  eta 1.7h
+round 32/300 loss 0.4731 20s  eta 1.7h
+round 33/300 loss 0.4657 20s  eta 1.7h
+round 34/300 loss 0.4632 20s  eta 1.7h
