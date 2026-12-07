@@ -1,0 +1,4 @@
+task 31: --split norm_local --het site_modality --fold 0 --modality_seed 2
+run site_modality__norm_local__ms2__f0__s0: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split norm_local: 24 shared tensors, 36 local tensors
