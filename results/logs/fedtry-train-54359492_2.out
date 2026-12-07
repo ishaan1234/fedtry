@@ -1,0 +1,4 @@
+task 2: --split decoder_local --het site --fold 0 --seed 1
+run site__decoder_local__f0__s1: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split decoder_local: 30 shared tensors, 30 local tensors
