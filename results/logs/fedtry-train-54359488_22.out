@@ -294,3 +294,21 @@ round 289/300 loss 0.2087 23s  eta 0.1h
 round 290/300 loss 0.2121 37s  eta 0.1h
 round 291/300 loss 0.2113 26s  eta 0.1h
 round 292/300 loss 0.2111 25s  eta 0.1h
+push_results: pushed (progress: array task 22)
+round 293/300 loss 0.2106 23s  eta 0.0h
+round 294/300 loss 0.2061 22s  eta 0.0h
+round 295/300 loss 0.2070 23s  eta 0.0h
+round 296/300 loss 0.2072 22s  eta 0.0h
+round 297/300 loss 0.2115 25s  eta 0.0h
+round 298/300 loss 0.2101 24s  eta 0.0h
+round 299/300 loss 0.2088 22s  eta 0.0h
+round 300/300 loss 0.2098 40s  eta 0.0h
+{
+  "run_name": "site_modality__norm_only_stem__f3__s0",
+  "n_test_cases": 246,
+  "hours": 2.13,
+  "dice_WT": 0.892522626136146,
+  "dice_TC": 0.7894429958173541,
+  "dice_ET": 0.6944046605654848,
+  "dice_mean": 0.7921234275063282
+}
