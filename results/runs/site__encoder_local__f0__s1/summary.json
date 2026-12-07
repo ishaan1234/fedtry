@@ -1,0 +1,9 @@
+{
+  "run_name": "site__encoder_local__f0__s1",
+  "n_test_cases": 259,
+  "hours": 1.98,
+  "dice_WT": 0.9091774162835504,
+  "dice_TC": 0.8739584783696185,
+  "dice_ET": 0.8432418621603324,
+  "dice_mean": 0.8754592522711672
+}
