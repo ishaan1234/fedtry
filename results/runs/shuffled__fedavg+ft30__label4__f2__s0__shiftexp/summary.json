@@ -1,0 +1,9 @@
+{
+  "run_name": "shuffled__fedavg+ft30__label4__f2__s0__shiftexp",
+  "n_test_cases": 250,
+  "hours": 2.34,
+  "dice_WT": 0.8546024554852396,
+  "dice_TC": 0.8251848672648542,
+  "dice_ET": 0.6056724389690441,
+  "dice_mean": 0.761819920573046
+}
