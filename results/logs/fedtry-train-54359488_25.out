@@ -1,0 +1,13 @@
+task 25: --split norm_only_dec4 --het site --fold 4
+run site__norm_only_dec4__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split norm_only_dec4: 56 shared tensors, 4 local tensors
+round 1/300 loss 1.1569 69s  eta 5.8h
+round 2/300 loss 0.6521 20s  eta 3.7h
+round 3/300 loss 0.4519 20s  eta 3.0h
+round 4/300 loss 0.3818 20s  eta 2.7h
+round 5/300 loss 0.3440 20s  eta 2.5h
+round 6/300 loss 0.3249 20s  eta 2.3h
+round 7/300 loss 0.3046 20s  eta 2.2h
+round 8/300 loss 0.2865 20s  eta 2.2h
+round 9/300 loss 0.2763 20s  eta 2.1h
