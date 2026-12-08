@@ -1,0 +1,9 @@
+task 40: --split fedavg --finetune_epochs 30 --het modality --fold 2 --modality_seed 2
+run modality__fedavg+ft30__ms2__f2__s0: 23 sites, 800 train / 201 val / 250 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.2075 69s  eta 5.8h
+round 2/300 loss 0.8396 20s  eta 3.7h
+round 3/300 loss 0.6675 20s  eta 3.0h
+round 4/300 loss 0.5838 20s  eta 2.7h
+round 5/300 loss 0.5362 20s  eta 2.5h
