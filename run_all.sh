@@ -21,6 +21,9 @@
 #   AFTER=51723502 GRID=... bash run_all.sh       # start only after that job has ended
 #   AFTER=111:222 ...                             # after both jobs 111 and 222 have ended
 #   PARTITION=hpg-turin GPU=l4:1 GRID=... bash run_all.sh   # another GPU type
+#   ELASTIC=1 MEM=30gb GRID=... bash run_all.sh  # all 8 GPUs while nobody else in the group needs
+#                                     # them, back to 3 within a minute when someone does
+#                                     # (scripts/gpu_governor.sh; 30gb so 8 tasks fit in 250 GB)
 # Defaults keep this project at about 40% of the group quota:
 #   MAXPAR=3 tasks at once x (CPUS=4, MEM=32gb, 1 GPU) = 12 CPUs, 96 GB, 3 GPUs.
 # When the training jobs finish:  python scripts/analyze.py
@@ -87,5 +90,10 @@ j=$(sbatch --parsable $dep --export=ALL,GRID="$GRID",DATASET="$DATASET" --array=
   --cpus-per-task="$CPUS" --mem="$MEM" --partition="$PARTITION" --gres="gpu:$GPU" ${QOS:+--qos="$QOS"} scripts/hpg_train.sbatch)
 echo "training array $j: tasks $ARRAY of $N in $GRID, $MAXPAR at a time, $CPUS CPUs + $MEM + gpu:$GPU on $PARTITION each"
 if [ -n "${AFTER:-}" ]; then echo "waits for job $AFTER to end"; fi
+if [ "${ELASTIC:-0}" = 1 ]; then
+  g=$(sbatch --parsable --export=ALL,LOW="$MAXPAR" scripts/hpg_governor.sbatch "${j%%;*}")
+  echo "governor job  $g: up to 8 GPUs while the group is otherwise idle, $MAXPAR as soon as anyone else needs it"
+  echo "         log: tail -f logs/fedtry-governor.out    stop: scancel -n fedtry-governor"
+fi
 echo "watch:   squeue -u \$USER"
 echo "results: python scripts/analyze.py   (works on finished runs at any time)"

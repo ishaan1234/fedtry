@@ -170,10 +170,14 @@ def main(argv=None):
 
     # Refuse to run if another job is working on this run right now. The lock is
     # refreshed every step; one untouched for LOCK_STALE seconds is from a dead job.
+    # A job requeued by Slurm (scripts/gpu_governor.sh) keeps its job ID and takes its own lock back.
     lock = run_dir / "lock"
     if lock.exists() and time.time() - lock.stat().st_mtime < LOCK_STALE:
-        print(f"[busy] {run_dir} is being run by another job ({lock.read_text().strip()})")
-        return run_dir
+        owner = (lock.read_text().split() or [""])[0]
+        if not (os.environ.get("SLURM_JOB_ID") and owner == os.environ["SLURM_JOB_ID"]):
+            print(f"[busy] {run_dir} is being run by another job ({lock.read_text().strip()})")
+            return run_dir
+        print(f"[requeued] {run_dir}: resuming this job's own run")
     lock.write_text(f"{os.environ.get('SLURM_JOB_ID', 'local')} {os.uname().nodename}\n")
 
     def touch():

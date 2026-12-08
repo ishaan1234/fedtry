@@ -7,9 +7,12 @@
 #SBATCH --mem=32gb
 #SBATCH --time=20:00:00
 #SBATCH --output=logs/%x-%A_%a.out
+#SBATCH --open-mode=append
+#SBATCH --requeue
 # One array task = one line of the grid file (default experiments/pilot.txt).
 # Finished runs are skipped, interrupted runs resume, and a run already being
-# trained by another job is left alone, so resubmitting is safe.
+# trained by another job is left alone, so resubmitting is safe. A task requeued by
+# scripts/gpu_governor.sh restarts here and resumes from its last checkpoint.
 # 4 CPUs and 32 GB per task: 3 tasks use about 40% of the group limit
 # (32 CPUs, 250 GB, 8 GPUs). Loader workers = CPUs - 1.
 set -euo pipefail

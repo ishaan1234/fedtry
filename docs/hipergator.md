@@ -39,6 +39,33 @@ GRID=experiments/round2.txt bash run_all.sh
 
 Write job IDs as plain digits: `AFTER=53579366`, never with angle brackets.
 
+## Using idle GPUs without hogging them
+
+`ELASTIC=1` starts a small watcher job, `scripts/gpu_governor.sh`, next to the training array:
+
+```bash
+ELASTIC=1 MEM=30gb GRID=experiments/round3.txt bash run_all.sh
+```
+
+- While nobody else in gaitor_club has a job waiting or a GPU job running, the array grows to all 8 GPUs.
+- As soon as someone does, it shrinks to 3 (40%) within a minute: the throttle drops and the newest extra tasks are
+  requeued. A requeued task restarts and resumes from its last checkpoint (every 10 rounds), losing a few
+  minutes; one caught in fine-tuning or testing redoes that phase.
+- It grows back only after nobody else has needed the group for 20 minutes.
+- Your other running GPU jobs (arrays it was not given) count against the 3 or 8.
+- `MEM=30gb` lets 8 tasks fit in the group's 250 GB (8 × 32 GB does not); validation volumes stay cached above 24 GB.
+
+The watcher runs on the burst QOS (1 CPU, 1 GB), so it does not take one of the 32 CPUs the 8 tasks need, and it
+resubmits itself every 4 days while the array has work left. It never cancels anything.
+
+```bash
+tail -f logs/fedtry-governor.out        # what it decided and when
+scancel -n fedtry-governor              # stop it; the array is left at 3 at a time
+sbatch scripts/hpg_governor.sbatch 54684524 54684539   # attach it to arrays already submitted (priority order)
+```
+
+Settings (environment variables when submitting): `HIGH` (8), `LOW` (3), `COOLDOWN` (1200 s), `EVERY` (60 s).
+
 ## Quotas
 
 `gaitor_club` may run at most 32 CPUs, 250 GB and 8 GPUs at once across all members. Three tasks at the defaults use 12 CPUs, 96 GB and 3 GPUs.
