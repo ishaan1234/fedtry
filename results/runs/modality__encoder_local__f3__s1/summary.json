@@ -1,0 +1,9 @@
+{
+  "run_name": "modality__encoder_local__f3__s1",
+  "n_test_cases": 246,
+  "hours": 1.93,
+  "dice_WT": 0.8884802996199457,
+  "dice_TC": 0.7894416969198764,
+  "dice_ET": 0.6969302268171386,
+  "dice_mean": 0.7916174077856536
+}
