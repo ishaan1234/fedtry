@@ -1,0 +1,4 @@
+task 43: --split encoder_local --het site_modality --fold 4 --seed 1
+run site_modality__encoder_local__f4__s1: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split encoder_local: 30 shared tensors, 30 local tensors
