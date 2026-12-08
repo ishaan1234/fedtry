@@ -290,3 +290,5 @@ round 285/300 loss 0.2235 21s  eta 0.1h
 round 286/300 loss 0.2250 22s  eta 0.1h
 push_results: pushed (progress: array task 35)
 round 287/300 loss 0.2192 27s  eta 0.1h
+round 288/300 loss 0.2216 23s  eta 0.1h
+round 289/300 loss 0.2213 22s  eta 0.1h
