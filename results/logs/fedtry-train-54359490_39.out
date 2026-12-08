@@ -1,0 +1,18 @@
+task 39: --split norm_local --het site_modality --fold 1 --modality_seed 2
+run site_modality__norm_local__ms2__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split norm_local: 24 shared tensors, 36 local tensors
+round 1/300 loss 1.2147 69s  eta 5.8h
+round 2/300 loss 0.8479 20s  eta 3.7h
+round 3/300 loss 0.6696 20s  eta 3.0h
+round 4/300 loss 0.5904 20s  eta 2.7h
+round 5/300 loss 0.5487 20s  eta 2.4h
+round 6/300 loss 0.5224 20s  eta 2.3h
+round 7/300 loss 0.5042 20s  eta 2.2h
+round 8/300 loss 0.4813 20s  eta 2.1h
+round 9/300 loss 0.4692 20s  eta 2.1h
+round 10/300 loss 0.4587 110s  eta 2.7h
+round 11/300 loss 0.4475 20s  eta 2.6h
+round 12/300 loss 0.4442 20s  eta 2.5h
+round 13/300 loss 0.4339 20s  eta 2.5h
+round 14/300 loss 0.4259 20s  eta 2.4h
