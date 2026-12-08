@@ -1,0 +1,48 @@
+task 1: --split playerfl --het site --fold 1 --fg_prob 0.33 --local_epochs 10 --tag fg
+run kits__site__playerfl__f1__s0__fg: 6 sites, 59 train / 16 val / 21 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+PLayer-FL: share up to dec3, local ['dec4', 'head']
+split playerfl: 51 shared tensors, 9 local tensors
+round 1/300 loss 1.3424 15s  eta 1.3h
+round 2/300 loss 1.0651 15s  eta 1.3h
+round 3/300 loss 0.9989 15s  eta 1.3h
+round 4/300 loss 0.9587 15s  eta 1.3h
+round 5/300 loss 0.9285 15s  eta 1.2h
+round 6/300 loss 0.9014 15s  eta 1.2h
+round 7/300 loss 0.8676 15s  eta 1.2h
+round 8/300 loss 0.8450 15s  eta 1.2h
+round 9/300 loss 0.8101 15s  eta 1.2h
+round 10/300 loss 0.7964 20s  eta 1.3h
+round 11/300 loss 0.7666 15s  eta 1.3h
+round 12/300 loss 0.7288 15s  eta 1.3h
+round 13/300 loss 0.7337 15s  eta 1.2h
+round 14/300 loss 0.7128 15s  eta 1.2h
+round 15/300 loss 0.7048 15s  eta 1.2h
+round 16/300 loss 0.6991 15s  eta 1.2h
+round 17/300 loss 0.6926 15s  eta 1.2h
+round 18/300 loss 0.6805 15s  eta 1.2h
+round 19/300 loss 0.6552 15s  eta 1.2h
+round 20/300 loss 0.6821 19s  eta 1.2h
+round 21/300 loss 0.6671 15s  eta 1.2h
+round 22/300 loss 0.6492 15s  eta 1.2h
+round 23/300 loss 0.6494 15s  eta 1.2h
+round 24/300 loss 0.6630 15s  eta 1.2h
+round 25/300 loss 0.6385 15s  eta 1.2h
+round 26/300 loss 0.6246 15s  eta 1.2h
+round 27/300 loss 0.6217 15s  eta 1.2h
+round 28/300 loss 0.6293 15s  eta 1.2h
+round 29/300 loss 0.6075 15s  eta 1.2h
+round 30/300 loss 0.6072 19s  eta 1.2h
+round 31/300 loss 0.5994 15s  eta 1.2h
+round 32/300 loss 0.5951 15s  eta 1.2h
+round 33/300 loss 0.5989 15s  eta 1.2h
+round 34/300 loss 0.5894 15s  eta 1.2h
+round 35/300 loss 0.5998 15s  eta 1.1h
+round 36/300 loss 0.5831 15s  eta 1.1h
+round 37/300 loss 0.5661 15s  eta 1.1h
+round 38/300 loss 0.5865 15s  eta 1.1h
+round 39/300 loss 0.5634 15s  eta 1.1h
+round 40/300 loss 0.5595 19s  eta 1.1h
+round 41/300 loss 0.5771 15s  eta 1.1h
+round 42/300 loss 0.5580 15s  eta 1.1h
+round 43/300 loss 0.5441 15s  eta 1.1h
