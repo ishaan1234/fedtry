@@ -225,3 +225,89 @@ round 219/300 loss 0.2159 15s  eta 0.4h
 round 220/300 loss 0.1989 20s  eta 0.3h
 round 221/300 loss 0.2115 15s  eta 0.3h
 round 222/300 loss 0.2194 15s  eta 0.3h
+round 223/300 loss 0.1997 15s  eta 0.3h
+round 224/300 loss 0.2182 15s  eta 0.3h
+round 225/300 loss 0.2094 15s  eta 0.3h
+round 226/300 loss 0.2096 15s  eta 0.3h
+round 227/300 loss 0.1947 15s  eta 0.3h
+round 228/300 loss 0.1973 15s  eta 0.3h
+round 229/300 loss 0.1942 15s  eta 0.3h
+round 230/300 loss 0.1994 19s  eta 0.3h
+round 231/300 loss 0.2169 15s  eta 0.3h
+round 232/300 loss 0.2002 15s  eta 0.3h
+round 233/300 loss 0.1996 15s  eta 0.3h
+round 234/300 loss 0.1850 15s  eta 0.3h
+round 235/300 loss 0.1895 15s  eta 0.3h
+round 236/300 loss 0.2106 15s  eta 0.3h
+round 237/300 loss 0.2161 15s  eta 0.3h
+round 238/300 loss 0.2034 15s  eta 0.3h
+round 239/300 loss 0.1877 15s  eta 0.3h
+round 240/300 loss 0.1867 19s  eta 0.3h
+round 241/300 loss 0.2019 15s  eta 0.3h
+round 242/300 loss 0.1950 15s  eta 0.3h
+round 243/300 loss 0.2071 15s  eta 0.2h
+round 244/300 loss 0.2094 15s  eta 0.2h
+round 245/300 loss 0.1857 15s  eta 0.2h
+round 246/300 loss 0.1923 15s  eta 0.2h
+round 247/300 loss 0.1981 15s  eta 0.2h
+round 248/300 loss 0.2047 15s  eta 0.2h
+round 249/300 loss 0.1777 15s  eta 0.2h
+round 250/300 loss 0.1725 19s  eta 0.2h
+round 251/300 loss 0.1850 15s  eta 0.2h
+round 252/300 loss 0.1807 15s  eta 0.2h
+round 253/300 loss 0.1817 15s  eta 0.2h
+round 254/300 loss 0.2056 15s  eta 0.2h
+round 255/300 loss 0.1873 15s  eta 0.2h
+round 256/300 loss 0.2055 15s  eta 0.2h
+round 257/300 loss 0.1878 15s  eta 0.2h
+round 258/300 loss 0.1873 15s  eta 0.2h
+round 259/300 loss 0.1875 15s  eta 0.2h
+round 260/300 loss 0.2080 19s  eta 0.2h
+round 261/300 loss 0.1776 15s  eta 0.2h
+round 262/300 loss 0.1855 15s  eta 0.2h
+round 263/300 loss 0.1843 15s  eta 0.2h
+round 264/300 loss 0.1835 15s  eta 0.2h
+round 265/300 loss 0.1817 15s  eta 0.2h
+round 266/300 loss 0.1848 15s  eta 0.1h
+round 267/300 loss 0.1752 15s  eta 0.1h
+round 268/300 loss 0.1813 15s  eta 0.1h
+round 269/300 loss 0.1708 15s  eta 0.1h
+round 270/300 loss 0.1657 19s  eta 0.1h
+round 271/300 loss 0.1685 15s  eta 0.1h
+round 272/300 loss 0.1806 15s  eta 0.1h
+round 273/300 loss 0.1811 15s  eta 0.1h
+round 274/300 loss 0.1688 15s  eta 0.1h
+round 275/300 loss 0.1789 15s  eta 0.1h
+round 276/300 loss 0.1674 15s  eta 0.1h
+round 277/300 loss 0.1743 15s  eta 0.1h
+round 278/300 loss 0.1780 15s  eta 0.1h
+round 279/300 loss 0.1683 15s  eta 0.1h
+round 280/300 loss 0.1806 19s  eta 0.1h
+round 281/300 loss 0.1715 15s  eta 0.1h
+round 282/300 loss 0.1613 15s  eta 0.1h
+round 283/300 loss 0.1791 15s  eta 0.1h
+round 284/300 loss 0.1749 15s  eta 0.1h
+round 285/300 loss 0.1818 15s  eta 0.1h
+round 286/300 loss 0.1695 15s  eta 0.1h
+round 287/300 loss 0.1737 15s  eta 0.1h
+round 288/300 loss 0.1643 15s  eta 0.1h
+round 289/300 loss 0.1700 15s  eta 0.0h
+round 290/300 loss 0.1584 19s  eta 0.0h
+round 291/300 loss 0.1565 15s  eta 0.0h
+round 292/300 loss 0.1718 15s  eta 0.0h
+round 293/300 loss 0.1661 15s  eta 0.0h
+round 294/300 loss 0.1716 15s  eta 0.0h
+round 295/300 loss 0.1694 15s  eta 0.0h
+round 296/300 loss 0.1664 15s  eta 0.0h
+round 297/300 loss 0.1818 15s  eta 0.0h
+round 298/300 loss 0.1564 15s  eta 0.0h
+round 299/300 loss 0.1554 15s  eta 0.0h
+round 300/300 loss 0.1592 19s  eta 0.0h
+{
+  "run_name": "kits__site__playerfl__f1__s0__fg",
+  "n_test_cases": 21,
+  "hours": 1.3,
+  "dice_Kidney": 0.9297950023357163,
+  "dice_Tumor": 0.5197897678416911,
+  "dice_mean": 0.7247923850887038
+}
