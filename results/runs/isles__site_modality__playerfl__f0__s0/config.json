@@ -1,0 +1,143 @@
+{
+  "dataset": "isles",
+  "data_dir": "data/isles_prep",
+  "partition": "data/isles_prep/partition.csv",
+  "split": "playerfl",
+  "algo": "split",
+  "arch": "dynunet",
+  "norm": "instance",
+  "fusion": "early",
+  "prox_mu": 0.01,
+  "alternate": false,
+  "alt_local_epochs": 1,
+  "playerfl_t": 2.0,
+  "het": "site_modality",
+  "shift": "none",
+  "shift_strength": 0.0,
+  "cap_sites": "",
+  "cap_control": "none",
+  "fold": 0,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "modality_seed": -1,
+  "rounds": 300,
+  "local_epochs": 1,
+  "fg_prob": 0.0,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "",
+  "device": "cuda",
+  "run_name": "isles__site_modality__playerfl__f0__s0",
+  "model": "dynunet",
+  "clients": {
+    "PhilipsMedicalSystems3T": {
+      "n_train": 79,
+      "n_train_uncapped": 79,
+      "weight": 79.0,
+      "steps_per_epoch": 20,
+      "n_val": 20,
+      "n_test": 25,
+      "modalities": [
+        "dwi",
+        "adc"
+      ],
+      "shift": null
+    },
+    "SIEMENS3T": {
+      "n_train": 2,
+      "n_train_uncapped": 2,
+      "weight": 2.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 1,
+      "modalities": [
+        "dwi"
+      ],
+      "shift": null
+    },
+    "unknown3T": {
+      "n_train": 10,
+      "n_train_uncapped": 10,
+      "weight": 10.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    },
+    "unknownnT": {
+      "n_train": 67,
+      "n_train_uncapped": 67,
+      "weight": 67.0,
+      "steps_per_epoch": 17,
+      "n_val": 17,
+      "n_test": 22,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    }
+  },
+  "playerfl": {
+    "importance": {
+      "stem": 1.4453895690240908e-06,
+      "enc1": 9.641608131938807e-09,
+      "enc2": 6.571356883076616e-11,
+      "enc3": 8.612347943528308e-13,
+      "bottleneck": 3.3385878858041003e-14,
+      "dec1": 8.052555410954182e-13,
+      "dec2": 1.0554959325536528e-10,
+      "dec3": 1.1238149150707087e-08,
+      "dec4": 1.0185206694770274e-05,
+      "head": 0.03059547979501076
+    },
+    "cumulative": {
+      "stem": 1.0,
+      "enc1": 1.0066705947922736,
+      "enc2": 1.0067160590534243,
+      "enc3": 1.0067166549030229,
+      "bottleneck": 1.00671667800121,
+      "dec1": 1.0067172351212823,
+      "dec2": 1.0067902601351038,
+      "dec3": 1.0145654298136113,
+      "dec4": 8.061251605670822,
+      "head": 21175.69691931597
+    },
+    "threshold": 2.0,
+    "last_shared_block": "dec3",
+    "local_blocks": [
+      "dec4",
+      "head"
+    ],
+    "choice_by_threshold": {
+      "1.5": "dec3",
+      "2.0": "dec3",
+      "3.0": "dec3",
+      "5.0": "dec3"
+    }
+  }
+}
