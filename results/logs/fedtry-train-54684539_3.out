@@ -1,3 +1,7 @@
 task 3: --split playerfl --het site --fold 3 --fg_prob 0.33 --local_epochs 10 --tag fg
 run kits__site__playerfl__f3__s0__fg: 6 sites, 62 train / 16 val / 18 test cases, device cuda
 model dynunet: 22.6M parameters, 0 running-statistics buffers
+PLayer-FL: share up to dec3, local ['dec4', 'head']
+split playerfl: 51 shared tensors, 9 local tensors
+round 1/300 loss 1.3418 16s  eta 1.3h
+round 2/300 loss 1.0633 16s  eta 1.3h
