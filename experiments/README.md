@@ -12,11 +12,11 @@ Submit with `GRID=<file> [DATASET=<name>] bash run_all.sh`.
 | `kits.txt` | kits | 55 | 11 methods × 5 folds, real hospitals; foreground oversampling, 10 local epochs, tag `fg` | done |
 | `isles.txt` | isles | 165 | 11 methods × 3 settings × 5 folds | done |
 | `hecktor.txt` | hecktor | 165 | 11 methods × 3 settings × 5 folds | waiting for data access |
-| `shift.txt` | brats | 60 | shuffled hospitals + injected intensity or annotation shift, 2 strengths, 4 methods, folds 0–2, tag `shiftexp` | running |
-| `cap.txt` | brats | 75 | the two large hospitals capped at 5–80 training cases, 5 methods, folds 0–2, tag `capexp` | running |
-| `matched.txt` | brats | 30 | `norm_only_stem` vs `norm_only_dec4` (128 local parameters each) × 3 settings × 5 folds | queued |
-| `modassign.txt` | brats | 48 | missing-sequence assignments with `--modality_seed` 1 and 2 × 2 settings × 4 methods × folds 0–2 | queued |
-| `seed1_rest.txt` | brats | 45 | seed 1 for `local`, `encoder_local`, `decoder_local` × 3 settings × 5 folds | queued |
+| `shift.txt` | brats | 60 | shuffled hospitals + injected intensity or annotation shift, 2 strengths, 4 methods, folds 0–2, tag `shiftexp` | done |
+| `cap.txt` | brats | 75 | the two large hospitals capped at 5–80 training cases, 5 methods, folds 0–2, tag `capexp` | done |
+| `matched.txt` | brats | 30 | `norm_only_stem` vs `norm_only_dec4` (128 local parameters each) × 3 settings × 5 folds | done |
+| `modassign.txt` | brats | 48 | missing-sequence assignments with `--modality_seed` 1 and 2 × 2 settings × 4 methods × folds 0–2 | done |
+| `seed1_rest.txt` | brats | 45 | seed 1 for `local`, `encoder_local`, `decoder_local` × 3 settings × 5 folds | done |
 | `round3.txt` | brats | 382 | the six grids below, concatenated in order of priority (capctl, playerfl, prefix for the two missing-sequence settings, fusion, arch, prefix for real hospitals, baselines) | new |
 | `capctl.txt` | brats | 42 | size caps with controls: capped hospitals keep their uncapped SGD steps, aggregation weight, or both (`--cap_control`); caps 5 and 20, folds 0–2, tag `capexp` | in round3 |
 | `playerfl.txt` | brats | 15 | PLayer-FL's one-epoch prefix rule × 3 settings × 5 folds | in round3 |

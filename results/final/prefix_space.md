@@ -4,42 +4,42 @@ Per-case paired Wilcoxon tests; Dice is the mean over regions. See the script's 
 
 ## brats / site
 
-Prefix splits available on all 5 folds: `fedavg`, `out_local_1`, `out_local_5`, `local` (4 of 11). Unrestricted: 7 splits.
+Prefix splits available on all 5 folds: `fedavg`, `out_local_1`, `out_local_5`, `local` (4 of 11). Unrestricted: 9 splits.
 
 | Procedure | Cases | Dice | vs best prefix (val) | p | vs PLayer-FL | p | Choice per fold |
 | --- | --: | --: | --: | --: | --: | --: | --- |
 | Best prefix split, chosen on validation | 1251 | 0.8909 |  |  |  |  | `out_local_1`, `out_local_1`, `out_local_1`, `out_local_1`, `out_local_1` |
 | Best prefix split per hospital, on validation | 1251 | 0.8898 | -0.0011 | 0.005 |  |  |  |
 | Best unrestricted split, chosen on validation | 1251 | 0.8909 |  |  |  |  | `out_local_1`, `out_local_1`, `out_local_1`, `out_local_1`, `out_local_1` |
-| Best unrestricted split per hospital, on validation | 1251 | 0.8893 | -0.0016 | 0.496 |  |  |  |
+| Best unrestricted split per hospital, on validation | 1251 | 0.8897 | -0.0012 | 0.402 |  |  |  |
 | Prefix ceiling (best on test) | 1251 | 0.8909 |  |  |  |  | `out_local_1` |
 | Unrestricted ceiling (best on test) | 1251 | 0.8909 |  |  |  |  | `out_local_1` |
 | FedAvg + fine-tuning (reference) | 1251 | 0.8887 | -0.0022 | 0.975 |  |  |  |
 
 ## brats / modality
 
-Prefix splits available on all 5 folds: `fedavg`, `out_local_1`, `out_local_5`, `local` (4 of 11). Unrestricted: 7 splits.
+Prefix splits available on all 5 folds: `fedavg`, `out_local_1`, `out_local_5`, `local` (4 of 11). Unrestricted: 9 splits.
 
 | Procedure | Cases | Dice | vs best prefix (val) | p | vs PLayer-FL | p | Choice per fold |
 | --- | --: | --: | --: | --: | --: | --: | --- |
 | Best prefix split, chosen on validation | 1251 | 0.7939 |  |  |  |  | `out_local_1`, `fedavg`, `out_local_1`, `fedavg`, `out_local_1` |
 | Best prefix split per hospital, on validation | 1251 | 0.7972 | +0.0033 | 9.4e-11 |  |  |  |
 | Best unrestricted split, chosen on validation | 1251 | 0.8007 | +0.0068 | 3.8e-04 |  |  | `norm_local`, `norm_local`, `norm_local`, `norm_local`, `norm_local` |
-| Best unrestricted split per hospital, on validation | 1251 | 0.8023 | +0.0084 | 3.1e-12 |  |  |  |
+| Best unrestricted split per hospital, on validation | 1251 | 0.8035 | +0.0096 | 7.2e-14 |  |  |  |
 | Prefix ceiling (best on test) | 1251 | 0.7935 | -0.0004 | 0.020 |  |  | `fedavg` |
 | Unrestricted ceiling (best on test) | 1251 | 0.8007 | +0.0068 | 3.8e-04 |  |  | `norm_local` |
 | FedAvg + fine-tuning (reference) | 1251 | 0.8022 | +0.0083 | 6.0e-13 |  |  |  |
 
 ## brats / site_modality
 
-Prefix splits available on all 5 folds: `fedavg`, `out_local_1`, `out_local_5`, `local` (4 of 11). Unrestricted: 7 splits.
+Prefix splits available on all 5 folds: `fedavg`, `out_local_1`, `out_local_5`, `local` (4 of 11). Unrestricted: 9 splits.
 
 | Procedure | Cases | Dice | vs best prefix (val) | p | vs PLayer-FL | p | Choice per fold |
 | --- | --: | --: | --: | --: | --: | --: | --- |
 | Best prefix split, chosen on validation | 1251 | 0.7849 |  |  |  |  | `out_local_1`, `fedavg`, `out_local_1`, `out_local_1`, `out_local_1` |
 | Best prefix split per hospital, on validation | 1251 | 0.7898 | +0.0049 | 1.1e-09 |  |  |  |
-| Best unrestricted split, chosen on validation | 1251 | 0.7974 | +0.0125 | 2.6e-07 |  |  | `in_local_1`, `norm_local`, `norm_local`, `norm_local`, `in_local_1` |
-| Best unrestricted split per hospital, on validation | 1251 | 0.7975 | +0.0127 | 2.1e-19 |  |  |  |
+| Best unrestricted split, chosen on validation | 1251 | 0.7968 | +0.0119 | 2.2e-05 |  |  | `in_local_1`, `norm_local`, `norm_local`, `norm_local`, `norm_only_stem` |
+| Best unrestricted split per hospital, on validation | 1251 | 0.7991 | +0.0142 | 5.0e-21 |  |  |  |
 | Prefix ceiling (best on test) | 1251 | 0.7842 | -0.0007 | 0.911 |  |  | `out_local_1` |
 | Unrestricted ceiling (best on test) | 1251 | 0.7968 | +0.0119 | 3.1e-08 |  |  | `norm_local` |
 | FedAvg + fine-tuning (reference) | 1251 | 0.7973 | +0.0124 | 2.7e-08 |  |  |  |

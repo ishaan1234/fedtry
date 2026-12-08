@@ -29,6 +29,17 @@ The gap shrinks as hospitals grow (−0.011 per doubling of size, p = 0.009).
 
 ISLES has only 4 client groups, so its random intercept is poorly estimated.
 
+Redrawing which hospital lacks which sequence (`modassign.txt`, seed 0, folds 0–2; mixed models at 8 cases, in `experiments/experiments.md`):
+
+| Draw | Head − stem, sequences missing | Within-case change from all sequences |
+| --: | --- | --- |
+| 0 (main grid) | −0.038 [−0.091, +0.014], p = 0.15 | −0.095 [−0.149, −0.041], p = 5 × 10⁻⁴ |
+| 1 | −0.011 [−0.039, +0.017], p = 0.44 | −0.067 [−0.098, −0.037], p = 2 × 10⁻⁵ |
+| 2 | +0.017 [−0.013, +0.048], p = 0.26 | −0.040 [−0.072, −0.008], p = 0.014 |
+
+The loss of the head's advantage replicates in every draw; the sign of the gap afterwards does not. (On all five folds, draw 0 gives the
+−0.054 above.)
+
 ## 2. Large local blocks cost small hospitals
 
 Cost against FedAvg + fine-tuning at a hospital with 8 training cases, one mixed model per method.
@@ -38,12 +49,25 @@ Cost against FedAvg + fine-tuning at a hospital with 8 training cases, one mixed
 | normalization | −0.007 | +0.001 (n.s.) | −0.021 | −0.031 | −0.026 (n.s.) |
 | head | +0.004 (n.s.) | −0.001 (n.s.) | −0.082 | +0.002 (n.s.) | −0.020 (n.s.) |
 | stem | −0.043 | +0.010 | −0.027 | −0.051 | −0.146 |
-| encoder | −0.074 | +0.019 | −0.054 | −0.204 | −0.116 |
-| decoder | −0.092 | +0.028 | −0.129 | −0.167 | −0.182 |
-| everything | −0.166 | +0.045 | −0.159 | −0.228 | −0.205 |
+| encoder | −0.075 | +0.019 | −0.050 | −0.204 | −0.116 |
+| decoder | −0.096 | +0.029 | −0.133 | −0.167 | −0.182 |
+| everything | −0.167 | +0.045 | −0.165 | −0.228 | −0.205 |
 
 With sequences missing, BraTS small hospitals pay more for a local head (−0.082) than for a local stem (−0.027), the same reversal as in section 1;
 on ISLES they pay more for the stem. KiTS hospitals span only 7.5–19 training cases, so some KiTS slopes are not estimable.
+
+**Capping hospitals** (`cap.txt`: the two large hospitals, site01 and site18, capped; the other 21 unchanged; folds 0–2). The cost of each split
+against FedAvg + ft on the capped hospitals' test cases, as a within-case change from the uncapped runs:
+
+| Kept local | 5 cases | 10 | 20 | 40 | 80 |
+| --- | --: | --: | --: | --: | --: |
+| everything | −0.125 (p = 5 × 10⁻⁷⁹) | −0.061 | −0.008 | +0.008 | +0.001 |
+| decoder | −0.084 (p = 7 × 10⁻⁷⁵) | −0.029 | −0.004 | +0.005 | +0.001 |
+| normalization | −0.006 (p = 5 × 10⁻⁴) | −0.003 (n.s.) | −0.001 (n.s.) | −0.003 | −0.002 (n.s.) |
+| head | −0.004 (p = 0.03) | −0.006 | −0.001 (n.s.) | 0.000 (n.s.) | 0.000 (n.s.) |
+
+The same hospitals, scans and annotators, with only the amount of training data changed, reproduce the cross-sectional pattern. Capping also
+reduces the capped hospitals' SGD steps per round and their aggregation weight; `capctl.txt` holds each fixed in turn.
 
 ## 3. FedAvg + fine-tuning is the method to beat
 
@@ -79,6 +103,31 @@ Per client per round, upload plus download in fp32 (300 rounds):
 
 The splits that cost small hospitals little save no communication; the ones that save communication are the costly ones.
 
+## 6. Location at fixed size, and injected differences
+
+`results/final/experiments/experiments.md` (`scripts/experiment_tests.py`).
+
+**Matched pair** (`matched.txt`, 128 local parameters each, seed 0, five folds):
+
+| Setting | Stem norm − dec4 norm | Hospitals | Stem norm − FedAvg | Dec4 norm − FedAvg |
+| --- | --: | --: | --: | --: |
+| Real hospitals, all sequences | +0.0011 (p = 0.023) | 13/23 | +0.0025 | +0.0014 |
+| Shuffled hospitals, sequences missing | +0.0051 (p = 2 × 10⁻⁶) | 16/23 | +0.0064 | +0.0013 (n.s.) |
+| Real hospitals, sequences missing | +0.0104 (p = 3 × 10⁻⁵) | 18/23 | +0.0148 | +0.0043 |
+
+**Injected differences** (`shift.txt`: hospitals shuffled, all sequences, one difference injected; folds 0–2; 764 cases):
+
+| Injected | Head − stem | Δ gap vs none | Norm − FedAvg+ft | Head − FedAvg+ft | Stem − FedAvg+ft |
+| --- | --: | --: | --: | --: | --: |
+| none | +0.0144 | | −0.0029 | −0.0005 (n.s.) | −0.0149 |
+| intensity, 0.3 | +0.0088 | −0.0055 | −0.0039 | −0.0029 | −0.0118 |
+| intensity, 0.6 | +0.0010 (n.s.) | −0.0134 | −0.0055 | −0.0083 | −0.0093 |
+| annotation, ±2 voxels | −0.0181 | −0.0325 | **+0.0204** | +0.0016 (n.s.) | **+0.0197** |
+| annotation, ±4 voxels | −0.0323 | −0.0466 | +0.0062 | −0.0190 | +0.0133 |
+
+All p < 10⁻³ unless marked n.s. Prediction (written into `experiment_tests.py` before the runs): the gap falls under intensity shift and
+rises under annotation shift. The first half held; the second did not.
+
 ## Reproduction of the published benchmark
 
 FedAvg + local fine-tuning on fold 0: mean Dice 0.894 (WT 0.922, TC 0.897, ET 0.862) against 0.895 (0.924, 0.900, 0.861) for local fine-tuning in
@@ -93,6 +142,8 @@ Manthe et al., *Medical Image Analysis* 2024. On KiTS, FedAvg reaches 0.734 mean
 | Local normalization hurts on CT because CT intensities are standardized | Size-matched BraTS hospitals show the same direction; unresolved; tested by the injected-intensity experiment. |
 | First KiTS grid | Tumour Dice 0.000 on every case (random patches rarely contained kidney). Rerun with foreground oversampling and 10 local epochs per round (tag `fg`); the first runs are excluded from every table. |
 | ISLES "hospitals" | No centre labels are released; cases are grouped by scanner from DICOM metadata, and 106 of 250 have none. |
+| A local head absorbs a hospital's annotation style (prediction for `shift.txt`) | The opposite: with labels dilated or eroded per hospital, the head loses to the stem (−0.018, −0.032) and the stem and normalization beat FedAvg + ft. |
+| With sequences missing, the stem beats the head | Holds in the main draw of who lacks which sequence, not in two redraws (−0.011, +0.017 at 8 cases, n.s.). What replicates is that the head's advantage disappears. |
 
 ## Corrections after review
 
@@ -108,16 +159,17 @@ An external review of the repository found five problems; all are fixed in the c
 
 ## Pending
 
-Priorities, highest first:
+Finished: injected heterogeneity (`shift.txt`), size caps (`cap.txt`), the matched pair (`matched.txt`), missing-sequence redraws
+(`modassign.txt`) and second seeds for every main split (`seed1_rest.txt`).
 
-1. Hospital-size experiment, with controls for SGD steps and aggregation weight (`cap.txt`, `capctl.txt`).
-2. Injected heterogeneity (`shift.txt`).
-3. PLayer-FL, its full prefix search space and the unrestricted space (`playerfl.txt`, `prefix.txt`).
-4. Early versus late fusion (`fusion.txt`).
-5. Architecture × normalization, including true FedBN (`arch.txt`).
-6. Parameter-matched normalization pair (`matched.txt`), other missing-sequence assignments (`modassign.txt`), second seeds (`seed1_rest.txt`).
-7. Ditto, FedProx, FedRep-style baselines and the centralized reference (`baselines.txt`).
-8. HECKTOR 2025, if data access is granted.
+Queued (`round3.txt`, `isles_round3.txt`, `kits_round3.txt`), highest priority first:
+
+1. Size caps with SGD steps and aggregation weight held fixed (`capctl.txt`).
+2. PLayer-FL, its full prefix search space and the unrestricted space (`playerfl.txt`, `prefix.txt`).
+3. Early versus late fusion (`fusion.txt`).
+4. Architecture × normalization, including true FedBN (`arch.txt`).
+5. Ditto, FedProx, FedRep-style baselines and the centralized reference (`baselines.txt`).
+6. HECKTOR 2025, if data access is granted.
 
 Dropped: a new one-epoch split diagnostic as a contribution. PLayer-FL already proposes a one-epoch rule; it is evaluated here as a baseline instead.
 

@@ -32,7 +32,8 @@ HETS = ("site", "modality", "site_modality")
 def load(path, tag):
     d = pd.read_csv(path)
     d["tag"] = d["tag"].fillna("").astype(str) if "tag" in d else ""
-    return d[d.tag == tag]
+    d["model"] = d["model"].fillna("dynunet") if "model" in d else "dynunet"
+    return d[(d.tag == tag) & (d.model == "dynunet")]
 
 
 def paired(d, het, a, b):

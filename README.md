@@ -16,7 +16,7 @@ Local fine-tuning is itself personalization. What this study questions is person
 
 1. **The preferred location depends on what differs between hospitals.**
    With real hospitals and all MRI sequences, keeping the output **head** local beats keeping the input **stem** local.
-   When the same hospitals also lack some sequences, the stem wins instead.
+   When the same hospitals also lack some sequences, the head's advantage disappears; in the main draw of who lacks what, the stem wins.
 
    | BraTS / FeTS 2022: local head − local stem (Dice) | All cases | At a hospital with 8 training cases |
    | --- | --: | --: |
@@ -28,19 +28,26 @@ Local fine-tuning is itself personalization. What this study questions is person
    Mixed-effects models with one row per case, seeds averaged, random intercept per hospital ([details](results/final/mixed_models.md)).
    The head wins at 22 of 23 hospitals in each of two seeds. On kidney CT (KiTS) the head also wins at all 6 hospitals (+0.045, p = 0.004).
    On stroke MRI (ISLES) the head wins too, but the reversal with missing sequences does **not** replicate (change −0.013, p = 0.14).
+   Two more random draws of which hospital lacks which sequence (folds 0–2) confirm the loss of the head's advantage in every draw (within-case change at 8 cases −0.095, −0.067, −0.040; p ≤ 0.014). Whether the stem then wins outright depends on the draw (−0.038, −0.011, +0.017; none significant on three folds). The robust claim is that missing sequences remove the head's advantage, not that they reverse it.
 
 2. **Extensive block personalization can disproportionately harm data-scarce hospitals.** The cost shrinks as hospitals grow.
    Cost against FedAvg + fine-tuning at a hospital with 8 training cases (BraTS, real hospitals):
-   whole model −0.166, decoder −0.092, encoder −0.074, stem −0.043, normalization −0.007, head +0.004 (n.s.) Dice.
+   whole model −0.167, decoder −0.096, encoder −0.075, stem −0.043, normalization −0.007, head +0.004 (n.s.) Dice.
    The large-block costs shrink significantly with each doubling of hospital size. On KiTS, a local encoder, decoder or whole model costs small hospitals 0.17–0.23 Dice;
    on ISLES 0.12–0.21 (dataset-specific estimates with confidence intervals in [mixed_models.md](results/final/mixed_models.md)). Large hospitals are barely affected, so heavy personalization widens the gap between large and small hospitals.
+   **Size is a cause, not only a correlate.** Capping the two largest hospitals at 5 training cases, with the rest of the federation unchanged, makes a local model cost them 0.125 Dice and a local decoder 0.084 more than it does uncapped (within case, p < 10⁻⁷⁰). A local head or normalization costs at most 0.006, and at 20 or more cases nothing costs more than 0.01. Capping also cuts a hospital's SGD steps and aggregation weight; runs that hold those fixed are queued (`capctl.txt`).
    That data scarcity limits personalization is known in other settings (e.g. fine-tuning in [federated multiple-sclerosis prognosis, *npj Digital Medicine* 2025](https://www.nature.com/articles/s41746-025-01788-8)); the contribution here is how the cost depends jointly on personalization depth, hospital size and sequence availability in segmentation.
 
-3. **The partial-personalization methods evaluated show no consistent advantage over FedAvg followed by local fine-tuning.** On matched cases, the best alternatives (local head, with or without fine-tuning) are within 0.001 Dice of it.
+3. **The partial-personalization methods evaluated show no consistent advantage over FedAvg followed by local fine-tuning** on the real data. On matched cases, the best alternatives (local head, with or without fine-tuning) are within 0.001 Dice of it. The one exception is an injected annotation-style difference (finding 6).
 
 4. **Hospitals holding a single MRI sequence are rescued cheaply.** A local stem or local normalization lifts them by 0.08–0.15 Dice over FedAvg, about as much as full fine-tuning.
 
 5. **Personalizing little saves no communication; personalizing a lot hurts.** Head, stem and normalization splits still share about 100% of the weights each round. Only local encoders or decoders cut traffic (to 37% or 63%), and those are the splits that cost small hospitals most.
+
+6. **Location matters with size held fixed, but "input side vs output side" is not the rule.**
+   - *Matched pair:* with exactly 128 local parameters each, local normalization in the first block beats local normalization in the last decoder stage in every setting. The advantage grows when sequences are missing: +0.001 (p = 0.02), then +0.005 (p = 2 × 10⁻⁶) with shuffled hospitals, then +0.010 (p = 3 × 10⁻⁵, 18 of 23 hospitals) with real hospitals.
+   - *Injected differences* (hospitals shuffled, one difference added): a hospital-specific intensity calibration erodes the head's advantage, as predicted (head − stem +0.014 → +0.001). A hospital-specific annotation style (labels dilated or eroded) was predicted to favour the head and instead **reverses** the gap (−0.018 and −0.032). The stem and normalization layers absorb it and beat FedAvg + fine-tuning by 0.020 (p < 10⁻³²). That is the only condition in the study where personalization during training beats fine-tuning.
+   - *Likely explanation, not yet tested:* what matters is whether the local block can represent the hospital's difference. A 99-parameter 1×1×1 head cannot dilate a boundary, while full-resolution 3×3×3 convolutions on the skip path can. Which end of the network the block sits at matters less.
 
 The pipeline reproduces the published FeTS 2022 benchmark (Manthe et al., 2024) to within 0.003 Dice.
 [What did not hold](docs/results.md#what-did-not-hold), and the [corrections made after an external review](docs/results.md#corrections-after-review), are documented as carefully as what did.
@@ -62,7 +69,7 @@ The pipeline reproduces the published FeTS 2022 benchmark (Manthe et al., 2024) 
 | Hospital size | — | not manipulated | capped experimentally |
 | FedAvg + local fine-tuning | — | not among its 13 methods | primary reference |
 
-- **PLayer-FL** can only keep a *suffix* of the network local, so it cannot select stem, normalization or stem+head personalization. We compare three things separately: its own choice, the best prefix split, and the best split overall ([analysis](scripts/prefix_space.py)). The aim is to separate a weak selection rule from a restricted search space, not to show that PLayer-FL fails. A preliminary result from existing runs, before the PLayer-FL runs and with 4 of 11 prefix splits available: with sequences missing (BraTS), the best split chosen on validation beats the best prefix split by +0.0125 Dice (p = 3 × 10⁻⁷). With all sequences, on KiTS and on ISLES the two coincide ([table](results/final/prefix_space.md)).
+- **PLayer-FL** can only keep a *suffix* of the network local, so it cannot select stem, normalization or stem+head personalization. We compare three things separately: its own choice, the best prefix split, and the best split overall ([analysis](scripts/prefix_space.py)). The aim is to separate a weak selection rule from a restricted search space, not to show that PLayer-FL fails. A preliminary result from existing runs, before the PLayer-FL runs and with 4 of 11 prefix splits available: with sequences missing (BraTS), the best split chosen on validation beats the best prefix split by +0.0119 Dice (p = 2 × 10⁻⁵). With all sequences, on KiTS and on ISLES the two coincide ([table](results/final/prefix_space.md)).
 - **FL-MedSegBench** reports FedBN as consistently strong. Our FedBN-like split uses instance norm, so a batch-norm DynUNet and SegResNet test true FedBN, with running statistics kept local ([`arch.txt`](experiments/arch.txt)). FedRep, Ditto and FedProx are added as baselines in their own right; FedRep is not one of FL-MedSegBench's methods.
 - **[BLOSSOM](https://arxiv.org/abs/2603.27552)** and **[FedMEPD](https://github.com/ccarliu/FedMEPD)** encode each modality separately and personalize fusion or decoding; our network fuses sequences at its first convolution. A late-fusion version of the same network tests whether the best place to personalize moves with the fusion point ([`fusion.txt`](experiments/fusion.txt)). That would explain the disagreement rather than add to it. It is a hypothesis until those runs finish.
 
@@ -102,9 +109,9 @@ Settings: **real hospitals** (scanner, population and annotation differences); *
 - **Evaluation:** five-fold cross-validation drawn inside each hospital, so every case is tested once; per-case Dice and HD95 (mm) on whole volumes.
 - **Statistics:** seeds averaged per case before testing; methods ranked only on identical case sets; paired Wilcoxon tests with Holm correction; tests weighting each hospital equally; mixed-effects models with one row per case and a random intercept per hospital.
 
-## Experiments in progress
+## Experiments
 
-Running or queued:
+Finished (analysed in [`experiments.md`](results/final/experiments/experiments.md)):
 
 | Grid | Question | Runs |
 | --- | --- | --: |
@@ -114,7 +121,7 @@ Running or queued:
 | [`modassign.txt`](experiments/modassign.txt) | Two more random assignments of which hospital lacks which sequence: is the reversal a property of one draw? | 48 |
 | [`seed1_rest.txt`](experiments/seed1_rest.txt) | Second seed for the local, encoder and decoder splits, so every main method has two seeds | 45 |
 
-Next, in order of priority (all in [`round3.txt`](experiments/round3.txt), 382 BraTS runs, plus [`isles_round3.txt`](experiments/isles_round3.txt) and [`kits_round3.txt`](experiments/kits_round3.txt)):
+Queued, in order of priority (all in [`round3.txt`](experiments/round3.txt), 382 BraTS runs, plus [`isles_round3.txt`](experiments/isles_round3.txt) and [`kits_round3.txt`](experiments/kits_round3.txt)):
 
 | Grid | Question | Runs |
 | --- | --- | --: |

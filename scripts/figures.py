@@ -102,6 +102,8 @@ def main():
     ap.add_argument("--tag", default="", help="only runs with this --tag (e.g. fg for KiTS)")
     a = ap.parse_args()
     df = pd.read_csv(a.cases)
+    if "model" in df:          # the study network only; other networks: scripts/controls.py
+        df = df[df["model"].fillna("dynunet") == "dynunet"]
     if "dataset" in df:
         df = df[df["dataset"].fillna("brats") == a.dataset]
     df = df[(df["tag"].fillna("").astype(str) if "tag" in df else "") == a.tag]

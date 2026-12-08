@@ -99,6 +99,9 @@ def main():
     a = ap.parse_args()
     df = load(a.runs)
     df = df[df.tag == a.tag]
+    if "modality_seed" in df:   # other missing-sequence assignments (modassign.txt) are analysed separately
+        ms = pd.to_numeric(df.modality_seed, errors="coerce")
+        df = df[ms.isna() | (ms == 0)]
     if a.dataset:
         df = df[df.dataset == a.dataset]
     if df.empty:
