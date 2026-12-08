@@ -147,3 +147,11 @@ def test_requeued_job_takes_its_own_lock_back(tmp_path, monkeypatch):
     monkeypatch.setenv("SLURM_JOB_ID", "777")
     main(argv)
     assert (run / "summary.json").exists()               # the same job, requeued: resumes
+
+
+def test_my_other_array_between_tasks_keeps_its_gpu(tmp_path):
+    jobs = array(6, 20) + array(1, 0, base="200") + [
+        job("300_[2-4%1]", "300", state="PENDING", reason="None", start="N/A"),          # next task, about to start
+        job("200_[5-9%1]", "200", state="PENDING", reason="JobArrayTaskLimit", start="N/A")]  # throttled: no
+    cmds, _ = run(tmp_path, jobs, "100")
+    assert "update JobId=100 ArrayTaskThrottle=6" in cmds          # 8 - 1 running - 1 about to start

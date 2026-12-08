@@ -71,8 +71,12 @@ while :; do
   else
     target=$HIGH; new_mode=alone
   fi
-  mine_other=$(squeue -u "$ME" -h -t RUNNING -o "%F|%b" 2>/dev/null |
-    while IFS='|' read -r base gres; do is_managed "$base" || echo "$base|$gres"; done | gpus)
+  # My other GPU jobs: running ones, plus one waiting to start (e.g. the next task of an array
+  # whose last task just ended), so the arrays here do not grab that GPU for a minute.
+  mine_other=$( { squeue -u "$ME" -h -t RUNNING -o "%F|%b" 2>/dev/null
+                  squeue -u "$ME" -h -t PENDING -o "%F|%r|%b" 2>/dev/null |
+                    awk -F'|' '$2 !~ /^(JobArrayTaskLimit|Dependency|DependencyNeverSatisfied|JobHeld|BeginTime)/ {print $1 "|" $3}'
+                } | while IFS='|' read -r base gres; do is_managed "$base" || echo "$base|$gres"; done | gpus)
   budget=$(( target - mine_other )); [ $budget -lt 0 ] && budget=0
   if [ "$new_mode" != "$mode" ]; then
     log "mode $new_mode: others waiting $waiting, others' GPUs $their_gpus, my other GPUs $mine_other -> $budget for the arrays"
