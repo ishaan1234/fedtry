@@ -287,3 +287,19 @@ round 282/300 loss 0.1477 23s  eta 0.1h
 round 283/300 loss 0.1487 22s  eta 0.1h
 round 284/300 loss 0.1497 25s  eta 0.1h
 round 285/300 loss 0.1502 24s  eta 0.1h
+push_results: pushed (progress: array task 36)
+round 286/300 loss 0.1502 26s  eta 0.1h
+round 287/300 loss 0.1476 21s  eta 0.1h
+round 288/300 loss 0.1500 26s  eta 0.1h
+round 289/300 loss 0.1498 25s  eta 0.1h
+round 290/300 loss 0.1465 41s  eta 0.1h
+round 291/300 loss 0.1498 31s  eta 0.1h
+round 292/300 loss 0.1482 21s  eta 0.1h
+round 293/300 loss 0.1481 27s  eta 0.0h
+round 294/300 loss 0.1483 23s  eta 0.0h
+round 295/300 loss 0.1476 21s  eta 0.0h
+round 296/300 loss 0.1488 26s  eta 0.0h
+round 297/300 loss 0.1490 23s  eta 0.0h
+round 298/300 loss 0.1494 23s  eta 0.0h
+round 299/300 loss 0.1472 22s  eta 0.0h
+round 300/300 loss 0.1463 43s  eta 0.0h
