@@ -1,0 +1,13 @@
+task 31: --split encoder_local --het modality --fold 3 --seed 1
+run modality__encoder_local__f3__s1: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split encoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.2722 66s  eta 5.4h
+round 2/300 loss 0.7813 20s  eta 3.6h
+round 3/300 loss 0.5933 20s  eta 2.9h
+round 4/300 loss 0.5211 20s  eta 2.6h
+round 5/300 loss 0.4739 20s  eta 2.4h
+round 6/300 loss 0.4568 20s  eta 2.3h
+round 7/300 loss 0.4323 20s  eta 2.2h
+round 8/300 loss 0.4190 20s  eta 2.1h
+round 9/300 loss 0.4053 20s  eta 2.1h

@@ -1,0 +1,9 @@
+{
+  "run_name": "modality__fedavg+ft30__ms2__f2__s0",
+  "n_test_cases": 250,
+  "hours": 2.28,
+  "dice_WT": 0.8829083507099441,
+  "dice_TC": 0.7999583438259286,
+  "dice_ET": 0.6930461833804716,
+  "dice_mean": 0.7919709593054481
+}
