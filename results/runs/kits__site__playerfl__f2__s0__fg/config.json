@@ -1,0 +1,162 @@
+{
+  "dataset": "kits",
+  "data_dir": "data/kits19_prep",
+  "partition": "partitions/kits19/partition.csv",
+  "split": "playerfl",
+  "algo": "split",
+  "arch": "dynunet",
+  "norm": "instance",
+  "fusion": "early",
+  "prox_mu": 0.01,
+  "alternate": false,
+  "alt_local_epochs": 1,
+  "playerfl_t": 2.0,
+  "het": "site",
+  "shift": "none",
+  "shift_strength": 0.0,
+  "cap_sites": "",
+  "cap_control": "none",
+  "fold": 2,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "modality_seed": -1,
+  "rounds": 300,
+  "local_epochs": 10,
+  "fg_prob": 0.33,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "fg",
+  "device": "cuda",
+  "run_name": "kits__site__playerfl__f2__s0__fg",
+  "model": "dynunet",
+  "clients": {
+    "kits_site0": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "ct"
+      ],
+      "shift": null
+    },
+    "kits_site1": {
+      "n_train": 9,
+      "n_train_uncapped": 9,
+      "weight": 9.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ],
+      "shift": null
+    },
+    "kits_site2": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "ct"
+      ],
+      "shift": null
+    },
+    "kits_site3": {
+      "n_train": 8,
+      "n_train_uncapped": 8,
+      "weight": 8.0,
+      "steps_per_epoch": 2,
+      "n_val": 2,
+      "n_test": 2,
+      "modalities": [
+        "ct"
+      ],
+      "shift": null
+    },
+    "kits_site4": {
+      "n_train": 10,
+      "n_train_uncapped": 10,
+      "weight": 10.0,
+      "steps_per_epoch": 3,
+      "n_val": 3,
+      "n_test": 3,
+      "modalities": [
+        "ct"
+      ],
+      "shift": null
+    },
+    "kits_site5": {
+      "n_train": 19,
+      "n_train_uncapped": 19,
+      "weight": 19.0,
+      "steps_per_epoch": 5,
+      "n_val": 5,
+      "n_test": 6,
+      "modalities": [
+        "ct"
+      ],
+      "shift": null
+    }
+  },
+  "playerfl": {
+    "importance": {
+      "stem": 3.1307698264732333e-06,
+      "enc1": 6.5780529734884955e-09,
+      "enc2": 1.4330693832000432e-11,
+      "enc3": 2.625540167236036e-13,
+      "bottleneck": 1.5781871859994722e-14,
+      "dec1": 1.0702913372037591e-13,
+      "dec2": 1.2834126001292276e-11,
+      "dec3": 4.832037176361398e-09,
+      "dec4": 2.0625142470561813e-05,
+      "head": 0.030396938111428455
+    },
+    "cumulative": {
+      "stem": 1.0,
+      "enc1": 1.0021010976015756,
+      "enc2": 1.0021056749721988,
+      "enc3": 1.0021057588346451,
+      "bottleneck": 1.0021057638755368,
+      "dec1": 1.00210579806174,
+      "dec2": 1.0021098974132454,
+      "dec3": 1.0036532996574803,
+      "dec4": 7.591535390560259,
+      "head": 9716.685399269452
+    },
+    "threshold": 2.0,
+    "last_shared_block": "dec3",
+    "local_blocks": [
+      "dec4",
+      "head"
+    ],
+    "choice_by_threshold": {
+      "1.5": "dec3",
+      "2.0": "dec3",
+      "3.0": "dec3",
+      "5.0": "dec3"
+    }
+  }
+}
