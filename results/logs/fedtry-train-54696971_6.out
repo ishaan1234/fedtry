@@ -1,0 +1,4 @@
+task 6: --split norm_local --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+run site__norm_local__cap5@site01+site18~both__f0__s0__capexp: 23 sites, 233 train / 199 val / 259 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split norm_local: 24 shared tensors, 36 local tensors
