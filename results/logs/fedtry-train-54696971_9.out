@@ -3,3 +3,11 @@ run site__decoder_local__cap5@site01+site18~both__f0__s0__capexp: 23 sites, 233 
 model dynunet: 22.6M parameters, 0 running-statistics buffers
 split decoder_local: 30 shared tensors, 30 local tensors
 round 1/300 loss 1.1268 58s  eta 4.8h
+round 2/300 loss 0.7330 20s  eta 3.2h
+round 3/300 loss 0.5875 20s  eta 2.7h
+round 4/300 loss 0.5319 20s  eta 2.4h
+round 5/300 loss 0.4954 20s  eta 2.3h
+round 6/300 loss 0.4698 20s  eta 2.2h
+round 7/300 loss 0.4489 20s  eta 2.1h
+round 8/300 loss 0.4329 20s  eta 2.0h
+round 9/300 loss 0.4187 20s  eta 2.0h

@@ -2,3 +2,9 @@ task 10: --split decoder_local --het site --fold 1 --client_cap 5 --cap_sites si
 run site__decoder_local__cap5@site01+site18~both__f1__s0__capexp: 23 sites, 236 train / 199 val / 255 test cases, device cuda
 model dynunet: 22.6M parameters, 0 running-statistics buffers
 split decoder_local: 30 shared tensors, 30 local tensors
+round 1/300 loss 1.1760 59s  eta 4.9h
+round 2/300 loss 0.7841 20s  eta 3.3h
+round 3/300 loss 0.5961 20s  eta 2.7h
+round 4/300 loss 0.5304 20s  eta 2.5h
+round 5/300 loss 0.4998 20s  eta 2.3h
+round 6/300 loss 0.4779 20s  eta 2.2h
