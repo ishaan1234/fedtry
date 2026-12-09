@@ -1,3 +1,5 @@
 task 22: --split out_local_1 --het site_modality --fold 2 --fusion late
 [skip] runs/isles__dynunet-late__site_modality__out_local_1__f2__s0 already finished
 Terminated
+scripts/push_results.sh: line 45: 1392932 Bus error               (core dumped) git add results/runs results/logs
+push_results: nothing new

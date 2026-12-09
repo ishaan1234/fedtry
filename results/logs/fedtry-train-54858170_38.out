@@ -1,0 +1,40 @@
+task 38: --split norm_local --het site_modality --fold 3 --fusion late
+run isles__dynunet-late__site_modality__norm_local__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+model dynunet-late: 21.8M parameters, 0 running-statistics buffers
+split norm_local: 48 shared tensors, 76 local tensors
+resumed from round 280
+round 281/300 loss 0.2346 63s  eta 0.3h
+round 282/300 loss 0.2254 7s  eta 0.2h
+round 283/300 loss 0.2225 7s  eta 0.1h
+round 284/300 loss 0.2295 7s  eta 0.1h
+round 285/300 loss 0.2322 7s  eta 0.1h
+round 286/300 loss 0.2325 7s  eta 0.1h
+round 287/300 loss 0.2312 7s  eta 0.1h
+round 288/300 loss 0.2250 7s  eta 0.0h
+round 289/300 loss 0.2261 7s  eta 0.0h
+round 290/300 loss 0.2253 10s  eta 0.0h
+round 291/300 loss 0.2243 7s  eta 0.0h
+round 292/300 loss 0.2284 7s  eta 0.0h
+round 293/300 loss 0.2240 7s  eta 0.0h
+round 294/300 loss 0.2261 7s  eta 0.0h
+round 295/300 loss 0.2174 7s  eta 0.0h
+round 296/300 loss 0.2203 7s  eta 0.0h
+round 297/300 loss 0.2206 7s  eta 0.0h
+round 298/300 loss 0.2254 7s  eta 0.0h
+round 299/300 loss 0.2263 7s  eta 0.0h
+round 300/300 loss 0.2284 9s  eta 0.0h
+{
+  "run_name": "isles__dynunet-late__site_modality__norm_local__f3__s0",
+  "n_test_cases": 50,
+  "hours": 0.05,
+  "dice_Lesion": 0.6933861859137,
+  "dice_mean": 0.6933861859137
+}
+fatal: Unable to create '/blue/gaitor_club/guptaishaan/fedtry/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+push_results: nothing new
