@@ -2,3 +2,6 @@ task 56: --split in_local_1 --het site --fold 1 --fusion late
 run isles__dynunet-late__site__in_local_1__f1__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 model dynunet-late: 21.8M parameters, 0 running-statistics buffers
 split in_local_1: 106 shared tensors, 18 local tensors
+round 1/300 loss 1.5546 60s  eta 5.0h
+round 2/300 loss 1.1696 8s  eta 2.8h
+round 3/300 loss 1.0779 8s  eta 2.1h
