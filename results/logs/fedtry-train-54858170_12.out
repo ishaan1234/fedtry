@@ -1,3 +1,4 @@
 task 12: --split playerfl --het site --fold 2
 [skip] runs/isles__site__playerfl__f2__s0 already finished
 Terminated
+push_results: pushed (array task 12 ended)
