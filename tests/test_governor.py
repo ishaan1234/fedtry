@@ -55,7 +55,7 @@ def run(tmp_path, jobs, *arrays, **env):
     state.write_text(json.dumps(jobs))
     log.write_text("")
     e = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", FAKE_STATE=str(state), FAKE_LOG=str(log), USER="me")
-    e.update({"EVERY": "0", "LOOPS": "1", "COOLDOWN": "0", **env})
+    e.update({"EVERY": "0", "LOOPS": "1", "COOLDOWN": "0", "STUCK_EVERY": "0", **env})
     r = subprocess.run(["bash", str(ROOT / "scripts/gpu_governor.sh"), *arrays], env=e, capture_output=True,
                        text=True, timeout=60)
     assert r.returncode == 0, r.stderr
@@ -155,3 +155,36 @@ def test_my_other_array_between_tasks_keeps_its_gpu(tmp_path):
         job("200_[5-9%1]", "200", state="PENDING", reason="JobArrayTaskLimit", start="N/A")]  # throttled: no
     cmds, _ = run(tmp_path, jobs, "100")
     assert "update JobId=100 ArrayTaskThrottle=6" in cmds          # 8 - 1 running - 1 about to start
+
+
+def test_stuck_tasks_requeues_stalled_and_cancels_finished(tmp_path):
+    import shutil
+    import time
+    (tmp_path / "scripts").mkdir()
+    shutil.copy(ROOT / "scripts/stuck_tasks.sh", tmp_path / "scripts/stuck_tasks.sh")
+    b = tmp_path / "bin"
+    b.mkdir()
+    (b / "squeue").write_text("#!/bin/bash\nprintf '1001 500_1 1:00:00\\n1002 500_2 2:00:00\\n1003 500_3 0:30:00\\n'\n")
+    for name in ("scontrol", "scancel"):
+        (b / name).write_text(f"#!/bin/bash\necho {name} \"$@\" >> {tmp_path}/log.txt\n")
+    for f in b.iterdir():
+        f.chmod(0o755)
+    old = time.time() - 30 * 60
+    for i, (lock_age, done) in {1: (20, False), 2: (None, True), 3: (1, False)}.items():
+        (tmp_path / "logs").mkdir(exist_ok=True)
+        (tmp_path / "logs" / f"fedtry-train-500_{i}.out").write_text(f"task {i}: x\nrun r{i}: 5 sites\n")
+        d = tmp_path / "runs" / f"r{i}"
+        d.mkdir(parents=True)
+        if lock_age is not None:
+            (d / "lock").write_text("x")
+            os.utime(d / "lock", (time.time() - lock_age * 60,) * 2)
+        if done:
+            (d / "summary.json").write_text("{}")
+            os.utime(d / "summary.json", (old, old))
+    e = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", USER="me")
+    out = subprocess.run(["bash", str(tmp_path / "scripts/stuck_tasks.sh"), "--fix"], env=e, capture_output=True,
+                         text=True, timeout=60).stdout
+    log = (tmp_path / "log.txt").read_text().splitlines()
+    assert "500_1 (1001)" in out and "500_2 (1002)" in out and "500_3" not in out
+    assert "scontrol requeue 1001" in log and "scancel 1002" in log
+    assert not any("1003" in line for line in log)

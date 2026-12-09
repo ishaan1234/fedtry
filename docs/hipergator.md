@@ -66,6 +66,19 @@ sbatch scripts/hpg_governor.sbatch 54684524 54684539   # attach it to arrays alr
 
 Settings (environment variables when submitting): `HIGH` (8), `LOW` (3), `COOLDOWN` (1200 s), `EVERY` (60 s).
 
+## Idle-GPU policy
+
+HiPerGator cancels any job whose GPU sits at 0% utilization for an hour
+([policy](https://docs.rc.ufl.edu/scheduler/idle_gpu_policy/)); deliberately keeping a GPU busy with fake work gets the
+account suspended. Two safeguards keep training jobs clear of it:
+
+- Uploads to GitHub never hang: every git network step has a timeout and a whole push gives up after 8 minutes
+  (`scripts/push_results.sh`). A training job that cannot upload ends anyway; its results stay on disk and the next
+  successful push from any job sends them.
+- `scripts/stuck_tasks.sh` finds training tasks that hold a GPU without using it: training stalled for 15 minutes
+  (requeued; resumes from its checkpoint) or a run finished 20 minutes ago whose job has not ended (cancelled; nothing
+  is lost). The governor runs it with `--fix` every 5 minutes; by hand: `bash scripts/stuck_tasks.sh [--fix]`.
+
 ## Quotas
 
 `gaitor_club` may run at most 32 CPUs, 250 GB and 8 GPUs at once across all members. Three tasks at the defaults use 12 CPUs, 96 GB and 3 GPUs.

@@ -10,7 +10,9 @@
 #   resumes from its last checkpoint (saved every 10 rounds, a few minutes of work).
 # - Once nobody else has needed the group for COOLDOWN seconds, they grow back to HIGH (8).
 # GPUs held by your other running jobs (arrays not named here) count against the total.
-# Arrays are served in the order given. The script never cancels anything: it only changes
+# Every STUCK_EVERY seconds it also runs scripts/stuck_tasks.sh --fix, so a training task
+# that holds a GPU without using it is requeued or cancelled long before HiPerGator's
+# one-hour idle-GPU limit. Arrays are served in the order given. The script never cancels anything: it only changes
 # throttles, holds/releases pending tasks and requeues running ones. When it stops, it
 # leaves the arrays throttled to LOW.
 set -u
@@ -21,6 +23,7 @@ EVERY="${EVERY:-60}"
 COOLDOWN="${COOLDOWN:-1200}"
 UNTIL="${UNTIL:-0}"          # stop at this epoch time with exit code 3 (the sbatch wrapper resubmits)
 LOOPS="${LOOPS:-0}"          # for tests: stop after this many checks
+STUCK_EVERY="${STUCK_EVERY:-300}"
 ME="${USER:-$(id -un)}"
 managed=("$@")
 [ ${#managed[@]} -gt 0 ] || { echo "usage: $0 ARRAY_JOB_ID [ARRAY_JOB_ID ...]" >&2; exit 2; }
@@ -51,8 +54,13 @@ shutdown() {   # first live array back to LOW, any others to 1, nothing held: no
 trap 'shutdown; exit 0' TERM INT
 
 loops=0
+last_stuck=0
 while :; do
   now=$(date +%s)
+  if [ "$STUCK_EVERY" -gt 0 ] && [ $(( now - last_stuck )) -ge "$STUCK_EVERY" ]; then
+    last_stuck=$now
+    QUIET=1 bash "$(dirname "$0")/stuck_tasks.sh" --fix 2>&1 | while read -r l; do log "stuck: $l"; done
+  fi
   alive=()
   for a in "${managed[@]}"; do
     [ -n "$(squeue -h -j "$a" -o %i 2>/dev/null | head -1)" ] && alive+=("$a")
