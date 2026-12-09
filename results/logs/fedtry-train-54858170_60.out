@@ -299,3 +299,13 @@ round 294/300 loss 0.2095 8s  eta 0.0h
 round 295/300 loss 0.2044 8s  eta 0.0h
 round 296/300 loss 0.2046 8s  eta 0.0h
 round 297/300 loss 0.2055 8s  eta 0.0h
+round 298/300 loss 0.2043 8s  eta 0.0h
+round 299/300 loss 0.2049 8s  eta 0.0h
+round 300/300 loss 0.2063 11s  eta 0.0h
+{
+  "run_name": "isles__dynunet-late__site__fusion_local__f0__s0",
+  "n_test_cases": 51,
+  "hours": 0.72,
+  "dice_Lesion": 0.6553939487800601,
+  "dice_mean": 0.6553939487800601
+}
