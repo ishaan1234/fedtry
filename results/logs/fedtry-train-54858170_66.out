@@ -282,3 +282,30 @@ round 277/300 loss 0.2325 8s  eta 0.1h
 round 278/300 loss 0.2261 8s  eta 0.1h
 round 279/300 loss 0.2205 8s  eta 0.1h
 round 280/300 loss 0.2295 11s  eta 0.0h
+round 281/300 loss 0.2273 8s  eta 0.0h
+round 282/300 loss 0.2336 8s  eta 0.0h
+round 283/300 loss 0.2308 8s  eta 0.0h
+round 284/300 loss 0.2242 8s  eta 0.0h
+round 285/300 loss 0.2218 8s  eta 0.0h
+round 286/300 loss 0.2256 8s  eta 0.0h
+round 287/300 loss 0.2210 8s  eta 0.0h
+round 288/300 loss 0.2297 8s  eta 0.0h
+round 289/300 loss 0.2254 8s  eta 0.0h
+round 290/300 loss 0.2225 11s  eta 0.0h
+round 291/300 loss 0.2221 8s  eta 0.0h
+round 292/300 loss 0.2244 8s  eta 0.0h
+round 293/300 loss 0.2270 8s  eta 0.0h
+round 294/300 loss 0.2213 8s  eta 0.0h
+round 295/300 loss 0.2203 8s  eta 0.0h
+round 296/300 loss 0.2232 8s  eta 0.0h
+round 297/300 loss 0.2185 8s  eta 0.0h
+round 298/300 loss 0.2202 8s  eta 0.0h
+round 299/300 loss 0.2288 8s  eta 0.0h
+round 300/300 loss 0.2187 11s  eta 0.0h
+{
+  "run_name": "isles__dynunet-late__site__norm_local__f1__s0",
+  "n_test_cases": 50,
+  "hours": 0.73,
+  "dice_Lesion": 0.6650730621683829,
+  "dice_mean": 0.6650730621683829
+}
