@@ -301,3 +301,11 @@ round 296/300 loss 0.2160 8s  eta 0.0h
 round 297/300 loss 0.2137 8s  eta 0.0h
 round 298/300 loss 0.2129 8s  eta 0.0h
 round 299/300 loss 0.2093 8s  eta 0.0h
+round 300/300 loss 0.2150 11s  eta 0.0h
+{
+  "run_name": "isles__dynunet-late__site__fedavg__f0__s0",
+  "n_test_cases": 51,
+  "hours": 0.72,
+  "dice_Lesion": 0.6789105776378802,
+  "dice_mean": 0.6789105776378802
+}
