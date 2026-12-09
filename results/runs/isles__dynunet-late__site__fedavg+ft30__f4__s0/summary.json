@@ -1,0 +1,7 @@
+{
+  "run_name": "isles__dynunet-late__site__fedavg+ft30__f4__s0",
+  "n_test_cases": 48,
+  "hours": 0.82,
+  "dice_Lesion": 0.6899915533975524,
+  "dice_mean": 0.6899915533975524
+}
