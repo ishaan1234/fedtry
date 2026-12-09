@@ -288,3 +288,24 @@ round 283/300 loss 0.2008 8s  eta 0.0h
 round 284/300 loss 0.1972 8s  eta 0.0h
 round 285/300 loss 0.2046 8s  eta 0.0h
 round 286/300 loss 0.2009 8s  eta 0.0h
+round 287/300 loss 0.2024 8s  eta 0.0h
+round 288/300 loss 0.1988 8s  eta 0.0h
+round 289/300 loss 0.1990 8s  eta 0.0h
+round 290/300 loss 0.2046 11s  eta 0.0h
+round 291/300 loss 0.2011 8s  eta 0.0h
+round 292/300 loss 0.1985 8s  eta 0.0h
+round 293/300 loss 0.1990 8s  eta 0.0h
+round 294/300 loss 0.1983 8s  eta 0.0h
+round 295/300 loss 0.1960 8s  eta 0.0h
+round 296/300 loss 0.1965 8s  eta 0.0h
+round 297/300 loss 0.2063 8s  eta 0.0h
+round 298/300 loss 0.1995 8s  eta 0.0h
+round 299/300 loss 0.1974 8s  eta 0.0h
+round 300/300 loss 0.2025 11s  eta 0.0h
+{
+  "run_name": "isles__dynunet-late__site__fusion_local__f2__s0",
+  "n_test_cases": 50,
+  "hours": 0.72,
+  "dice_Lesion": 0.6784566974567077,
+  "dice_mean": 0.6784566974567077
+}
