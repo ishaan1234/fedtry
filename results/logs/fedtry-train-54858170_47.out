@@ -2,3 +2,7 @@ task 47: --split fedavg --finetune_epochs 30 --het site --fold 2 --fusion late
 run isles__dynunet-late__site__fedavg+ft30__f2__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
 model dynunet-late: 21.8M parameters, 0 running-statistics buffers
 split fedavg: 124 shared tensors, 0 local tensors
+round 1/300 loss 1.5546 59s  eta 4.9h
+round 2/300 loss 1.1694 8s  eta 2.8h
+round 3/300 loss 1.0725 8s  eta 2.1h
+round 4/300 loss 1.0192 8s  eta 1.7h
