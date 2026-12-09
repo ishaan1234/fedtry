@@ -1,0 +1,4 @@
+task 73: --split fedavg --het site --fold 3 --fusion late
+run isles__dynunet-late__site__fedavg__f3__s0: 5 sites, 160 train / 40 val / 50 test cases, device cuda
+model dynunet-late: 21.8M parameters, 0 running-statistics buffers
+split fedavg: 124 shared tensors, 0 local tensors
