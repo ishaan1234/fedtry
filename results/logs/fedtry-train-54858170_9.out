@@ -1,0 +1,2 @@
+task 9: --split playerfl --het modality --fold 4
+[skip] runs/isles__modality__playerfl__f4__s0 already finished
