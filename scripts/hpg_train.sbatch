@@ -12,7 +12,7 @@
 # One array task = one line of the grid file (default experiments/pilot.txt).
 # Finished runs are skipped, interrupted runs resume, and a run already being
 # trained by another job is left alone, so resubmitting is safe. A task requeued by
-# scripts/gpu_governor.sh restarts here and resumes from its last checkpoint.
+# Slurm (e.g. after a node failure) restarts here and resumes from its last checkpoint.
 # 4 CPUs and 32 GB per task: 3 tasks use about 40% of the group limit
 # (32 CPUs, 250 GB, 8 GPUs). Loader workers = CPUs - 1.
 set -euo pipefail
