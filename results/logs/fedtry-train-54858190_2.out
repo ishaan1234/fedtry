@@ -1,3 +1,4 @@
 task 2: --split fedavg --finetune_epochs 30 --het site --fold 2 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
 [skip] runs/site__fedavg+ft30__cap5@site01+site18~both__f2__s0__capexp already finished
 Terminated
+push_results: pushed (array task 2 ended)
