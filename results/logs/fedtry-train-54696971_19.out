@@ -1,0 +1,9 @@
+task 19: --split out_local_1 --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+run site__out_local_1__cap20@site01+site18~both__f1__s0__capexp: 23 sites, 266 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split out_local_1: 58 shared tensors, 2 local tensors
+round 1/300 loss 1.1322 60s  eta 5.0h
+round 2/300 loss 0.6794 20s  eta 3.3h
+round 3/300 loss 0.5285 20s  eta 2.8h
+round 4/300 loss 0.4613 20s  eta 2.5h
+round 5/300 loss 0.4194 20s  eta 2.3h
