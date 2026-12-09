@@ -1,0 +1,4 @@
+task 30: --split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+run site__fedavg+ft30__cap5@site01+site18~steps__f0__s0__capexp: 23 sites, 233 train / 199 val / 259 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
