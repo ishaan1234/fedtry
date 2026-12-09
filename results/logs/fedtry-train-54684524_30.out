@@ -256,3 +256,56 @@ round 251/300 loss 0.2139 7s  eta 0.1h
 round 252/300 loss 0.2189 7s  eta 0.1h
 round 253/300 loss 0.2156 7s  eta 0.1h
 round 254/300 loss 0.2197 7s  eta 0.1h
+round 255/300 loss 0.2177 7s  eta 0.1h
+round 256/300 loss 0.2134 7s  eta 0.1h
+round 257/300 loss 0.2137 7s  eta 0.1h
+round 258/300 loss 0.2126 7s  eta 0.1h
+round 259/300 loss 0.2125 7s  eta 0.1h
+round 260/300 loss 0.2127 10s  eta 0.1h
+round 261/300 loss 0.2173 7s  eta 0.1h
+round 262/300 loss 0.2117 7s  eta 0.1h
+round 263/300 loss 0.2148 7s  eta 0.1h
+round 264/300 loss 0.2139 7s  eta 0.1h
+round 265/300 loss 0.2094 7s  eta 0.1h
+round 266/300 loss 0.2087 7s  eta 0.1h
+round 267/300 loss 0.2102 7s  eta 0.1h
+round 268/300 loss 0.2103 7s  eta 0.1h
+round 269/300 loss 0.2091 7s  eta 0.1h
+round 270/300 loss 0.2092 10s  eta 0.1h
+round 271/300 loss 0.2075 7s  eta 0.1h
+round 272/300 loss 0.2091 7s  eta 0.1h
+round 273/300 loss 0.2088 7s  eta 0.1h
+round 274/300 loss 0.2110 7s  eta 0.1h
+round 275/300 loss 0.2096 7s  eta 0.1h
+round 276/300 loss 0.2096 7s  eta 0.1h
+round 277/300 loss 0.2072 7s  eta 0.0h
+round 278/300 loss 0.2121 7s  eta 0.0h
+round 279/300 loss 0.2072 7s  eta 0.0h
+round 280/300 loss 0.2100 10s  eta 0.0h
+round 281/300 loss 0.2086 7s  eta 0.0h
+round 282/300 loss 0.2049 7s  eta 0.0h
+round 283/300 loss 0.2082 7s  eta 0.0h
+round 284/300 loss 0.2059 7s  eta 0.0h
+round 285/300 loss 0.2110 7s  eta 0.0h
+round 286/300 loss 0.2085 7s  eta 0.0h
+round 287/300 loss 0.2078 7s  eta 0.0h
+round 288/300 loss 0.2118 7s  eta 0.0h
+round 289/300 loss 0.2077 7s  eta 0.0h
+round 290/300 loss 0.2057 10s  eta 0.0h
+round 291/300 loss 0.2077 7s  eta 0.0h
+round 292/300 loss 0.2077 7s  eta 0.0h
+round 293/300 loss 0.2030 7s  eta 0.0h
+round 294/300 loss 0.2060 7s  eta 0.0h
+round 295/300 loss 0.2079 7s  eta 0.0h
+round 296/300 loss 0.2065 7s  eta 0.0h
+round 297/300 loss 0.2056 7s  eta 0.0h
+round 298/300 loss 0.2037 7s  eta 0.0h
+round 299/300 loss 0.2068 7s  eta 0.0h
+round 300/300 loss 0.2064 10s  eta 0.0h
+{
+  "run_name": "isles__dynunet-late__site_modality__fusion_local__f0__s0",
+  "n_test_cases": 51,
+  "hours": 0.64,
+  "dice_Lesion": 0.6577771205714302,
+  "dice_mean": 0.6577771205714302
+}
