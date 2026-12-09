@@ -1,0 +1,7 @@
+{
+  "run_name": "isles__dynunet-late__site_modality__out_local_1__f4__s0",
+  "n_test_cases": 48,
+  "hours": 0.58,
+  "dice_Lesion": 0.6883501037218633,
+  "dice_mean": 0.6883501037218633
+}

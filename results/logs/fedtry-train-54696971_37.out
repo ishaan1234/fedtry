@@ -2,3 +2,22 @@ task 37: --split fedavg --finetune_epochs 30 --het site --fold 1 --client_cap 5 
 run site__fedavg+ft30__cap5@site01+site18~weight__f1__s0__capexp: 23 sites, 236 train / 199 val / 255 test cases, device cuda
 model dynunet: 22.6M parameters, 0 running-statistics buffers
 split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.5036 48s  eta 4.0h
+round 2/300 loss 1.4462 6s  eta 2.2h
+round 3/300 loss 1.3990 6s  eta 1.7h
+round 4/300 loss 1.3653 6s  eta 1.4h
+round 5/300 loss 1.3347 6s  eta 1.2h
+round 6/300 loss 1.3098 6s  eta 1.1h
+round 7/300 loss 1.2872 6s  eta 1.0h
+round 8/300 loss 1.2656 6s  eta 0.9h
+round 9/300 loss 1.2471 6s  eta 0.9h
+round 10/300 loss 1.2285 28s  eta 1.0h
+round 11/300 loss 1.2097 6s  eta 1.0h
+round 12/300 loss 1.1914 6s  eta 0.9h
+round 13/300 loss 1.1757 6s  eta 0.9h
+round 14/300 loss 1.1611 6s  eta 0.9h
+round 15/300 loss 1.1464 6s  eta 0.8h
+round 16/300 loss 1.1363 6s  eta 0.8h
+round 17/300 loss 1.1229 6s  eta 0.8h
+round 18/300 loss 1.1102 6s  eta 0.8h
+round 19/300 loss 1.0992 6s  eta 0.8h
