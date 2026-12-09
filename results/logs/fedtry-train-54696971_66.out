@@ -1,0 +1,4 @@
+task 66: --split out_local_3 --het site_modality --fold 4
+run site_modality__out_local_3__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split out_local_3: 44 shared tensors, 16 local tensors
