@@ -1,0 +1,9 @@
+{
+  "run_name": "site_modality__out_local_2__f2__s0",
+  "n_test_cases": 250,
+  "hours": 1.89,
+  "dice_WT": 0.8858384251396144,
+  "dice_TC": 0.7833238547373,
+  "dice_ET": 0.6881379568323218,
+  "dice_mean": 0.7857667455697456
+}
