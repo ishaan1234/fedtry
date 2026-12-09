@@ -1,0 +1,9 @@
+{
+  "run_name": "modality__playerfl__f2__s0",
+  "n_test_cases": 250,
+  "hours": 2.46,
+  "dice_WT": 0.8868755265595999,
+  "dice_TC": 0.7994964315519104,
+  "dice_ET": 0.7035850242688974,
+  "dice_mean": 0.7966523274601359
+}
