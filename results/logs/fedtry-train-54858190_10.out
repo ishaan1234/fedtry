@@ -1,3 +1,4 @@
 task 10: --split decoder_local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
 [skip] runs/site__decoder_local__cap5@site01+site18~both__f1__s0__capexp already finished
 Terminated
+push_results: pushed (array task 10 ended)
