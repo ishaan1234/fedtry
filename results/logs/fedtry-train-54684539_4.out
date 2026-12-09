@@ -257,3 +257,57 @@ round 251/300 loss 0.1763 16s  eta 0.2h
 round 252/300 loss 0.1789 16s  eta 0.2h
 round 253/300 loss 0.1756 16s  eta 0.2h
 round 254/300 loss 0.1682 16s  eta 0.2h
+round 255/300 loss 0.1784 16s  eta 0.2h
+round 256/300 loss 0.1690 16s  eta 0.2h
+round 257/300 loss 0.1713 16s  eta 0.2h
+round 258/300 loss 0.1654 16s  eta 0.2h
+round 259/300 loss 0.1738 16s  eta 0.2h
+round 260/300 loss 0.1730 19s  eta 0.2h
+round 261/300 loss 0.1676 16s  eta 0.2h
+round 262/300 loss 0.1559 16s  eta 0.2h
+round 263/300 loss 0.1780 16s  eta 0.2h
+round 264/300 loss 0.1730 16s  eta 0.2h
+round 265/300 loss 0.1598 16s  eta 0.2h
+round 266/300 loss 0.1739 16s  eta 0.2h
+round 267/300 loss 0.1817 16s  eta 0.1h
+round 268/300 loss 0.1898 16s  eta 0.1h
+round 269/300 loss 0.1665 16s  eta 0.1h
+round 270/300 loss 0.1666 19s  eta 0.1h
+round 271/300 loss 0.1552 16s  eta 0.1h
+round 272/300 loss 0.1754 16s  eta 0.1h
+round 273/300 loss 0.1612 16s  eta 0.1h
+round 274/300 loss 0.1661 16s  eta 0.1h
+round 275/300 loss 0.1680 16s  eta 0.1h
+round 276/300 loss 0.1685 16s  eta 0.1h
+round 277/300 loss 0.1728 16s  eta 0.1h
+round 278/300 loss 0.1740 16s  eta 0.1h
+round 279/300 loss 0.1653 16s  eta 0.1h
+round 280/300 loss 0.1699 20s  eta 0.1h
+round 281/300 loss 0.1678 16s  eta 0.1h
+round 282/300 loss 0.1528 16s  eta 0.1h
+round 283/300 loss 0.1726 16s  eta 0.1h
+round 284/300 loss 0.1572 16s  eta 0.1h
+round 285/300 loss 0.1517 16s  eta 0.1h
+round 286/300 loss 0.1661 16s  eta 0.1h
+round 287/300 loss 0.1675 16s  eta 0.1h
+round 288/300 loss 0.1560 16s  eta 0.1h
+round 289/300 loss 0.1569 16s  eta 0.0h
+round 290/300 loss 0.1593 19s  eta 0.0h
+round 291/300 loss 0.1544 16s  eta 0.0h
+round 292/300 loss 0.1590 16s  eta 0.0h
+round 293/300 loss 0.1608 16s  eta 0.0h
+round 294/300 loss 0.1637 16s  eta 0.0h
+round 295/300 loss 0.1595 16s  eta 0.0h
+round 296/300 loss 0.1467 16s  eta 0.0h
+round 297/300 loss 0.1621 16s  eta 0.0h
+round 298/300 loss 0.1743 16s  eta 0.0h
+round 299/300 loss 0.1678 16s  eta 0.0h
+round 300/300 loss 0.1556 19s  eta 0.0h
+{
+  "run_name": "kits__site__playerfl__f4__s0__fg",
+  "n_test_cases": 17,
+  "hours": 1.35,
+  "dice_Kidney": 0.8657121971388062,
+  "dice_Tumor": 0.43151737686974784,
+  "dice_mean": 0.6486147870042771
+}
