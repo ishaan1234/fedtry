@@ -1,3 +1,9 @@
 task 53: --split playerfl --het site --fold 1
 [skip] runs/site__playerfl__f1__s0 already finished
 Terminated
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
