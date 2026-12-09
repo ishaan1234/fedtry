@@ -1,3 +1,4 @@
 task 48: --split playerfl --het modality --fold 1
 [skip] runs/modality__playerfl__f1__s0 already finished
 Terminated
+push_results: pushed (array task 48 ended)
