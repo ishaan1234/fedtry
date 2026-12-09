@@ -5,3 +5,14 @@ split out_local_2: 51 shared tensors, 9 local tensors
 round 1/300 loss 1.1699 66s  eta 5.5h
 round 2/300 loss 0.8408 20s  eta 3.6h
 round 3/300 loss 0.7454 20s  eta 2.9h
+round 4/300 loss 0.7005 20s  eta 2.6h
+round 5/300 loss 0.6710 20s  eta 2.4h
+round 6/300 loss 0.6514 20s  eta 2.3h
+round 7/300 loss 0.6301 20s  eta 2.2h
+round 8/300 loss 0.6150 20s  eta 2.1h
+round 9/300 loss 0.6000 20s  eta 2.0h
+round 10/300 loss 0.5868 42s  eta 2.2h
+round 11/300 loss 0.5743 20s  eta 2.1h
+round 12/300 loss 0.5645 20s  eta 2.1h
+round 13/300 loss 0.5559 20s  eta 2.0h
+round 14/300 loss 0.5420 20s  eta 2.0h
