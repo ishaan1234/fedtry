@@ -359,9 +359,15 @@ def main(argv=None):
     # ---------------------------------------------------------------- PLayer-FL split choice
     if a.split == "playerfl":
         sel_path = run_dir / "playerfl.json"
+        sel = None
         if sel_path.exists():                      # resumed run: keep the original choice
-            sel = json.loads(sel_path.read_text())
-        else:
+            try:
+                sel = json.loads(sel_path.read_text())
+            except ValueError:                     # damaged: choose again, and drop the checkpoint built on it
+                print("[warn] unreadable playerfl.json; choosing again and starting the run over")
+                sel_path.unlink()
+                (run_dir / "ckpt.pt").unlink(missing_ok=True)
+        if sel is None:
             shared, local = list(pnames), []       # one epoch of independent local training
             order = [b for b in ALL_BLOCKS if any(block_of(n) == b for n in pnames)]
             imp_sum = {b: 0.0 for b in order}
@@ -416,8 +422,14 @@ def main(argv=None):
     best_round = {k: -1 for k in names}
     start_round = 0
     ckpt = run_dir / "ckpt.pt"
+    st = None
     if ckpt.exists():
-        st = torch.load(ckpt, map_location="cpu", weights_only=False)
+        try:
+            st = torch.load(ckpt, map_location="cpu", weights_only=False)
+        except Exception as e:  # e.g. cut off by a storage outage: start this run over
+            print(f"[warn] unreadable checkpoint ({type(e).__name__}: {e}); starting the run over")
+            os.replace(ckpt, ckpt.with_suffix(".bad"))
+    if st is not None:
         start_round = st["round"]
         global_shared = {n: t.to(dev) for n, t in st["global_shared"].items()}
         client_local = {k: {n: t.to(dev) for n, t in v.items()} for k, v in st["client_local"].items()}
