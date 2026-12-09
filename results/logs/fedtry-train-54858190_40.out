@@ -1,0 +1,2 @@
+task 40: --split local --het site --fold 1 --client_cap 5 --cap_sites site01,site18 --cap_control weight --tag capexp
+[skip] runs/site__local__cap5@site01+site18~weight__f1__s0__capexp already finished
