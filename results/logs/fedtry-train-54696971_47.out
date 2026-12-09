@@ -1,3 +1,44 @@
 task 47: --split playerfl --het modality --fold 0
 run modality__playerfl__f0__s0: 23 sites, 793 train / 199 val / 259 test cases, device cuda
 model dynunet: 22.6M parameters, 0 running-statistics buffers
+PLayer-FL: share up to dec3, local ['dec4', 'head']
+split playerfl: 51 shared tensors, 9 local tensors
+round 1/300 loss 1.1599 20s  eta 1.7h
+round 2/300 loss 0.8304 20s  eta 1.7h
+round 3/300 loss 0.7380 20s  eta 1.7h
+round 4/300 loss 0.7023 20s  eta 1.6h
+round 5/300 loss 0.6759 20s  eta 1.6h
+round 6/300 loss 0.6576 21s  eta 1.6h
+round 7/300 loss 0.6394 20s  eta 1.6h
+round 8/300 loss 0.6254 20s  eta 1.6h
+round 9/300 loss 0.6137 20s  eta 1.6h
+round 10/300 loss 0.5993 136s  eta 2.6h
+round 11/300 loss 0.5899 20s  eta 2.5h
+round 12/300 loss 0.5762 20s  eta 2.4h
+round 13/300 loss 0.5665 22s  eta 2.3h
+round 14/300 loss 0.5640 20s  eta 2.3h
+round 15/300 loss 0.5477 24s  eta 2.2h
+round 16/300 loss 0.5423 29s  eta 2.2h
+round 17/300 loss 0.5381 21s  eta 2.2h
+round 18/300 loss 0.5235 27s  eta 2.2h
+round 19/300 loss 0.5161 21s  eta 2.1h
+round 20/300 loss 0.5150 39s  eta 2.2h
+round 21/300 loss 0.5107 31s  eta 2.2h
+round 22/300 loss 0.5068 27s  eta 2.2h
+round 23/300 loss 0.4944 22s  eta 2.1h
+round 24/300 loss 0.4904 23s  eta 2.1h
+round 25/300 loss 0.4798 26s  eta 2.1h
+round 26/300 loss 0.4753 27s  eta 2.1h
+round 27/300 loss 0.4724 23s  eta 2.1h
+round 28/300 loss 0.4643 24s  eta 2.1h
+round 29/300 loss 0.4632 29s  eta 2.1h
+round 30/300 loss 0.4585 42s  eta 2.1h
+round 31/300 loss 0.4487 31s  eta 2.1h
+round 32/300 loss 0.4500 25s  eta 2.1h
+round 33/300 loss 0.4418 30s  eta 2.1h
+round 34/300 loss 0.4414 25s  eta 2.1h
+round 35/300 loss 0.4356 27s  eta 2.0h
+round 36/300 loss 0.4291 29s  eta 2.0h
+round 37/300 loss 0.4284 23s  eta 2.0h
+round 38/300 loss 0.4200 29s  eta 2.0h
+round 39/300 loss 0.4237 28s  eta 2.0h
