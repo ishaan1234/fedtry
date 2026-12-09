@@ -1,0 +1,9 @@
+{
+  "run_name": "site__decoder_local__cap5@site01+site18~both__f2__s0__capexp",
+  "n_test_cases": 250,
+  "hours": 1.87,
+  "dice_WT": 0.8500415604697051,
+  "dice_TC": 0.7829112383002735,
+  "dice_ET": 0.7658100085783445,
+  "dice_mean": 0.799587602449441
+}
