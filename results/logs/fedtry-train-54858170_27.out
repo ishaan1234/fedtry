@@ -1,0 +1,2 @@
+task 27: --split in_local_1 --het site_modality --fold 2 --fusion late
+[skip] runs/isles__dynunet-late__site_modality__in_local_1__f2__s0 already finished
