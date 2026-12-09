@@ -1,0 +1,3 @@
+task 52: --split playerfl --het site --fold 0
+run site__playerfl__f0__s0: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
