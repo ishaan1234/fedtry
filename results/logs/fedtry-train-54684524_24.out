@@ -309,3 +309,4 @@ round 300/300 loss 0.2244 9s  eta 0.0h
   "dice_Lesion": 0.6883501037218633,
   "dice_mean": 0.6883501037218633
 }
+push_results: pushed (array task 24 ended)
