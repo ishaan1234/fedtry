@@ -71,3 +71,65 @@ round 66/300 loss 0.3462 20s  eta 1.4h
 round 67/300 loss 0.3442 20s  eta 1.4h
 round 68/300 loss 0.3414 20s  eta 1.4h
 round 69/300 loss 0.3401 20s  eta 1.4h
+round 70/300 loss 0.3414 36s  eta 1.4h
+round 71/300 loss 0.3412 20s  eta 1.4h
+round 72/300 loss 0.3369 20s  eta 1.4h
+round 73/300 loss 0.3334 20s  eta 1.4h
+round 74/300 loss 0.3353 20s  eta 1.4h
+round 75/300 loss 0.3319 20s  eta 1.4h
+round 76/300 loss 0.3318 20s  eta 1.4h
+round 77/300 loss 0.3343 20s  eta 1.4h
+round 78/300 loss 0.3290 20s  eta 1.4h
+round 79/300 loss 0.3290 20s  eta 1.4h
+round 80/300 loss 0.3262 36s  eta 1.4h
+round 81/300 loss 0.3285 20s  eta 1.4h
+round 82/300 loss 0.3228 20s  eta 1.3h
+round 83/300 loss 0.3291 20s  eta 1.3h
+round 84/300 loss 0.3212 20s  eta 1.3h
+round 85/300 loss 0.3192 20s  eta 1.3h
+round 86/300 loss 0.3202 20s  eta 1.3h
+round 87/300 loss 0.3176 20s  eta 1.3h
+round 88/300 loss 0.3179 20s  eta 1.3h
+round 89/300 loss 0.3144 20s  eta 1.3h
+round 90/300 loss 0.3141 35s  eta 1.3h
+round 91/300 loss 0.3153 20s  eta 1.3h
+round 92/300 loss 0.3125 20s  eta 1.3h
+round 93/300 loss 0.3144 20s  eta 1.3h
+Traceback (most recent call last):
+  File "/apps/python/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/apps/python/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 571, in <module>
+    main()
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 475, in main
+    loss = run_plan(plan, lr, end_fl, prox=prox)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 300, in run_plan
+    for (x, y), (k, phase) in zip(loader, owners):
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+    data = self._next_data()
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+    return self._process_data(data, worker_id)
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+    data.reraise()
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/_utils.py", line 785, in reraise
+    raise exception
+OSError: Caught OSError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/data.py", line 221, in __getitem__
+    img, seg = load_case(self.data_dir, cid, mmap=True)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/data.py", line 162, in load_case
+    np.load(d / f"{case_id}_seg.npy", mmap_mode=mode))
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py", line 477, in load
+    return format.open_memmap(file, mode=mmap_mode,
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/numpy/lib/format.py", line 944, in open_memmap
+    with open(os.fspath(filename), 'rb') as fp:
+OSError: [Errno 5] Input/output error: 'data/fets2022_prep/FeTS2022_01400_seg.npy'
+
+[2026-12-09T12:57:02.319] error: *** JOB 54844930 ON c0909a-s25 CANCELLED AT 2026-12-09T12:57:02 DUE to SIGNAL Terminated ***

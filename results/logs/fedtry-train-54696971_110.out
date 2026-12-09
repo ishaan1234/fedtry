@@ -1,0 +1,5 @@
+task 110: --split out_local_6 --het modality --fold 3
+run modality__out_local_6__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split out_local_6: 24 shared tensors, 36 local tensors
+[2026-12-09T12:58:11.663] error: *** JOB 54853517 ON c1007a-s15 CANCELLED AT 2026-12-09T12:58:11 DUE to SIGNAL Terminated ***

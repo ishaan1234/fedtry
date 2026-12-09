@@ -249,3 +249,82 @@ round 244/300 loss 0.2316 7s  eta 0.1h
 round 245/300 loss 0.2326 7s  eta 0.1h
 round 246/300 loss 0.2336 7s  eta 0.1h
 round 247/300 loss 0.2371 7s  eta 0.1h
+round 248/300 loss 0.2277 7s  eta 0.1h
+round 249/300 loss 0.2293 7s  eta 0.1h
+round 250/300 loss 0.2267 9s  eta 0.1h
+round 251/300 loss 0.2376 7s  eta 0.1h
+round 252/300 loss 0.2322 6s  eta 0.1h
+round 253/300 loss 0.2297 6s  eta 0.1h
+round 254/300 loss 0.2344 6s  eta 0.1h
+round 255/300 loss 0.2363 7s  eta 0.1h
+round 256/300 loss 0.2297 6s  eta 0.1h
+round 257/300 loss 0.2337 6s  eta 0.1h
+round 258/300 loss 0.2339 7s  eta 0.1h
+round 259/300 loss 0.2302 7s  eta 0.1h
+round 260/300 loss 0.2349 9s  eta 0.1h
+round 261/300 loss 0.2322 7s  eta 0.1h
+round 262/300 loss 0.2299 7s  eta 0.1h
+round 263/300 loss 0.2301 7s  eta 0.1h
+round 264/300 loss 0.2319 6s  eta 0.1h
+round 265/300 loss 0.2412 6s  eta 0.1h
+round 266/300 loss 0.2299 7s  eta 0.1h
+round 267/300 loss 0.2289 7s  eta 0.1h
+round 268/300 loss 0.2398 7s  eta 0.1h
+round 269/300 loss 0.2366 7s  eta 0.1h
+round 270/300 loss 0.2291 9s  eta 0.1h
+round 271/300 loss 0.2334 7s  eta 0.1h
+round 272/300 loss 0.2329 6s  eta 0.1h
+round 273/300 loss 0.2288 7s  eta 0.1h
+round 274/300 loss 0.2251 6s  eta 0.1h
+round 275/300 loss 0.2309 6s  eta 0.0h
+round 276/300 loss 0.2327 7s  eta 0.0h
+round 277/300 loss 0.2256 7s  eta 0.0h
+round 278/300 loss 0.2278 7s  eta 0.0h
+round 279/300 loss 0.2248 7s  eta 0.0h
+round 280/300 loss 0.2278 9s  eta 0.0h
+round 281/300 loss 0.2217 7s  eta 0.0h
+round 282/300 loss 0.2236 7s  eta 0.0h
+round 283/300 loss 0.2276 6s  eta 0.0h
+round 284/300 loss 0.2237 7s  eta 0.0h
+round 285/300 loss 0.2280 6s  eta 0.0h
+round 286/300 loss 0.2330 6s  eta 0.0h
+round 287/300 loss 0.2239 7s  eta 0.0h
+round 288/300 loss 0.2227 6s  eta 0.0h
+Traceback (most recent call last):
+  File "/apps/python/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/apps/python/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 571, in <module>
+    main()
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 475, in main
+    loss = run_plan(plan, lr, end_fl, prox=prox)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 300, in run_plan
+    for (x, y), (k, phase) in zip(loader, owners):
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+    data = self._next_data()
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+    return self._process_data(data, worker_id)
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+    data.reraise()
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/_utils.py", line 785, in reraise
+    raise exception
+OSError: Caught OSError in DataLoader worker process 1.
+Original Traceback (most recent call last):
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/data.py", line 221, in __getitem__
+    img, seg = load_case(self.data_dir, cid, mmap=True)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/data.py", line 161, in load_case
+    return (np.load(d / f"{case_id}_img.npy", mmap_mode=mode),
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py", line 477, in load
+    return format.open_memmap(file, mode=mmap_mode,
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/numpy/lib/format.py", line 944, in open_memmap
+    with open(os.fspath(filename), 'rb') as fp:
+OSError: [Errno 5] Input/output error: 'data/isles_prep/sub-strokecase0116_img.npy'
+
+[2026-12-09T12:58:11.659] error: *** JOB 54844516 ON c0906a-s5 CANCELLED AT 2026-12-09T12:58:11 DUE to SIGNAL Terminated ***
