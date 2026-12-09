@@ -313,3 +313,4 @@ finetune unknownnT: best epoch 0, val 0.7740 (start 0.7740)
   "dice_Lesion": 0.6702689846087025,
   "dice_mean": 0.6702689846087025
 }
+push_results: pushed (array task 46 ended)

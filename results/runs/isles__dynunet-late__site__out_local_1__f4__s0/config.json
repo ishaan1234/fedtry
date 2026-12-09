@@ -1,0 +1,122 @@
+{
+  "dataset": "isles",
+  "data_dir": "data/isles_prep",
+  "partition": "data/isles_prep/partition.csv",
+  "split": "out_local_1",
+  "algo": "split",
+  "arch": "dynunet",
+  "norm": "instance",
+  "fusion": "late",
+  "prox_mu": 0.01,
+  "alternate": false,
+  "alt_local_epochs": 1,
+  "playerfl_t": 2.0,
+  "het": "site",
+  "shift": "none",
+  "shift_strength": 0.0,
+  "cap_sites": "",
+  "cap_control": "none",
+  "fold": 4,
+  "n_folds": 5,
+  "seed": 0,
+  "data_seed": 0,
+  "modality_seed": -1,
+  "rounds": 300,
+  "local_epochs": 1,
+  "fg_prob": 0.0,
+  "batch": 4,
+  "patch": 128,
+  "lr": 0.01,
+  "lr_decay": 0.995,
+  "momentum": 0.9,
+  "wd": 1e-05,
+  "clip": 12.0,
+  "val_every": 10,
+  "val_overlap": 0.25,
+  "test_overlap": 0.5,
+  "finetune_epochs": 0,
+  "finetune_lr": 0.001,
+  "client_cap": 0,
+  "min_cases": 0,
+  "workers": 3,
+  "amp": "bf16",
+  "no_hd95": false,
+  "cache": "auto",
+  "out": "runs",
+  "tag": "",
+  "device": "cuda",
+  "run_name": "isles__dynunet-late__site__out_local_1__f4__s0",
+  "model": "dynunet-late",
+  "clients": {
+    "Philips3T": {
+      "n_train": 1,
+      "n_train_uncapped": 1,
+      "weight": 1.0,
+      "steps_per_epoch": 1,
+      "n_val": 0,
+      "n_test": 0,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    },
+    "PhilipsMedicalSystems3T": {
+      "n_train": 80,
+      "n_train_uncapped": 80,
+      "weight": 80.0,
+      "steps_per_epoch": 20,
+      "n_val": 20,
+      "n_test": 24,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    },
+    "SIEMENS3T": {
+      "n_train": 3,
+      "n_train_uncapped": 3,
+      "weight": 3.0,
+      "steps_per_epoch": 1,
+      "n_val": 1,
+      "n_test": 0,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    },
+    "unknown3T": {
+      "n_train": 10,
+      "n_train_uncapped": 10,
+      "weight": 10.0,
+      "steps_per_epoch": 3,
+      "n_val": 2,
+      "n_test": 3,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    },
+    "unknownnT": {
+      "n_train": 68,
+      "n_train_uncapped": 68,
+      "weight": 68.0,
+      "steps_per_epoch": 17,
+      "n_val": 17,
+      "n_test": 21,
+      "modalities": [
+        "dwi",
+        "adc",
+        "flair"
+      ],
+      "shift": null
+    }
+  }
+}
