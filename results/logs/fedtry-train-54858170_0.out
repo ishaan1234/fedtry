@@ -1,3 +1,4 @@
 task 0: --split playerfl --het site_modality --fold 0
 [skip] runs/isles__site_modality__playerfl__f0__s0 already finished
 Terminated
+push_results: pushed (array task 0 ended)
