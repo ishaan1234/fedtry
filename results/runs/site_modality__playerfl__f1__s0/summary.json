@@ -1,0 +1,9 @@
+{
+  "run_name": "site_modality__playerfl__f1__s0",
+  "n_test_cases": 255,
+  "hours": 1.88,
+  "dice_WT": 0.8702124514774614,
+  "dice_TC": 0.7884435080209548,
+  "dice_ET": 0.6781703094170611,
+  "dice_mean": 0.7789420896384923
+}
