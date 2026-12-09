@@ -1,3 +1,11 @@
 task 43: --split playerfl --het site_modality --fold 1
 run site_modality__playerfl__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
 model dynunet: 22.6M parameters, 0 running-statistics buffers
+PLayer-FL: share up to dec3, local ['dec4', 'head']
+split playerfl: 51 shared tensors, 9 local tensors
+round 1/300 loss 1.1663 20s  eta 1.7h
+round 2/300 loss 0.8316 20s  eta 1.7h
+round 3/300 loss 0.7371 20s  eta 1.7h
+round 4/300 loss 0.6977 20s  eta 1.7h
+round 5/300 loss 0.6676 20s  eta 1.6h
+round 6/300 loss 0.6430 20s  eta 1.6h
