@@ -4,3 +4,9 @@ model dynunet: 22.6M parameters, 0 running-statistics buffers
 split out_local_3: 44 shared tensors, 16 local tensors
 round 1/300 loss 1.1655 69s  eta 5.7h
 round 2/300 loss 0.8310 20s  eta 3.7h
+round 3/300 loss 0.7382 20s  eta 3.0h
+round 4/300 loss 0.6920 20s  eta 2.7h
+round 5/300 loss 0.6659 20s  eta 2.5h
+round 6/300 loss 0.6428 20s  eta 2.3h
+round 7/300 loss 0.6272 20s  eta 2.2h
+round 8/300 loss 0.6084 20s  eta 2.1h
