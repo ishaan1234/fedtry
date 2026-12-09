@@ -1,0 +1,2 @@
+task 3: --split out_local_1 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control both --tag capexp
+[skip] runs/site__out_local_1__cap5@site01+site18~both__f0__s0__capexp already finished
