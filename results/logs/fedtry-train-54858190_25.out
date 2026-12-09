@@ -1,0 +1,2 @@
+task 25: --split decoder_local --het site --fold 1 --client_cap 20 --cap_sites site01,site18 --cap_control both --tag capexp
+[skip] runs/site__decoder_local__cap20@site01+site18~both__f1__s0__capexp already finished
