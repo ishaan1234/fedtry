@@ -1,2 +1,8 @@
 task 51: --split playerfl --het modality --fold 4
 [skip] runs/modality__playerfl__f4__s0 already finished
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
