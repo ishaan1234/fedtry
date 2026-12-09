@@ -1,2 +1,9 @@
 task 26: --split in_local_1 --het site_modality --fold 1 --fusion late
 [skip] runs/isles__dynunet-late__site_modality__in_local_1__f1__s0 already finished
+error: cannot rebase: You have unstaged changes.
+error: Please commit or stash them.
+error: short read while indexing results/runs/modality__encoder_local__f4__s1/config.json
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+error: cannot rebase: You have unstaged changes.
+error: Please commit or stash them.
