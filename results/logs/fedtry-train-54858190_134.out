@@ -65,3 +65,6 @@ round 60/300 loss 0.3058 72s  eta 3.0h
 round 61/300 loss 0.3112 41s  eta 3.0h
 round 62/300 loss 0.3084 41s  eta 3.0h
 round 63/300 loss 0.3050 41s  eta 3.0h
+round 64/300 loss 0.3040 41s  eta 3.0h
+round 65/300 loss 0.2996 41s  eta 3.0h
+round 66/300 loss 0.2968 41s  eta 2.9h
