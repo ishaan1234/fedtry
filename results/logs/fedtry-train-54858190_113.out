@@ -1,0 +1,4 @@
+task 113: --split out_local_7 --het modality --fold 1
+run modality__out_local_7__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split out_local_7: 18 shared tensors, 42 local tensors
