@@ -1,0 +1,13 @@
+task 133: --split out_local_1 --het site_modality --fold 1 --fusion late
+run dynunet-late__site_modality__out_local_1__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split out_local_1: 146 shared tensors, 2 local tensors
+round 1/300 loss 1.2637 92s  eta 7.6h
+round 2/300 loss 0.8840 41s  eta 5.5h
+round 3/300 loss 0.7540 41s  eta 4.8h
+round 4/300 loss 0.6960 41s  eta 4.4h
+round 5/300 loss 0.6577 41s  eta 4.2h
+round 6/300 loss 0.6309 41s  eta 4.0h
+round 7/300 loss 0.6058 41s  eta 3.9h
+round 8/300 loss 0.5840 41s  eta 3.8h
+round 9/300 loss 0.5677 41s  eta 3.8h
