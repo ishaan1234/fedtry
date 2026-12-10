@@ -2,3 +2,4 @@ task 129: --split fedavg --finetune_epochs 30 --het site_modality --fold 2 --fus
 run dynunet-late__site_modality__fedavg+ft30__f2__s0: 23 sites, 800 train / 201 val / 250 test cases, device cuda
 model dynunet-late: 22.7M parameters, 0 running-statistics buffers
 split fedavg: 148 shared tensors, 0 local tensors
+round 1/300 loss 1.2629 91s  eta 7.6h
