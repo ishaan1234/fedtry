@@ -3,3 +3,18 @@ run site_modality__out_local_6__f3__s0: 23 sites, 804 train / 201 val / 246 test
 model dynunet: 22.6M parameters, 0 running-statistics buffers
 split out_local_6: 24 shared tensors, 36 local tensors
 round 1/300 loss 1.1702 70s  eta 5.8h
+round 2/300 loss 0.8395 20s  eta 3.7h
+round 3/300 loss 0.7422 20s  eta 3.0h
+round 4/300 loss 0.6995 20s  eta 2.7h
+round 5/300 loss 0.6699 20s  eta 2.5h
+round 6/300 loss 0.6449 20s  eta 2.3h
+round 7/300 loss 0.6244 20s  eta 2.2h
+round 8/300 loss 0.6086 20s  eta 2.2h
+round 9/300 loss 0.5995 20s  eta 2.1h
+round 10/300 loss 0.5833 146s  eta 3.1h
+round 11/300 loss 0.5747 22s  eta 2.9h
+round 12/300 loss 0.5618 25s  eta 2.8h
+round 13/300 loss 0.5501 23s  eta 2.8h
+round 14/300 loss 0.5392 24s  eta 2.7h
+round 15/300 loss 0.5317 28s  eta 2.6h
+round 16/300 loss 0.5266 30s  eta 2.6h
