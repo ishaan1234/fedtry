@@ -1,0 +1,36 @@
+task 135: --split out_local_1 --het site_modality --fold 3 --fusion late
+run dynunet-late__site_modality__out_local_1__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split out_local_1: 146 shared tensors, 2 local tensors
+round 1/300 loss 1.2677 93s  eta 7.7h
+round 2/300 loss 0.8957 41s  eta 5.6h
+round 3/300 loss 0.7624 41s  eta 4.8h
+round 4/300 loss 0.6993 41s  eta 4.5h
+round 5/300 loss 0.6577 41s  eta 4.2h
+round 6/300 loss 0.6378 41s  eta 4.1h
+round 7/300 loss 0.6089 41s  eta 4.0h
+round 8/300 loss 0.5850 41s  eta 3.9h
+round 9/300 loss 0.5698 41s  eta 3.8h
+round 10/300 loss 0.5526 79s  eta 4.0h
+round 11/300 loss 0.5464 41s  eta 4.0h
+round 12/300 loss 0.5268 42s  eta 3.9h
+round 13/300 loss 0.5175 41s  eta 3.8h
+round 14/300 loss 0.5057 41s  eta 3.8h
+round 15/300 loss 0.4901 41s  eta 3.7h
+round 16/300 loss 0.4833 41s  eta 3.7h
+round 17/300 loss 0.4769 41s  eta 3.7h
+round 18/300 loss 0.4643 41s  eta 3.6h
+round 19/300 loss 0.4600 41s  eta 3.6h
+round 20/300 loss 0.4520 72s  eta 3.7h
+round 21/300 loss 0.4435 41s  eta 3.6h
+round 22/300 loss 0.4356 41s  eta 3.6h
+round 23/300 loss 0.4336 41s  eta 3.6h
+round 24/300 loss 0.4266 42s  eta 3.6h
+round 25/300 loss 0.4186 41s  eta 3.5h
+round 26/300 loss 0.4138 41s  eta 3.5h
+round 27/300 loss 0.4072 41s  eta 3.5h
+round 28/300 loss 0.4049 41s  eta 3.4h
+round 29/300 loss 0.3965 41s  eta 3.4h
+round 30/300 loss 0.3975 72s  eta 3.5h
+round 31/300 loss 0.3919 41s  eta 3.5h
+round 32/300 loss 0.3864 41s  eta 3.4h
