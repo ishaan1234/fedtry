@@ -1,0 +1,9 @@
+{
+  "run_name": "dynunet-late__site_modality__out_local_1__f0__s0",
+  "n_test_cases": 259,
+  "hours": 3.72,
+  "dice_WT": 0.8970510048844466,
+  "dice_TC": 0.8091844994000708,
+  "dice_ET": 0.7154850625353647,
+  "dice_mean": 0.8072401889399606
+}
