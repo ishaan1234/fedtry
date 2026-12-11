@@ -4,3 +4,4 @@ run dynunet-late__site__norm_local__f4__s0: 23 sites, 807 train / 203 val / 241 
 model dynunet-late: 22.7M parameters, 0 running-statistics buffers
 split norm_local: 56 shared tensors, 92 local tensors
 resumed from round 210
+round 211/300 loss 0.1075 101s  eta 2.5h

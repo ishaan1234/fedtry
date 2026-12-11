@@ -1,0 +1,1 @@
+task 182: --split fedavg --het site --fold 0 --fusion late
