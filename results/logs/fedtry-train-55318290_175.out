@@ -4,3 +4,4 @@ run dynunet-late__site__fusion_local__f3__s0: 23 sites, 804 train / 201 val / 24
 model dynunet-late: 22.7M parameters, 0 running-statistics buffers
 split fusion_local: 132 shared tensors, 16 local tensors
 resumed from round 220
+round 221/300 loss 0.0948 101s  eta 2.2h
