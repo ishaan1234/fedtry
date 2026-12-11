@@ -1,0 +1,9 @@
+{
+  "run_name": "dynunet-late__site__fusion_local__f2__s0",
+  "n_test_cases": 250,
+  "hours": 4.44,
+  "dice_WT": 0.9256265313442511,
+  "dice_TC": 0.8958100375613467,
+  "dice_ET": 0.8621780450702146,
+  "dice_mean": 0.8945382046586041
+}
