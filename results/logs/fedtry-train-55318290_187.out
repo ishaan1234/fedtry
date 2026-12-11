@@ -1,0 +1,5 @@
+task 187: --split fedavg --finetune_epochs 30 --het site --fold 0 --norm batch
+staged data/fets2022_prep (34 GB) to local disk in 136 s
+run dynunet-bn__site__fedavg+ft30__f0__s0: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+model dynunet-bn: 22.6M parameters, 36 running-statistics buffers
+split fedavg: 96 shared tensors, 0 local tensors
