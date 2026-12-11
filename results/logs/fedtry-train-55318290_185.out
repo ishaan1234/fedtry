@@ -1,0 +1,6 @@
+task 185: --split fedavg --het site --fold 3 --fusion late
+staged data/fets2022_prep (34 GB) to local disk in 131 s
+run dynunet-late__site__fedavg__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split fedavg: 148 shared tensors, 0 local tensors
+round 1/300 loss 1.2595 107s  eta 8.9h
