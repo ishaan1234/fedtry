@@ -215,3 +215,94 @@ round 209/300 loss 0.1073 50s  eta 1.4h
 round 210/300 loss 0.1072 86s  eta 1.4h
 round 211/300 loss 0.1070 50s  eta 1.3h
 round 212/300 loss 0.1051 50s  eta 1.3h
+round 213/300 loss 0.1093 50s  eta 1.3h
+round 214/300 loss 0.1073 50s  eta 1.3h
+round 215/300 loss 0.1089 50s  eta 1.3h
+round 216/300 loss 0.1058 50s  eta 1.3h
+round 217/300 loss 0.1047 50s  eta 1.2h
+round 218/300 loss 0.1076 50s  eta 1.2h
+round 219/300 loss 0.1058 50s  eta 1.2h
+round 220/300 loss 0.1075 86s  eta 1.2h
+round 221/300 loss 0.1050 50s  eta 1.2h
+round 222/300 loss 0.1056 50s  eta 1.2h
+round 223/300 loss 0.1041 50s  eta 1.2h
+round 224/300 loss 0.1077 50s  eta 1.1h
+round 225/300 loss 0.1066 50s  eta 1.1h
+round 226/300 loss 0.1064 50s  eta 1.1h
+round 227/300 loss 0.1058 50s  eta 1.1h
+round 228/300 loss 0.1067 50s  eta 1.1h
+round 229/300 loss 0.1052 50s  eta 1.1h
+round 230/300 loss 0.1095 87s  eta 1.1h
+round 231/300 loss 0.1036 50s  eta 1.0h
+round 232/300 loss 0.1050 50s  eta 1.0h
+round 233/300 loss 0.1056 50s  eta 1.0h
+round 234/300 loss 0.1065 50s  eta 1.0h
+round 235/300 loss 0.1057 50s  eta 1.0h
+round 236/300 loss 0.1023 50s  eta 1.0h
+round 237/300 loss 0.1039 50s  eta 0.9h
+round 238/300 loss 0.1047 50s  eta 0.9h
+round 239/300 loss 0.1045 50s  eta 0.9h
+round 240/300 loss 0.1052 87s  eta 0.9h
+round 241/300 loss 0.1035 50s  eta 0.9h
+round 242/300 loss 0.1045 50s  eta 0.9h
+round 243/300 loss 0.1049 50s  eta 0.9h
+round 244/300 loss 0.1040 50s  eta 0.8h
+round 245/300 loss 0.1051 50s  eta 0.8h
+round 246/300 loss 0.1040 50s  eta 0.8h
+round 247/300 loss 0.1036 50s  eta 0.8h
+round 248/300 loss 0.1048 50s  eta 0.8h
+round 249/300 loss 0.1071 50s  eta 0.8h
+round 250/300 loss 0.1062 87s  eta 0.8h
+round 251/300 loss 0.1045 50s  eta 0.7h
+round 252/300 loss 0.1062 50s  eta 0.7h
+round 253/300 loss 0.1049 50s  eta 0.7h
+round 254/300 loss 0.1018 50s  eta 0.7h
+round 255/300 loss 0.1028 50s  eta 0.7h
+round 256/300 loss 0.1039 50s  eta 0.7h
+round 257/300 loss 0.1020 50s  eta 0.6h
+round 258/300 loss 0.1012 50s  eta 0.6h
+round 259/300 loss 0.1025 50s  eta 0.6h
+round 260/300 loss 0.1053 86s  eta 0.6h
+round 261/300 loss 0.1021 50s  eta 0.6h
+round 262/300 loss 0.1033 50s  eta 0.6h
+round 263/300 loss 0.1037 50s  eta 0.6h
+round 264/300 loss 0.1040 50s  eta 0.5h
+round 265/300 loss 0.1060 50s  eta 0.5h
+round 266/300 loss 0.1054 50s  eta 0.5h
+round 267/300 loss 0.1032 50s  eta 0.5h
+round 268/300 loss 0.1060 50s  eta 0.5h
+round 269/300 loss 0.1033 50s  eta 0.5h
+Terminated
+Traceback (most recent call last):
+  File "/apps/python/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/apps/python/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 583, in <module>
+    main()
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 487, in main
+    loss = run_plan(plan, lr, end_fl, prox=prox)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/train.py", line 300, in run_plan
+    for (x, y), (k, phase) in zip(loader, owners):
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+    return self._process_data(data, worker_id)
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+    data.reraise()
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/_utils.py", line 785, in reraise
+    raise exception
+OSError: Caught OSError in DataLoader worker process 2.
+Original Traceback (most recent call last):
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in <listcomp>
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/data.py", line 221, in __getitem__
+    img, seg = load_case(self.data_dir, cid, mmap=True)
+  File "/blue/gaitor_club/guptaishaan/fedtry/pflseg/data.py", line 161, in load_case
+    return (np.load(d / f"{case_id}_img.npy", mmap_mode=mode),
+  File "/blue/gaitor_club/guptaishaan/fedtry/env/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+OSError: [Errno 5] Input/output error: 'data/fets2022_prep/FeTS2022_01523_img.npy'
+
+[2026-12-11T08:13:58.245] error: *** JOB 55222672 ON c1003a-s5 CANCELLED AT 2026-12-11T08:13:58 DUE to SIGNAL Terminated ***
+Terminated

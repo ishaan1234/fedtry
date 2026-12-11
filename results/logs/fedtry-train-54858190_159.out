@@ -275,3 +275,35 @@ round 269/300 loss 0.1080 49s  eta 0.5h
 round 270/300 loss 0.1057 85s  eta 0.4h
 round 271/300 loss 0.1077 49s  eta 0.4h
 round 272/300 loss 0.1095 49s  eta 0.4h
+push_results: pushed (progress: array task 159)
+round 273/300 loss 0.1067 49s  eta 0.4h
+round 274/300 loss 0.1068 49s  eta 0.4h
+round 275/300 loss 0.1073 49s  eta 0.4h
+round 276/300 loss 0.1073 49s  eta 0.4h
+round 277/300 loss 0.1064 49s  eta 0.3h
+round 278/300 loss 0.1069 49s  eta 0.3h
+round 279/300 loss 0.1045 49s  eta 0.3h
+round 280/300 loss 0.1063 85s  eta 0.3h
+round 281/300 loss 0.1065 50s  eta 0.3h
+round 282/300 loss 0.1061 49s  eta 0.3h
+round 283/300 loss 0.1062 49s  eta 0.3h
+round 284/300 loss 0.1080 49s  eta 0.2h
+round 285/300 loss 0.1049 49s  eta 0.2h
+round 286/300 loss 0.1064 49s  eta 0.2h
+round 287/300 loss 0.1071 50s  eta 0.2h
+round 288/300 loss 0.1055 49s  eta 0.2h
+round 289/300 loss 0.1089 49s  eta 0.2h
+round 290/300 loss 0.1064 85s  eta 0.1h
+round 291/300 loss 0.1075 50s  eta 0.1h
+round 292/300 loss 0.1065 50s  eta 0.1h
+round 293/300 loss 0.1052 50s  eta 0.1h
+round 294/300 loss 0.1058 50s  eta 0.1h
+round 295/300 loss 0.1046 50s  eta 0.1h
+round 296/300 loss 0.1075 50s  eta 0.1h
+round 297/300 loss 0.1070 50s  eta 0.0h
+round 298/300 loss 0.1069 50s  eta 0.0h
+round 299/300 loss 0.1058 49s  eta 0.0h
+round 300/300 loss 0.1042 85s  eta 0.0h
+[2026-12-11T07:59:00.847] error: *** JOB 55217768 ON c1000a-s5 CANCELLED AT 2026-12-11T07:59:00 DUE to SIGNAL Terminated ***
+[2026-12-11T08:03:16.000] error: *** JOB 55217768 STEPD TERMINATED ON c1000a-s5 AT 2026-12-11T08:03:15 DUE TO JOB NOT ENDING WITH SIGNALS ***
+[2026-12-11T08:03:45.550] error: Container 3313680 in cgroup plugin has 6 processes, giving up after 255 sec
