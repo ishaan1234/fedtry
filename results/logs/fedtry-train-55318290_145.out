@@ -1,0 +1,2 @@
+task 145: --split fusion_local --het site_modality --fold 3 --fusion late
+[skip] dynunet-late__site_modality__fusion_local__f3__s0 already finished

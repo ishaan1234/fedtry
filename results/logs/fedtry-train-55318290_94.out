@@ -1,0 +1,2 @@
+task 94: --split out_local_2 --het modality --fold 2
+[skip] modality__out_local_2__f2__s0 already finished

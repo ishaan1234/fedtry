@@ -1,0 +1,2 @@
+task 127: --split fedavg --finetune_epochs 30 --het site_modality --fold 0 --fusion late
+[skip] dynunet-late__site_modality__fedavg+ft30__f0__s0 already finished

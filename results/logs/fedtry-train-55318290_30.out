@@ -1,0 +1,2 @@
+task 30: --split fedavg --finetune_epochs 30 --het site --fold 0 --client_cap 5 --cap_sites site01,site18 --cap_control steps --tag capexp
+[skip] site__fedavg+ft30__cap5@site01+site18~steps__f0__s0__capexp already finished
