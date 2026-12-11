@@ -5,3 +5,5 @@ split fusion_local: 132 shared tensors, 16 local tensors
 round 1/300 loss 1.2562 99s  eta 8.2h
 round 2/300 loss 0.6994 50s  eta 6.2h
 round 3/300 loss 0.4296 50s  eta 5.5h
+round 4/300 loss 0.3391 50s  eta 5.1h
+round 5/300 loss 0.2973 50s  eta 4.9h
