@@ -304,3 +304,12 @@ round 297/300 loss 0.0869 49s  eta 0.0h
 round 298/300 loss 0.0868 49s  eta 0.0h
 round 299/300 loss 0.0870 49s  eta 0.0h
 round 300/300 loss 0.0856 85s  eta 0.0h
+{
+  "run_name": "dynunet-late__site__in_local_1__f1__s0",
+  "n_test_cases": 255,
+  "hours": 4.41,
+  "dice_WT": 0.9149128436909176,
+  "dice_TC": 0.8885725063892388,
+  "dice_ET": 0.849387359705107,
+  "dice_mean": 0.8842909032617544
+}
