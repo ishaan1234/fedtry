@@ -1,0 +1,13 @@
+task 156: --split fedavg --het site_modality --fold 4 --fusion late
+run dynunet-late__site_modality__fedavg__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split fedavg: 148 shared tensors, 0 local tensors
+round 1/300 loss 1.2637 93s  eta 7.7h
+round 2/300 loss 0.7865 41s  eta 5.6h
+round 3/300 loss 0.5762 41s  eta 4.8h
+round 4/300 loss 0.4927 41s  eta 4.5h
+round 5/300 loss 0.4561 41s  eta 4.2h
+round 6/300 loss 0.4319 41s  eta 4.1h
+round 7/300 loss 0.4169 41s  eta 4.0h
+round 8/300 loss 0.4016 41s  eta 3.9h
+round 9/300 loss 0.4050 41s  eta 3.8h
