@@ -1,0 +1,6 @@
+task 175: --split fusion_local --het site --fold 3 --fusion late
+staged data/fets2022_prep (34 GB) to local disk in 172 s
+run dynunet-late__site__fusion_local__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split fusion_local: 132 shared tensors, 16 local tensors
+resumed from round 220
