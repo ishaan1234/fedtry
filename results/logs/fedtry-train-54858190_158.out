@@ -105,3 +105,5 @@ round 100/300 loss 0.1287 85s  eta 3.0h
 round 101/300 loss 0.1285 49s  eta 2.9h
 round 102/300 loss 0.1271 49s  eta 2.9h
 round 103/300 loss 0.1257 49s  eta 2.9h
+round 104/300 loss 0.1264 49s  eta 2.9h
+round 105/300 loss 0.1251 49s  eta 2.9h
