@@ -312,3 +312,4 @@ round 300/300 loss 0.1758 72s  eta 0.0h
   "dice_ET": 0.7099880688753714,
   "dice_mean": 0.8013450360569688
 }
+push_results: pushed (array task 150 ended)
