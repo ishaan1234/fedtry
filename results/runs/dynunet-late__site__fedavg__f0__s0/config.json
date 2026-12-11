@@ -1,6 +1,6 @@
 {
   "dataset": "brats",
-  "data_dir": "data/fets2022_prep",
+  "data_dir": "/tmp/data",
   "partition": "partitions/fets2022/partitioning_1.csv",
   "split": "fedavg",
   "algo": "split",
@@ -42,7 +42,7 @@
   "amp": "bf16",
   "no_hd95": false,
   "cache": "auto",
-  "out": "runs",
+  "out": "/tmp/runs",
   "tag": "",
   "device": "cuda",
   "run_name": "dynunet-late__site__fedavg__f0__s0",
