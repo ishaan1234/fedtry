@@ -1,0 +1,4 @@
+task 176: --split fusion_local --het site --fold 4 --fusion late
+run dynunet-late__site__fusion_local__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split fusion_local: 132 shared tensors, 16 local tensors
