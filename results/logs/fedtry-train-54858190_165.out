@@ -1,0 +1,11 @@
+task 165: --split out_local_1 --het site --fold 3 --fusion late
+run dynunet-late__site__out_local_1__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split out_local_1: 146 shared tensors, 2 local tensors
+round 1/300 loss 1.2595 101s  eta 8.4h
+round 2/300 loss 0.8264 50s  eta 6.2h
+round 3/300 loss 0.6646 49s  eta 5.5h
+round 4/300 loss 0.5957 49s  eta 5.1h
+round 5/300 loss 0.5493 49s  eta 4.9h
+round 6/300 loss 0.5262 49s  eta 4.7h
+round 7/300 loss 0.4909 50s  eta 4.6h
