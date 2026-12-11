@@ -1,1 +1,6 @@
 task 181: --split norm_local --het site --fold 4 --fusion late
+staged data/fets2022_prep (34 GB) to local disk in 165 s
+run dynunet-late__site__norm_local__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet-late: 22.7M parameters, 0 running-statistics buffers
+split norm_local: 56 shared tensors, 92 local tensors
+resumed from round 210
