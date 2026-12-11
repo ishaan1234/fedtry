@@ -39,6 +39,15 @@ GRID=experiments/round2.txt bash run_all.sh
 
 Write job IDs as plain digits: `AFTER=53579366`, never with angle brackets.
 
+## Node-local disk
+
+Training jobs copy the dataset once to the node's local flash disk (`$TMPDIR`) and train and checkpoint there; the run
+folder is copied back to `runs/` on `/blue` every 15 minutes (`scripts/sync_run.sh`) and when the job ends or is
+cancelled. `/blue` is built for large sequential transfers, not the many small random reads of patch sampling, which
+used to re-read the dataset on every round (about 5 TB of small reads per BraTS run). Now `/blue` sees one sequential
+read of the dataset per job, and a `/blue` outage only delays the copies while training continues. If the local disk
+lacks space, or the copy fails, the job falls back to reading and writing `/blue` directly. `STAGE=0` forces that.
+
 ## Idle-GPU policy
 
 HiPerGator cancels any job whose GPU sits at 0% utilization for an hour

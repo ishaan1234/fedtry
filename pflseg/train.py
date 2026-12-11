@@ -232,6 +232,11 @@ def main(argv=None):
           f"{sum(len(s.val) for s in splits.values())} val / "
           f"{sum(len(s.test) for s in splits.values())} test cases, device {dev}")
 
+    if not a.no_hd95:   # load the HD95 code now (it imports lazily), not mid-run from shared storage
+        try:
+            hd95_scores(torch.ones(1, 8, 8, 8, dtype=torch.bool), torch.ones(1, 8, 8, 8, dtype=torch.bool))
+        except Exception:
+            pass
     net = build_model(nch, len(REGIONS), a.arch, a.norm, a.fusion).to(dev)
     params = dict(net.named_parameters())        # trainable weights
     live = state_tensors(net)                     # weights + batch-norm running statistics
