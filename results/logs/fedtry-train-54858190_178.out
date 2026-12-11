@@ -2,3 +2,4 @@ task 178: --split norm_local --het site --fold 1 --fusion late
 run dynunet-late__site__norm_local__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
 model dynunet-late: 22.7M parameters, 0 running-statistics buffers
 split norm_local: 56 shared tensors, 92 local tensors
+round 1/300 loss 1.2568 97s  eta 8.0h
