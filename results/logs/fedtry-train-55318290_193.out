@@ -1,0 +1,1 @@
+task 193: --split norm_local --het site --fold 1 --norm batch
