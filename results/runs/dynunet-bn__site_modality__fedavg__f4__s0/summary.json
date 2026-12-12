@@ -1,0 +1,9 @@
+{
+  "run_name": "dynunet-bn__site_modality__fedavg__f4__s0",
+  "n_test_cases": 241,
+  "hours": 3.22,
+  "dice_WT": 0.8588389607314404,
+  "dice_TC": 0.7538560506920512,
+  "dice_ET": 0.636771702152304,
+  "dice_mean": 0.7498222378585985
+}
