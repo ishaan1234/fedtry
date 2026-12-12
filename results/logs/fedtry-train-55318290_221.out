@@ -1,0 +1,10 @@
+task 221: --split fedavg --finetune_epochs 30 --het site --fold 4 --arch segresnet --norm batch
+staged data/fets2022_prep (34 GB) to local disk in 192 s
+run segresnet-bn__site__fedavg+ft30__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model segresnet-bn: 33.1M parameters, 50 running-statistics buffers
+split fedavg: 135 shared tensors, 0 local tensors
+round 1/300 loss 1.2517 76s  eta 6.3h
+round 2/300 loss 0.6892 45s  eta 5.0h
+round 3/300 loss 0.4173 45s  eta 4.6h
+round 4/300 loss 0.3210 45s  eta 4.4h
+round 5/300 loss 0.2861 45s  eta 4.2h
