@@ -139,3 +139,17 @@ round 133/300 loss 0.1200 49s  eta 2.5h
 round 134/300 loss 0.1238 49s  eta 2.4h
 round 135/300 loss 0.1227 49s  eta 2.4h
 round 136/300 loss 0.1255 49s  eta 2.4h
+push_results: pushed (progress: array task 184)
+round 137/300 loss 0.1214 49s  eta 2.4h
+round 138/300 loss 0.1260 49s  eta 2.4h
+round 139/300 loss 0.1219 49s  eta 2.4h
+round 140/300 loss 0.1192 86s  eta 2.4h
+round 141/300 loss 0.1242 49s  eta 2.3h
+round 142/300 loss 0.1197 49s  eta 2.3h
+round 143/300 loss 0.1189 49s  eta 2.3h
+round 144/300 loss 0.1185 49s  eta 2.3h
+round 145/300 loss 0.1206 49s  eta 2.3h
+round 146/300 loss 0.1188 49s  eta 2.3h
+round 147/300 loss 0.1163 49s  eta 2.3h
+round 148/300 loss 0.1180 50s  eta 2.2h
+round 149/300 loss 0.1192 49s  eta 2.2h
