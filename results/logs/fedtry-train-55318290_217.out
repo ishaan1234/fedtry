@@ -207,3 +207,6 @@ round 200/300 loss 0.1114 63s  eta 1.3h
 round 201/300 loss 0.1103 44s  eta 1.3h
 round 202/300 loss 0.1091 44s  eta 1.3h
 round 203/300 loss 0.1083 44s  eta 1.3h
+round 204/300 loss 0.1094 44s  eta 1.2h
+round 205/300 loss 0.1080 44s  eta 1.2h
+round 206/300 loss 0.1133 44s  eta 1.2h
