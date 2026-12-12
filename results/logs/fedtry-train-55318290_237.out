@@ -1,0 +1,1 @@
+task 237: --split norm_local --het site_modality --fold 0 --arch segresnet --norm batch
