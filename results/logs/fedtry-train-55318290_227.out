@@ -1,0 +1,1 @@
+task 227: --split fedavg --het site --fold 0 --arch segresnet --norm batch
