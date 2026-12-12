@@ -286,3 +286,31 @@ round 279/300 loss 0.1218 37s  eta 0.2h
 round 280/300 loss 0.1227 50s  eta 0.2h
 round 281/300 loss 0.1240 37s  eta 0.2h
 round 282/300 loss 0.1221 36s  eta 0.2h
+round 283/300 loss 0.1198 36s  eta 0.2h
+round 284/300 loss 0.1218 37s  eta 0.2h
+round 285/300 loss 0.1221 37s  eta 0.2h
+round 286/300 loss 0.1215 37s  eta 0.1h
+round 287/300 loss 0.1193 37s  eta 0.1h
+round 288/300 loss 0.1257 36s  eta 0.1h
+round 289/300 loss 0.1222 37s  eta 0.1h
+round 290/300 loss 0.1243 50s  eta 0.1h
+round 291/300 loss 0.1197 36s  eta 0.1h
+round 292/300 loss 0.1224 36s  eta 0.1h
+round 293/300 loss 0.1195 36s  eta 0.1h
+round 294/300 loss 0.1196 36s  eta 0.1h
+round 295/300 loss 0.1226 36s  eta 0.1h
+round 296/300 loss 0.1194 36s  eta 0.0h
+round 297/300 loss 0.1222 36s  eta 0.0h
+round 298/300 loss 0.1229 37s  eta 0.0h
+round 299/300 loss 0.1226 36s  eta 0.0h
+round 300/300 loss 0.1233 50s  eta 0.0h
+{
+  "run_name": "dynunet-bn__site__fedavg__f3__s0",
+  "n_test_cases": 246,
+  "hours": 3.19,
+  "dice_WT": 0.9205608421138854,
+  "dice_TC": 0.8852188277813249,
+  "dice_ET": 0.8590696456453151,
+  "dice_mean": 0.8882831051801752
+}
+Terminated
