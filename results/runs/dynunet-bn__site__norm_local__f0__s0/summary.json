@@ -1,0 +1,9 @@
+{
+  "run_name": "dynunet-bn__site__norm_local__f0__s0",
+  "n_test_cases": 259,
+  "hours": 3.14,
+  "dice_WT": 0.9210681085032975,
+  "dice_TC": 0.896651013421015,
+  "dice_ET": 0.8507877047208399,
+  "dice_mean": 0.8895022755483841
+}
