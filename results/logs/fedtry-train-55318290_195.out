@@ -1,0 +1,9 @@
+task 195: --split norm_local --het site --fold 3 --norm batch
+staged data/fets2022_prep (34 GB) to local disk in 122 s
+run dynunet-bn__site__norm_local__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet-bn: 22.6M parameters, 36 running-statistics buffers
+split norm_local: 24 shared tensors, 72 local tensors
+round 1/300 loss 1.1587 80s  eta 6.7h
+round 2/300 loss 0.6543 36s  eta 4.8h
+round 3/300 loss 0.4540 36s  eta 4.2h
+round 4/300 loss 0.3877 36s  eta 3.9h
