@@ -1,0 +1,16 @@
+task 200: --split fedavg --het site --fold 3 --norm batch
+staged data/fets2022_prep (34 GB) to local disk in 120 s
+run dynunet-bn__site__fedavg__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet-bn: 22.6M parameters, 36 running-statistics buffers
+split fedavg: 96 shared tensors, 0 local tensors
+round 1/300 loss 1.1587 81s  eta 6.7h
+round 2/300 loss 0.6437 37s  eta 4.9h
+round 3/300 loss 0.4159 36s  eta 4.2h
+round 4/300 loss 0.3464 36s  eta 3.9h
+round 5/300 loss 0.3145 36s  eta 3.7h
+round 6/300 loss 0.2896 36s  eta 3.6h
+round 7/300 loss 0.2691 37s  eta 3.5h
+round 8/300 loss 0.2559 36s  eta 3.4h
+round 9/300 loss 0.2497 37s  eta 3.3h
+round 10/300 loss 0.2396 54s  eta 3.4h
+round 11/300 loss 0.2348 36s  eta 3.4h
