@@ -1,0 +1,1 @@
+task 225: --split norm_local --het site --fold 3 --arch segresnet --norm batch
