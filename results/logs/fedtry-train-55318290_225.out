@@ -1,1 +1,15 @@
 task 225: --split norm_local --het site --fold 3 --arch segresnet --norm batch
+staged data/fets2022_prep (34 GB) to local disk in 184 s
+run segresnet-bn__site__norm_local__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model segresnet-bn: 33.1M parameters, 50 running-statistics buffers
+split norm_local: 35 shared tensors, 100 local tensors
+round 1/300 loss 1.2561 78s  eta 6.5h
+round 2/300 loss 0.7010 45s  eta 5.1h
+round 3/300 loss 0.4442 45s  eta 4.6h
+round 4/300 loss 0.3580 45s  eta 4.4h
+round 5/300 loss 0.3238 45s  eta 4.2h
+round 6/300 loss 0.2994 45s  eta 4.1h
+round 7/300 loss 0.2856 45s  eta 4.1h
+round 8/300 loss 0.2629 45s  eta 4.0h
+round 9/300 loss 0.2565 45s  eta 3.9h
+round 10/300 loss 0.2485 66s  eta 4.1h
