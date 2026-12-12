@@ -1,0 +1,1 @@
+task 212: --split fedavg --het site_modality --fold 0 --norm batch
