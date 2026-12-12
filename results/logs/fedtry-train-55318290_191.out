@@ -4,3 +4,10 @@ run dynunet-bn__site__fedavg+ft30__f4__s0: 23 sites, 807 train / 203 val / 241 t
 model dynunet-bn: 22.6M parameters, 36 running-statistics buffers
 split fedavg: 96 shared tensors, 0 local tensors
 round 1/300 loss 1.1548 79s  eta 6.6h
+round 2/300 loss 0.6378 37s  eta 4.8h
+round 3/300 loss 0.4163 37s  eta 4.2h
+round 4/300 loss 0.3444 37s  eta 3.9h
+round 5/300 loss 0.3080 37s  eta 3.7h
+round 6/300 loss 0.2860 37s  eta 3.6h
+round 7/300 loss 0.2711 37s  eta 3.5h
+round 8/300 loss 0.2513 37s  eta 3.4h
