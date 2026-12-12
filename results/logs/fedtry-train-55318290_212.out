@@ -1,1 +1,11 @@
 task 212: --split fedavg --het site_modality --fold 0 --norm batch
+staged data/fets2022_prep (34 GB) to local disk in 133 s
+run dynunet-bn__site_modality__fedavg__f0__s0: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+model dynunet-bn: 22.6M parameters, 36 running-statistics buffers
+split fedavg: 96 shared tensors, 0 local tensors
+round 1/300 loss 1.1653 79s  eta 6.6h
+round 2/300 loss 0.7316 36s  eta 4.8h
+round 3/300 loss 0.5665 36s  eta 4.2h
+round 4/300 loss 0.5043 36s  eta 3.8h
+round 5/300 loss 0.4754 36s  eta 3.7h
+round 6/300 loss 0.4637 36s  eta 3.5h
