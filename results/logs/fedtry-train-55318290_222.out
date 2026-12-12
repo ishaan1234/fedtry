@@ -301,3 +301,6 @@ round 294/300 loss 0.1055 45s  eta 0.1h
 round 295/300 loss 0.1061 45s  eta 0.1h
 round 296/300 loss 0.1045 44s  eta 0.1h
 round 297/300 loss 0.1063 45s  eta 0.0h
+round 298/300 loss 0.1057 45s  eta 0.0h
+round 299/300 loss 0.1058 45s  eta 0.0h
+round 300/300 loss 0.1036 63s  eta 0.0h
