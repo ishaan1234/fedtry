@@ -1,0 +1,9 @@
+{
+  "run_name": "segresnet-bn__site_modality__norm_local__f2__s0",
+  "n_test_cases": 250,
+  "hours": 3.92,
+  "dice_WT": 0.9060572500294045,
+  "dice_TC": 0.8063263520588128,
+  "dice_ET": 0.7170081289063168,
+  "dice_mean": 0.8097972436648447
+}
