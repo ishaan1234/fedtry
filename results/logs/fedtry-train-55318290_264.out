@@ -262,3 +262,55 @@ round 256/300 loss 0.0828 26s  eta 0.3h
 round 257/300 loss 0.0830 26s  eta 0.3h
 round 258/300 loss 0.0819 25s  eta 0.3h
 round 259/300 loss 0.0809 26s  eta 0.3h
+push_results: pushed (progress: array task 264)
+round 260/300 loss 0.0822 48s  eta 0.3h
+round 261/300 loss 0.0836 26s  eta 0.3h
+round 262/300 loss 0.0826 26s  eta 0.3h
+round 263/300 loss 0.0817 26s  eta 0.3h
+round 264/300 loss 0.0808 26s  eta 0.3h
+round 265/300 loss 0.0816 25s  eta 0.3h
+round 266/300 loss 0.0816 26s  eta 0.3h
+round 267/300 loss 0.0811 26s  eta 0.3h
+round 268/300 loss 0.0808 25s  eta 0.2h
+round 269/300 loss 0.0813 26s  eta 0.2h
+round 270/300 loss 0.0806 49s  eta 0.2h
+round 271/300 loss 0.0819 26s  eta 0.2h
+round 272/300 loss 0.0808 26s  eta 0.2h
+round 273/300 loss 0.0797 26s  eta 0.2h
+round 274/300 loss 0.0820 25s  eta 0.2h
+round 275/300 loss 0.0807 26s  eta 0.2h
+round 276/300 loss 0.0805 26s  eta 0.2h
+round 277/300 loss 0.0815 26s  eta 0.2h
+round 278/300 loss 0.0795 26s  eta 0.2h
+round 279/300 loss 0.0811 26s  eta 0.2h
+round 280/300 loss 0.0787 49s  eta 0.2h
+round 281/300 loss 0.0842 26s  eta 0.1h
+round 282/300 loss 0.0816 26s  eta 0.1h
+round 283/300 loss 0.0802 25s  eta 0.1h
+round 284/300 loss 0.0802 26s  eta 0.1h
+round 285/300 loss 0.0797 26s  eta 0.1h
+round 286/300 loss 0.0801 25s  eta 0.1h
+round 287/300 loss 0.0797 25s  eta 0.1h
+round 288/300 loss 0.0793 26s  eta 0.1h
+round 289/300 loss 0.0805 26s  eta 0.1h
+round 290/300 loss 0.0806 48s  eta 0.1h
+round 291/300 loss 0.0791 26s  eta 0.1h
+round 292/300 loss 0.0796 26s  eta 0.1h
+round 293/300 loss 0.0806 26s  eta 0.1h
+round 294/300 loss 0.0788 26s  eta 0.0h
+round 295/300 loss 0.0784 26s  eta 0.0h
+round 296/300 loss 0.0791 26s  eta 0.0h
+round 297/300 loss 0.0794 26s  eta 0.0h
+round 298/300 loss 0.0786 26s  eta 0.0h
+round 299/300 loss 0.0800 26s  eta 0.0h
+round 300/300 loss 0.0794 49s  eta 0.0h
+{
+  "run_name": "segresnet__site__in_local_1__f2__s0",
+  "n_test_cases": 250,
+  "hours": 2.34,
+  "dice_WT": 0.9253387722459715,
+  "dice_TC": 0.8994227497791182,
+  "dice_ET": 0.8625376516312468,
+  "dice_mean": 0.8957663912187789
+}
+Terminated
