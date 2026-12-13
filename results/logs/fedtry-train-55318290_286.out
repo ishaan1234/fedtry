@@ -1,1 +1,5 @@
 task 286: --split in_local_1 --het site_modality --fold 4 --arch segresnet
+staged data/fets2022_prep (34 GB) to local disk in 161 s
+run segresnet__site_modality__in_local_1__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model segresnet: 33.1M parameters, 0 running-statistics buffers
+split in_local_1: 78 shared tensors, 7 local tensors
