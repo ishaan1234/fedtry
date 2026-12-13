@@ -1,0 +1,5 @@
+task 257: --split out_local_1 --het site --fold 0 --arch segresnet
+staged data/fets2022_prep (34 GB) to local disk in 145 s
+run segresnet__site__out_local_1__f0__s0: 23 sites, 793 train / 199 val / 259 test cases, device cuda
+model segresnet: 33.1M parameters, 0 running-statistics buffers
+split out_local_1: 81 shared tensors, 4 local tensors
