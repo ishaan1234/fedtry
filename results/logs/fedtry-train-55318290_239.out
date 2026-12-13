@@ -4,3 +4,20 @@ run segresnet-bn__site_modality__norm_local__f2__s0: 23 sites, 800 train / 201 v
 model segresnet-bn: 33.1M parameters, 50 running-statistics buffers
 split norm_local: 35 shared tensors, 100 local tensors
 round 1/300 loss 1.2587 81s  eta 6.7h
+round 2/300 loss 0.7591 45s  eta 5.2h
+round 3/300 loss 0.5603 45s  eta 4.7h
+round 4/300 loss 0.4933 45s  eta 4.4h
+round 5/300 loss 0.4699 45s  eta 4.3h
+round 6/300 loss 0.4447 45s  eta 4.2h
+round 7/300 loss 0.4311 45s  eta 4.1h
+round 8/300 loss 0.4195 45s  eta 4.0h
+round 9/300 loss 0.4102 45s  eta 4.0h
+round 10/300 loss 0.4100 66s  eta 4.1h
+round 11/300 loss 0.3972 45s  eta 4.0h
+round 12/300 loss 0.4041 45s  eta 4.0h
+round 13/300 loss 0.3946 45s  eta 3.9h
+round 14/300 loss 0.3928 45s  eta 3.9h
+round 15/300 loss 0.3792 45s  eta 3.9h
+round 16/300 loss 0.3719 45s  eta 3.8h
+round 17/300 loss 0.3702 45s  eta 3.8h
+round 18/300 loss 0.3708 45s  eta 3.8h
