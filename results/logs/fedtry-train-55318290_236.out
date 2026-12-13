@@ -133,3 +133,6 @@ round 127/300 loss 0.2279 46s  eta 2.3h
 round 128/300 loss 0.2294 46s  eta 2.3h
 round 129/300 loss 0.2325 45s  eta 2.3h
 round 130/300 loss 0.2327 64s  eta 2.2h
+round 131/300 loss 0.2310 45s  eta 2.2h
+round 132/300 loss 0.2296 46s  eta 2.2h
+round 133/300 loss 0.2228 46s  eta 2.2h
