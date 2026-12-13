@@ -339,3 +339,4 @@ finetune site23: best epoch 30, val 0.8818 (start 0.8671)
 }
 Terminated
 Terminated
+push_results: pushed (array task 234 ended)
