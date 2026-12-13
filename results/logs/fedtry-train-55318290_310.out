@@ -1,1 +1,13 @@
 task 310: --split out_local_7 --het site --fold 3
+staged data/fets2022_prep (34 GB) to local disk in 186 s
+run site__out_local_7__f3__s0: 23 sites, 804 train / 201 val / 246 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split out_local_7: 18 shared tensors, 42 local tensors
+round 1/300 loss 1.1616 60s  eta 5.0h
+round 2/300 loss 0.7741 20s  eta 3.3h
+round 3/300 loss 0.6412 20s  eta 2.8h
+round 4/300 loss 0.5988 20s  eta 2.5h
+round 5/300 loss 0.5701 20s  eta 2.3h
+round 6/300 loss 0.5451 20s  eta 2.2h
+round 7/300 loss 0.5256 20s  eta 2.1h
+round 8/300 loss 0.5111 20s  eta 2.0h
