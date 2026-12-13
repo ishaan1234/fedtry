@@ -303,3 +303,15 @@ round 296/300 loss 0.1472 26s  eta 0.0h
 round 297/300 loss 0.1501 26s  eta 0.0h
 round 298/300 loss 0.1498 26s  eta 0.0h
 round 299/300 loss 0.1470 26s  eta 0.0h
+round 300/300 loss 0.1512 48s  eta 0.0h
+{
+  "run_name": "segresnet__site_modality__in_local_1__f3__s0",
+  "n_test_cases": 246,
+  "hours": 2.35,
+  "dice_WT": 0.9110264170817304,
+  "dice_TC": 0.8070378881536812,
+  "dice_ET": 0.7248727872958546,
+  "dice_mean": 0.8143123641770889
+}
+Terminated
+Terminated
