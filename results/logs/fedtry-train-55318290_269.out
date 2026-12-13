@@ -3,3 +3,12 @@ staged data/fets2022_prep (34 GB) to local disk in 48 s
 run segresnet__site_modality__fedavg+ft30__f2__s0: 23 sites, 800 train / 201 val / 250 test cases, device cuda
 model segresnet: 33.1M parameters, 0 running-statistics buffers
 split fedavg: 85 shared tensors, 0 local tensors
+round 1/300 loss 1.2616 57s  eta 4.7h
+round 2/300 loss 0.7507 26s  eta 3.4h
+round 3/300 loss 0.5317 26s  eta 3.0h
+round 4/300 loss 0.4679 26s  eta 2.8h
+round 5/300 loss 0.4567 26s  eta 2.6h
+round 6/300 loss 0.4189 26s  eta 2.5h
+round 7/300 loss 0.4009 26s  eta 2.4h
+round 8/300 loss 0.3900 26s  eta 2.4h
+round 9/300 loss 0.3847 26s  eta 2.4h
