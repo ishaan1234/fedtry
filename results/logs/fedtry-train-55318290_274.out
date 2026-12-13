@@ -1,0 +1,43 @@
+task 274: --split norm_local --het site_modality --fold 2 --arch segresnet
+staged data/fets2022_prep (34 GB) to local disk in 185 s
+run segresnet__site_modality__norm_local__f2__s0: 23 sites, 800 train / 201 val / 250 test cases, device cuda
+model segresnet: 33.1M parameters, 0 running-statistics buffers
+split norm_local: 35 shared tensors, 50 local tensors
+round 1/300 loss 1.2616 56s  eta 4.7h
+round 2/300 loss 0.7542 26s  eta 3.4h
+round 3/300 loss 0.5515 26s  eta 3.0h
+round 4/300 loss 0.4910 25s  eta 2.7h
+round 5/300 loss 0.4749 25s  eta 2.6h
+round 6/300 loss 0.4453 26s  eta 2.5h
+round 7/300 loss 0.4242 25s  eta 2.4h
+round 8/300 loss 0.4050 26s  eta 2.4h
+round 9/300 loss 0.4070 26s  eta 2.3h
+round 10/300 loss 0.3996 49s  eta 2.5h
+round 11/300 loss 0.3923 26s  eta 2.4h
+round 12/300 loss 0.3930 26s  eta 2.4h
+round 13/300 loss 0.3831 26s  eta 2.4h
+round 14/300 loss 0.3855 26s  eta 2.3h
+round 15/300 loss 0.3746 25s  eta 2.3h
+round 16/300 loss 0.3662 26s  eta 2.3h
+round 17/300 loss 0.3635 26s  eta 2.3h
+round 18/300 loss 0.3654 26s  eta 2.2h
+round 19/300 loss 0.3615 26s  eta 2.2h
+round 20/300 loss 0.3453 48s  eta 2.3h
+round 21/300 loss 0.3404 26s  eta 2.3h
+round 22/300 loss 0.3420 26s  eta 2.2h
+round 23/300 loss 0.3369 26s  eta 2.2h
+round 24/300 loss 0.3447 26s  eta 2.2h
+round 25/300 loss 0.3503 26s  eta 2.2h
+round 26/300 loss 0.3354 26s  eta 2.2h
+round 27/300 loss 0.3296 26s  eta 2.2h
+round 28/300 loss 0.3259 25s  eta 2.1h
+round 29/300 loss 0.3188 26s  eta 2.1h
+round 30/300 loss 0.3356 48s  eta 2.2h
+round 31/300 loss 0.3291 26s  eta 2.1h
+round 32/300 loss 0.3156 26s  eta 2.1h
+round 33/300 loss 0.3309 26s  eta 2.1h
+round 34/300 loss 0.3247 25s  eta 2.1h
+round 35/300 loss 0.3204 26s  eta 2.1h
+round 36/300 loss 0.3134 26s  eta 2.1h
+round 37/300 loss 0.3154 26s  eta 2.1h
+round 38/300 loss 0.3170 26s  eta 2.1h
