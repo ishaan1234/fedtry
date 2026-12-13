@@ -1,0 +1,9 @@
+{
+  "run_name": "segresnet__site__fedavg+ft30__f3__s0",
+  "n_test_cases": 246,
+  "hours": 2.71,
+  "dice_WT": 0.932068704041223,
+  "dice_TC": 0.904522971342571,
+  "dice_ET": 0.8670357416578096,
+  "dice_mean": 0.9012091390138678
+}
