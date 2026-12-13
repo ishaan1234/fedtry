@@ -272,3 +272,45 @@ round 265/300 loss 0.1731 25s  eta 0.3h
 round 266/300 loss 0.1765 25s  eta 0.3h
 round 267/300 loss 0.1752 25s  eta 0.3h
 round 268/300 loss 0.1704 25s  eta 0.2h
+round 269/300 loss 0.1701 25s  eta 0.2h
+round 270/300 loss 0.1706 48s  eta 0.2h
+round 271/300 loss 0.1751 25s  eta 0.2h
+round 272/300 loss 0.1773 25s  eta 0.2h
+round 273/300 loss 0.1740 25s  eta 0.2h
+round 274/300 loss 0.1719 25s  eta 0.2h
+round 275/300 loss 0.1735 25s  eta 0.2h
+round 276/300 loss 0.1703 25s  eta 0.2h
+round 277/300 loss 0.1759 25s  eta 0.2h
+round 278/300 loss 0.1692 25s  eta 0.2h
+round 279/300 loss 0.1730 25s  eta 0.2h
+round 280/300 loss 0.1684 48s  eta 0.2h
+round 281/300 loss 0.1706 25s  eta 0.1h
+round 282/300 loss 0.1730 26s  eta 0.1h
+round 283/300 loss 0.1688 25s  eta 0.1h
+round 284/300 loss 0.1736 25s  eta 0.1h
+round 285/300 loss 0.1729 25s  eta 0.1h
+round 286/300 loss 0.1712 25s  eta 0.1h
+round 287/300 loss 0.1688 25s  eta 0.1h
+round 288/300 loss 0.1692 25s  eta 0.1h
+round 289/300 loss 0.1713 25s  eta 0.1h
+round 290/300 loss 0.1676 48s  eta 0.1h
+round 291/300 loss 0.1705 26s  eta 0.1h
+round 292/300 loss 0.1692 25s  eta 0.1h
+round 293/300 loss 0.1700 25s  eta 0.1h
+round 294/300 loss 0.1699 25s  eta 0.0h
+round 295/300 loss 0.1710 25s  eta 0.0h
+round 296/300 loss 0.1701 25s  eta 0.0h
+round 297/300 loss 0.1702 25s  eta 0.0h
+round 298/300 loss 0.1694 25s  eta 0.0h
+round 299/300 loss 0.1665 25s  eta 0.0h
+round 300/300 loss 0.1681 48s  eta 0.0h
+{
+  "run_name": "segresnet__site_modality__norm_local__f0__s0",
+  "n_test_cases": 259,
+  "hours": 2.32,
+  "dice_WT": 0.9101441859338356,
+  "dice_TC": 0.8318394787806385,
+  "dice_ET": 0.7331748339376666,
+  "dice_mean": 0.8250528328840467
+}
+Terminated
