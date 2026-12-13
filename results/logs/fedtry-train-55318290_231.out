@@ -284,3 +284,33 @@ round 277/300 loss 0.1003 45s  eta 0.3h
 round 278/300 loss 0.1007 45s  eta 0.3h
 round 279/300 loss 0.1024 45s  eta 0.3h
 round 280/300 loss 0.0994 64s  eta 0.3h
+round 281/300 loss 0.0962 45s  eta 0.2h
+round 282/300 loss 0.0990 45s  eta 0.2h
+round 283/300 loss 0.0993 45s  eta 0.2h
+round 284/300 loss 0.0987 45s  eta 0.2h
+round 285/300 loss 0.0978 45s  eta 0.2h
+round 286/300 loss 0.0983 45s  eta 0.2h
+round 287/300 loss 0.0979 45s  eta 0.2h
+round 288/300 loss 0.0979 45s  eta 0.2h
+round 289/300 loss 0.0990 45s  eta 0.1h
+round 290/300 loss 0.0954 64s  eta 0.1h
+round 291/300 loss 0.0964 45s  eta 0.1h
+round 292/300 loss 0.0981 45s  eta 0.1h
+round 293/300 loss 0.1007 45s  eta 0.1h
+round 294/300 loss 0.0994 45s  eta 0.1h
+round 295/300 loss 0.0963 45s  eta 0.1h
+round 296/300 loss 0.0988 45s  eta 0.1h
+round 297/300 loss 0.0980 45s  eta 0.0h
+round 298/300 loss 0.0993 45s  eta 0.0h
+round 299/300 loss 0.0967 45s  eta 0.0h
+round 300/300 loss 0.0993 63s  eta 0.0h
+{
+  "run_name": "segresnet-bn__site__fedavg__f4__s0",
+  "n_test_cases": 241,
+  "hours": 3.94,
+  "dice_WT": 0.9307294363407252,
+  "dice_TC": 0.8801281497693053,
+  "dice_ET": 0.8564356639413788,
+  "dice_mean": 0.8890977500171364
+}
+Terminated
