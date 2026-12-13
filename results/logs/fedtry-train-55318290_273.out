@@ -1,0 +1,1 @@
+task 273: --split norm_local --het site_modality --fold 1 --arch segresnet
