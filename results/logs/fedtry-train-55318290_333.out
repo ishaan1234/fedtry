@@ -1,1 +1,5 @@
 task 333: --split fedavg --algo ditto --prox_mu 1 --het site --fold 1
+staged data/fets2022_prep (34 GB) to local disk in 150 s
+run site__ditto1__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
