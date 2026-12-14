@@ -1,0 +1,9 @@
+{
+  "run_name": "site_modality__fedprox0.01+ft30__f1__s0",
+  "n_test_cases": 255,
+  "hours": 2.16,
+  "dice_WT": 0.8809801223843121,
+  "dice_TC": 0.7941632643925947,
+  "dice_ET": 0.6942090685269989,
+  "dice_mean": 0.7897841517679687
+}
