@@ -1,0 +1,22 @@
+task 323: --split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 1
+staged data/fets2022_prep (34 GB) to local disk in 161 s
+run site__fedprox0.01+ft30__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 1.1671 63s  eta 5.2h
+round 2/300 loss 0.6527 20s  eta 3.5h
+round 3/300 loss 0.4216 20s  eta 2.8h
+round 4/300 loss 0.3419 20s  eta 2.5h
+round 5/300 loss 0.3059 20s  eta 2.4h
+round 6/300 loss 0.2835 20s  eta 2.2h
+round 7/300 loss 0.2679 20s  eta 2.1h
+round 8/300 loss 0.2543 20s  eta 2.1h
+round 9/300 loss 0.2463 20s  eta 2.0h
+round 10/300 loss 0.2363 41s  eta 2.1h
+round 11/300 loss 0.2254 20s  eta 2.1h
+round 12/300 loss 0.2183 20s  eta 2.0h
+round 13/300 loss 0.2124 20s  eta 2.0h
+round 14/300 loss 0.2062 20s  eta 2.0h
+round 15/300 loss 0.2002 20s  eta 1.9h
+round 16/300 loss 0.1970 20s  eta 1.9h
+round 17/300 loss 0.1940 20s  eta 1.9h
