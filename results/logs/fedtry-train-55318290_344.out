@@ -3,3 +3,14 @@ staged data/fets2022_prep (34 GB) to local disk in 188 s
 run site__centralized__f2__s0: 23 sites, 800 train / 201 val / 250 test cases, device cuda
 model dynunet: 22.6M parameters, 0 running-statistics buffers
 split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 0.6169 62s  eta 5.1h
+round 2/300 loss 0.2906 20s  eta 3.4h
+round 3/300 loss 0.2563 20s  eta 2.8h
+round 4/300 loss 0.2344 20s  eta 2.5h
+round 5/300 loss 0.2146 20s  eta 2.3h
+round 6/300 loss 0.2128 20s  eta 2.2h
+round 7/300 loss 0.1962 20s  eta 2.1h
+round 8/300 loss 0.1875 20s  eta 2.0h
+round 9/300 loss 0.1795 20s  eta 2.0h
+round 10/300 loss 0.1786 39s  eta 2.1h
+round 11/300 loss 0.1795 20s  eta 2.1h
