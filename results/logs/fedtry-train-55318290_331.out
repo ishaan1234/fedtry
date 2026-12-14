@@ -1,0 +1,1 @@
+task 331: --split fedavg --algo ditto --prox_mu 0.1 --het site --fold 4
