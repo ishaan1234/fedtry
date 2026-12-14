@@ -6,3 +6,11 @@ split fedavg: 60 shared tensors, 0 local tensors
 round 1/300 loss 1.1667 57s  eta 4.7h
 round 2/300 loss 0.6533 20s  eta 3.2h
 round 3/300 loss 0.4253 20s  eta 2.7h
+round 4/300 loss 0.3421 20s  eta 2.4h
+round 5/300 loss 0.3023 20s  eta 2.3h
+round 6/300 loss 0.2783 20s  eta 2.2h
+round 7/300 loss 0.2685 20s  eta 2.1h
+round 8/300 loss 0.2533 20s  eta 2.0h
+round 9/300 loss 0.2490 20s  eta 2.0h
+round 10/300 loss 0.2389 40s  eta 2.1h
+round 11/300 loss 0.2260 20s  eta 2.0h
