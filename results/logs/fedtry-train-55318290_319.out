@@ -1,0 +1,2 @@
+task 319: --split out_local_9 --het site --fold 2
+staged data/fets2022_prep (34 GB) to local disk in 177 s
