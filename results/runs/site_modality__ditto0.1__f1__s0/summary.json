@@ -1,0 +1,9 @@
+{
+  "run_name": "site_modality__ditto0.1__f1__s0",
+  "n_test_cases": 255,
+  "hours": 3.56,
+  "dice_WT": 0.8737076496688726,
+  "dice_TC": 0.7800693057953905,
+  "dice_ET": 0.6765128312265106,
+  "dice_mean": 0.7767632622302579
+}
