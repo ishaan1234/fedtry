@@ -4,3 +4,7 @@ run site__ditto0.1__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, devi
 model dynunet: 22.6M parameters, 0 running-statistics buffers
 split fedavg: 60 shared tensors, 0 local tensors
 round 1/300 loss 1.1569 85s  eta 7.1h
+round 2/300 loss 0.6394 40s  eta 5.2h
+round 3/300 loss 0.4156 41s  eta 4.6h
+round 4/300 loss 0.3402 41s  eta 4.3h
+round 5/300 loss 0.3025 41s  eta 4.1h
