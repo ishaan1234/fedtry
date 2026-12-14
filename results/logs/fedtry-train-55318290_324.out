@@ -1,0 +1,1 @@
+task 324: --split fedavg --algo fedprox --prox_mu 0.01 --finetune_epochs 30 --het site --fold 2
