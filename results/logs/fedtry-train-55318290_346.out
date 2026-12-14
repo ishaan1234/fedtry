@@ -1,0 +1,1 @@
+task 346: --split fedavg --algo centralized --het site --fold 4
