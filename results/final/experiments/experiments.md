@@ -52,9 +52,36 @@ Trend of Δ with training cases (Spearman over the cap levels, cap as rank; few 
 - `norm_local`: rho = +0.83 (p = 0.042)
 - `out_local_1`: rho = +0.71 (p = 0.111)
 
-## Size experiment: controls
+## Size experiment: controls for SGD steps and aggregation weight
 
-No runs yet.
+Δ = method minus FedAvg+ft under the same cap and control, on the capped hospitals' test cases (folds with runs under every control shown). 'none' is the plain cap from the table above.
+
+| Cap | Method | Control | Cases | Dice | Δ vs FedAvg+ft | p |
+| --: | --- | --- | --: | --: | --: | --: |
+| 5 | `decoder_local` | none | 537 | 0.7115 | -0.0847 | 1.2e-79 |
+| 5 | `decoder_local` | both | 537 | 0.8013 | -0.0455 | 1.6e-48 |
+| 5 | `fedavg+ft` | none | 537 | 0.7961 |  |  |
+| 5 | `fedavg+ft` | steps | 537 | 0.8438 |  |  |
+| 5 | `fedavg+ft` | weight | 537 | 0.7485 |  |  |
+| 5 | `fedavg+ft` | both | 537 | 0.8469 |  |  |
+| 5 | `local` | none | 537 | 0.6687 | -0.1274 | 2.3e-82 |
+| 5 | `local` | steps | 537 | 0.7898 | -0.0540 | 7.0e-34 |
+| 5 | `local` | weight | 537 | 0.6687 | -0.0798 | 1.6e-77 |
+| 5 | `local` | both | 537 | 0.7914 | -0.0555 | 3.2e-55 |
+| 5 | `norm_local` | none | 537 | 0.7914 | -0.0047 | 1.5e-05 |
+| 5 | `norm_local` | both | 537 | 0.8365 | -0.0104 | 3.2e-09 |
+| 5 | `out_local_1` | none | 537 | 0.7918 | -0.0044 | 0.007 |
+| 5 | `out_local_1` | both | 537 | 0.8422 | -0.0047 | 7.7e-10 |
+| 20 | `decoder_local` | none | 537 | 0.8012 | -0.0049 | 1.7e-05 |
+| 20 | `decoder_local` | both | 537 | 0.8621 | -0.0188 | 5.8e-32 |
+| 20 | `fedavg+ft` | none | 537 | 0.8061 |  |  |
+| 20 | `fedavg+ft` | both | 537 | 0.8809 |  |  |
+| 20 | `local` | none | 537 | 0.7959 | -0.0101 | 0.003 |
+| 20 | `local` | both | 537 | 0.8487 | -0.0322 | 5.0e-38 |
+| 20 | `norm_local` | none | 537 | 0.8060 | -0.0001 | 0.022 |
+| 20 | `norm_local` | both | 537 | 0.8746 | -0.0063 | 1.5e-06 |
+| 20 | `out_local_1` | none | 537 | 0.8046 | -0.0015 | 0.105 |
+| 20 | `out_local_1` | both | 537 | 0.8819 | +0.0010 | 0.112 |
 
 ## Parameter-matched pair (128 local parameters each)
 

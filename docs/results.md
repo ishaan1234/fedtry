@@ -128,6 +128,38 @@ The splits that cost small hospitals little save no communication; the ones that
 All p < 10⁻³ unless marked n.s. Prediction (written into `experiment_tests.py` before the runs): the gap falls under intensity shift and
 rises under annotation shift. The first half held; the second did not.
 
+## 7. Round 3: size controls, PLayer-FL, fusion, normalization, baselines
+
+Sources: `experiments/experiments.md` (size controls), `prefix_space.md`, `controls.md` (seed 0 for every network),
+`brats_both_seeds/summary.md` (baselines). Dice differences per test case, paired Wilcoxon.
+
+**Size controls** (two large hospitals capped; Δ against FedAvg + ft on their test cases, folds 0–2):
+
+| Cap | Kept local | Plain cap | Steps held | Weight held | Both held |
+| --: | --- | --: | --: | --: | --: |
+| 5 | everything | −0.127 | −0.054 | −0.080 | −0.055 |
+| 5 | decoder | −0.085 | | | −0.046 |
+| 5 | normalization | −0.005 | | | −0.010 |
+| 5 | head | −0.004 | | | −0.005 |
+| 20 | everything | −0.010 | | | −0.032 |
+| 20 | decoder | −0.005 | | | −0.019 |
+
+All non-blank cells p < 0.01 except the head at 20 cases. With the aggregation weight alone held, the fully local model is unchanged
+(it shares nothing); FedAvg + ft gets worse, because 5 cases then carry a large hospital's weight.
+
+**PLayer-FL** (rule threshold 2; it chose `out_local_2` in every fold and setting):
+
+| Setting | PLayer-FL | Best prefix (val) | Best overall (val) | FedAvg + ft |
+| --- | --: | --: | --: | --: |
+| Real hospitals, all sequences | 0.8818 | 0.8909 (head) | 0.8909 (head) | 0.8887 |
+| Shuffled, sequences missing | 0.7921 | 0.7939 | 0.8007 (normalization) | 0.8022 |
+| Real hospitals, sequences missing | 0.7894 | 0.7853 | 0.7968 (normalization / stem) | 0.7973 |
+
+**Networks** (seed 0): late fusion, batch norm and SegResNet in `controls.md`; summary in README findings 9 and 10.
+
+**Baselines, real hospitals:** centralized 0.9003 and centralized + ft 0.9016 (+0.011 and +0.012 over FedAvg + ft, 23/23
+hospitals); FedRep-style 0.8905; FedProx + ft 0.8894; FedAvg + ft 0.8894; Ditto λ = 1 0.8889, λ = 0.1 0.8836; PLayer-FL 0.8818.
+
 ## Reproduction of the published benchmark
 
 FedAvg + local fine-tuning on fold 0: mean Dice 0.894 (WT 0.922, TC 0.897, ET 0.862) against 0.895 (0.924, 0.900, 0.861) for local fine-tuning in
@@ -143,6 +175,7 @@ Manthe et al., *Medical Image Analysis* 2024. On KiTS, FedAvg reaches 0.734 mean
 | First KiTS grid | Tumour Dice 0.000 on every case (random patches rarely contained kidney). Rerun with foreground oversampling and 10 local epochs per round (tag `fg`); the first runs are excluded from every table. |
 | ISLES "hospitals" | No centre labels are released; cases are grouped by scanner from DICOM metadata, and 106 of 250 have none. |
 | A local head absorbs a hospital's annotation style (prediction for `shift.txt`) | The opposite: with labels dilated or eroded per hospital, the head loses to the stem (−0.018, −0.032) and the stem and normalization beat FedAvg + ft. |
+| Personalization moves to the fusion stage in a late-fusion network (hypothesis for `fusion.txt`) | It does not: the head/stem shift persists at half the size, and a local fusion block is 0.003–0.004 below FedAvg + ft. |
 | With sequences missing, the stem beats the head | Holds in the main draw of who lacks which sequence, not in two redraws (−0.011, +0.017 at 8 cases, n.s.). What replicates is that the head's advantage disappears. |
 
 ## Corrections after review
