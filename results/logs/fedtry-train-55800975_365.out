@@ -304,3 +304,12 @@ round 297/300 loss 0.2262 40s  eta 0.0h
 round 298/300 loss 0.2252 41s  eta 0.0h
 round 299/300 loss 0.2289 41s  eta 0.0h
 round 300/300 loss 0.2256 59s  eta 0.0h
+{
+  "run_name": "site_modality__ditto1__f3__s0",
+  "n_test_cases": 246,
+  "hours": 3.57,
+  "dice_WT": 0.9019185007911619,
+  "dice_TC": 0.7944992797432171,
+  "dice_ET": 0.6990631035739467,
+  "dice_mean": 0.7984936280361087
+}
