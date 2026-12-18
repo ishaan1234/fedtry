@@ -1,0 +1,9 @@
+{
+  "run_name": "site_modality__centralized__f2__s0",
+  "n_test_cases": 250,
+  "hours": 1.82,
+  "dice_WT": 0.9182617745990483,
+  "dice_TC": 0.8214795633660089,
+  "dice_ET": 0.7250094671439045,
+  "dice_mean": 0.8215836017029872
+}
