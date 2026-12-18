@@ -1,0 +1,1 @@
+task 372: --split fedavg --algo centralized --het site_modality --fold 0
