@@ -1,1 +1,17 @@
 task 376: --split fedavg --algo centralized --het site_modality --fold 4
+staged data/fets2022_prep (34 GB) to local disk in 64 s
+run site_modality__centralized__f4__s0: 23 sites, 807 train / 203 val / 241 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
+round 1/300 loss 0.7562 55s  eta 4.6h
+round 2/300 loss 0.5048 20s  eta 3.1h
+round 3/300 loss 0.4545 20s  eta 2.6h
+round 4/300 loss 0.4274 20s  eta 2.4h
+round 5/300 loss 0.4006 20s  eta 2.2h
+round 6/300 loss 0.3857 20s  eta 2.1h
+round 7/300 loss 0.3701 20s  eta 2.1h
+round 8/300 loss 0.3662 20s  eta 2.0h
+round 9/300 loss 0.3580 20s  eta 1.9h
+round 10/300 loss 0.3515 40s  eta 2.1h
+round 11/300 loss 0.3277 20s  eta 2.0h
+round 12/300 loss 0.3236 20s  eta 2.0h
