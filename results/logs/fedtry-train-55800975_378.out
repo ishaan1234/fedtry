@@ -1,1 +1,5 @@
 task 378: --split fedavg --algo centralized --finetune_epochs 30 --het site_modality --fold 1
+staged data/fets2022_prep (34 GB) to local disk in 152 s
+run site_modality__centralized+ft30__f1__s0: 23 sites, 797 train / 199 val / 255 test cases, device cuda
+model dynunet: 22.6M parameters, 0 running-statistics buffers
+split fedavg: 60 shared tensors, 0 local tensors
