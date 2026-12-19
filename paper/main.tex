@@ -1,0 +1,376 @@
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\sisetup{detect-all}
+\graphicspath{{../results/final/figures/}}
+\newcommand{\ft}{\textsc{ft}}
+
+\journal{Medical Image Analysis}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When, where and why to personalize: reconciling conflicting findings in federated medical image segmentation}
+
+% Check the name and affiliation; add an e-mail address with \ead{...}.
+\author{Ishaan Gupta}
+\address{University of Florida, Gainesville, FL, USA}
+
+\begin{abstract}
+Hospitals that train a segmentation network together by federated learning can keep part of it local, so that the model fits their own scanners and patients. Published methods keep different parts local and disagree about what works, but they also differ in data, networks and baselines. We ran a controlled study that changes one factor at a time. On brain tumour MRI from 23 hospitals (FeTS 2022), with replications on kidney CT (KiTS19) and stroke MRI (ISLES 2022), we compared 25 ways of dividing a 3D U-Net into shared and local blocks under three kinds of difference between hospitals. Where to personalize depended on what differed. With all four MRI sequences, a local output layer beat a local input layer at 22 of 23 hospitals. When hospitals lacked some sequences, this advantage disappeared in each of three random assignments. Keeping large blocks local cost a hospital with eight training cases 0.17 Dice on brain MRI and up to 0.23 on kidney CT, and capping the two largest hospitals at five cases showed that about half of this cost comes from fewer training steps and half from less data. No method that personalizes during training, including FedBN, FedRep, Ditto, FedProx and PLayer-FL, beat federated averaging followed by local fine-tuning, which itself stayed 0.011 to 0.020 Dice below training on pooled data. The design also explains earlier disagreements: FedBN beats plain averaging but not fine-tuning, PLayer-FL is limited by its selection rule or by its prefix-only search space depending on the setting, and fusing the sequences later halves the effect of missing sequences without moving the best place to personalize. Fine-tuning a shared model is the right default.
+\end{abstract}
+
+\begin{keyword}
+Federated learning \sep Personalization \sep Medical image segmentation \sep Missing modalities \sep Brain tumour
+\end{keyword}
+
+\end{frontmatter}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Segmentation networks for medical images need training data from many hospitals, but scans rarely leave the hospital that acquired them. Federated learning offers a way around this: each hospital trains a copy of the model on its own scans, and a server averages the copies into one shared model, so that only weights travel \citep{mcmahan2017,sheller2020,rieke2020}. The Federated Tumor Segmentation initiative used this approach to train brain tumour models across dozens of institutions \citep{pati2022}.
+
+A single shared model has a known weakness. Hospitals differ in their scanners, their patients and their annotators, and in brain imaging they often differ in which MRI sequences they acquire at all. One set of weights cannot fit every hospital equally well. Personalized federated learning answers this by letting each hospital keep part of the network local while the rest is averaged. The methods differ mainly in which part they keep. FedPer and FedRep keep the output layers \citep{arivazhagan2019,collins2021}, LG-FedAvg keeps the input layers \citep{liang2020}, and FedBN keeps the normalization layers \citep{li2021fedbn}. Methods built for missing modalities encode each modality separately and keep a fusion stage local \citep{dai2024,liu2026,mr2026}. PLayer-FL chooses which layers to share from a score computed after one epoch of training \citep{elhussein2025}.
+
+These methods are hard to compare because each was tested in its own setting. FL-MedSegBench reports FedBN as one of the strongest methods across nine segmentation tasks \citep{zhu2026}. \citet{manthe2024} found, on brain tumour data from 23 hospitals, that simple local fine-tuning of a federated model was hard to beat. FedMEPD and BLOSSOM report large gains from personalizing the fusion stage when modalities are missing \citep{liu2026,mr2026}. Each study changes the network, the data, the hospitals and the baseline at the same time, so a reader cannot tell whether a result comes from where the network was personalized or from something else. Small hospitals add a further complication. FL-MedSegBench excludes the FeTS institutions with 30 or fewer patients, yet small hospitals are the ones that federated learning is meant to help, and they are also the ones with the least data to fit a local block.
+
+In this paper we hold everything fixed except one factor at a time. We use one network, one training recipe and one evaluation protocol, and we vary where the network is personalized, what differs between hospitals, how much data a hospital has, how the network fuses its inputs and which normalization it uses. Our main dataset is FeTS 2022, with 1,251 brain tumour cases from 23 hospitals that hold between 4 and 511 cases each. We repeat the main tests on kidney CT from KiTS19 and stroke MRI from ISLES 2022. We compare every method with federated averaging followed by local fine-tuning. Fine-tuning is itself a form of personalization, but it happens after federated training ends. Our question is narrower than whether personalization helps. We ask whether keeping part of the network local during federated training helps, and if so, where.
+
+Our results support four claims. First, the best place to personalize depends on what differs between hospitals (Section~\ref{sec:where}). With real hospitals and all four MRI sequences, a local output layer beats a local input layer at 22 of 23 hospitals. When the same hospitals lack some sequences, that advantage disappears, and it does so in each of three random assignments of the missing sequences. Second, keeping large blocks local harms small hospitals (Section~\ref{sec:size}). On brain MRI, a fully local model costs a hospital with eight training cases 0.17 Dice against fine-tuning. Capping the two largest hospitals at five cases reproduces this cost, and controls for the number of training steps show that about half of it comes from fewer steps and half from less data. Third, no method that personalizes during training beats federated averaging followed by fine-tuning (Section~\ref{sec:baselines}). This holds for FedBN, FedRep, Ditto, FedProx and PLayer-FL, while fine-tuning in turn stays 0.011 to 0.020 Dice below training on pooled data. Fourth, the same design explains three earlier disagreements (Section~\ref{sec:explain}). FedBN beats plain averaging but not fine-tuning. PLayer-FL fails for different reasons depending on whether sequences are missing. Fusing the sequences later in the network halves the effect of missing sequences but does not move the best place to personalize. Together these results give a simple rule for practice: train one shared model and fine-tune it at each hospital, and if some personalization during training is wanted, keep it to small blocks chosen for the kind of difference expected.
+
+% ---------------------------------------------------------------------------
+\section{Study design}
+\label{sec:design}
+
+\subsection{Network, blocks and federated training}
+
+We use the 3D U-Net of \citet{manthe2024}, implemented as the DynUNet of MONAI \citep{cardoso2022,isensee2021}. It has five resolution levels with 32 to 512 channels, two $3\times3\times3$ convolutions per level, instance normalization and leaky ReLU activations, and 22.6 million parameters. We made one change: the normalization layers have a learnable scale and shift, so that keeping them local changes something. We divide the network into ten blocks in the order in which data flows through it (Fig.~\ref{fig:splits}). The stem holds the two full-resolution convolutions that see the raw input. Three encoder stages and a bottleneck follow, then four decoder stages, and finally the head, a $1\times1\times1$ convolution with 99 parameters that turns features into one output per tumour region.
+
+Training runs in rounds. In each round, every hospital starts from the current shared blocks and its own copy of the local blocks, and trains the whole network for one pass over its training cases. The server then averages the shared blocks, weighting each hospital by its number of training cases \citep{mcmahan2017}. Local blocks never leave the hospital. After training, each hospital uses its own local blocks together with the shared blocks from the round in which its validation score was highest.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig0_splits.pdf}
+\caption{The ten blocks of the network and the main ways of dividing them between shared and local. Each row is one split; the prefix row shows the family that PLayer-FL searches, in which the first blocks are shared and the rest are local. Local normalization keeps only the normalization layers of every block local (thin stripe).}
+\label{fig:splits}
+\end{figure}
+
+\subsection{Splits}
+
+We call the set of blocks that a hospital keeps local a split. We study 25 named splits, of which 22 differ on this network. The main ones are plain FedAvg (nothing local), a local head, a local stem, local normalization (every normalization layer local, as in FedBN), a local encoder (stem to bottleneck), a local decoder (the four decoder stages and the head) and a fully local model (nothing shared). Two families extend these. A split that keeps the last $k$ blocks local shares a prefix of the network. With $k$ from 1 to 9, plus FedAvg and the fully local model, this family covers every split that PLayer-FL can choose. Keeping the first $k$ blocks local gives the mirror family. Finally, a matched pair keeps only the normalization layers of the stem, or only those of the last decoder stage, local. Each member of the pair has exactly 128 local parameters, which lets us test where personalization happens while holding its size fixed. Any split can be followed by local fine-tuning, which we write as +\ft.
+
+\subsection{Data and the differences between hospitals}
+
+\textbf{Brain tumours.} FeTS 2022 contains the 1,251 training cases of BraTS 2021 \citep{baid2021,pati2021fets}, each with four MRI sequences (T1, contrast-enhanced T1, T2 and FLAIR) and labels for three nested regions: whole tumour, tumour core and enhancing tumour. We use the official partition into 23 institutions, which hold between 4 and 511 cases; the two largest hold 893 of the 1,251 cases. We preprocess as \citet{manthe2024} do: we crop each case to the brain, normalize each sequence to zero mean and unit variance inside the brain, and pad to at least $128^3$ voxels.
+
+We create three kinds of difference between hospitals from these data. With \emph{real hospitals}, each institution keeps its own cases and all four sequences, so hospitals differ in scanners, patients and annotators. With \emph{real hospitals and missing sequences}, the same institutions also lack some sequences. Taken in a random order, the hospitals hold four, three, two or one sequence in turn, so that each count covers about a quarter of them, and the sequences each hospital holds are drawn at random. Missing sequences are set to zero during training and testing. With \emph{shuffled hospitals and missing sequences}, cases are dealt out at random to hospitals of the same sizes, so the only systematic difference between hospitals is which sequences they hold. A fourth arrangement, shuffled hospitals with all sequences, is the blank background for the injected differences described in Section~\ref{sec:controls}.
+
+\textbf{Kidney tumours.} We use the six hospitals of Fed-KiTS2019 from FLamby \citep{terrail2022,heller2021}, which hold 96 contrast-enhanced CT scans between them (12 to 30 each). Following nnU-Net \citep{isensee2021}, we resample to 1.5\,mm, clip intensities and evaluate the kidney with tumour and the tumour alone. Because tumours are small, a third of the training patches are centred on kidney or tumour, and each hospital trains for ten passes per round. With a single input channel, only the real-hospital setting applies.
+
+\textbf{Stroke lesions.} ISLES 2022 contains 250 cases with DWI, ADC and FLAIR sequences \citep{hernandez2022}. The release does not say which centre each case comes from, so we group cases by scanner model from the image metadata. This gives four groups with test cases. We call them hospitals for brevity, but they are scanner groups, and one of them collects the 106 cases without metadata. We resample to 1.5\,mm and use all three settings.
+
+\subsection{Training and evaluation}
+
+All runs use the same recipe, taken from \citet{manthe2024}. Training lasts 300 rounds of SGD with Nesterov momentum 0.9 and a learning rate of 0.01, decayed by a factor of 0.995 per round. Batches hold four patches of $128^3$ voxels, the loss is the sum of a Dice loss and binary cross-entropy, gradients are clipped at norm 12, and the patches are augmented with flips, noise, scaling and contrast changes. Weight decay is $10^{-5}$. Each hospital is validated every ten rounds. Fine-tuning trains the whole model for 30 passes over the hospital's training cases at learning rate 0.001 and keeps the pass with the best validation score, or the federated model if no pass improves on it.
+
+We use five-fold cross-validation drawn inside each hospital, so that every case is tested exactly once. In each fold, a fifth of each hospital's cases form its test set and a fifth of the remainder its validation set. We report Dice per region and its mean over regions, and the 95th percentile Hausdorff distance in millimetres, computed on whole volumes with sliding-window inference. The main BraTS methods were trained with two random seeds, and the other experiments with one. In all, the study comprises 1,286 runs and about 2,200 GPU hours on NVIDIA B200 GPUs.
+
+Our pipeline reproduces the published benchmark. On fold 0, FedAvg followed by fine-tuning reaches a mean Dice of 0.894 (whole tumour 0.922, tumour core 0.897, enhancing tumour 0.862), against 0.895 (0.924, 0.900, 0.861) for local fine-tuning in \citet{manthe2024}. On KiTS, FedAvg reaches 0.734 (kidney 0.925, tumour 0.544), in line with the FLamby baselines.
+
+\subsection{Controlled experiments}
+\label{sec:controls}
+
+\textbf{Hospital size.} The two largest BraTS hospitals (511 and 382 cases) are capped at 5, 10, 20, 40 or 80 training cases while the other 21 keep all of theirs, on folds 0 to 2. A cap changes three things at once: the hospital has less information, it takes fewer SGD steps per round, and it gets a smaller weight when the server averages. We therefore repeat the caps at 5 and 20 cases with the number of steps, the averaging weight, or both, held at their uncapped values. To hold the steps, the capped hospital cycles through its few cases until it has taken as many steps as before.
+
+\textbf{Injected differences.} Starting from shuffled hospitals with all sequences, we add one difference per run, on folds 0 to 2. An intensity difference gives each hospital its own linear recalibration of each sequence inside the brain, with scale $e^{a}$ and offset $b$ drawn from normal distributions with standard deviation 0.3 or 0.6. An annotation difference gives each hospital its own boundary style: every label is dilated or eroded by $r$ voxels, with $r$ drawn from $\{-R,\dots,R\}$ for $R=2$ or 4. Both differences apply to a hospital's training, validation and test data alike.
+
+\textbf{Missing-sequence assignments.} To check that results with missing sequences do not hinge on one random draw of who lacks what, we repeat the main splits with two further assignments, on folds 0 to 2.
+
+\textbf{Fusion point.} Our network fuses the sequences at its first convolution. Methods for missing modalities instead give each modality its own encoder \citep{havaei2016,dai2024,liu2026,mr2026}. We built a late-fusion version of the same network. In it, each sequence has its own stem and three encoder stages at half width. At every resolution, a learned fusion block ($1\times1\times1$ convolution, normalization and activation) combines the mean and the maximum of the features of the sequences present. The bottleneck, decoder and head are unchanged. With half-width encoders, the late-fusion network has 22.7 million parameters, almost exactly as many as the original, so the main difference is the fusion point. It adds one split, a local fusion block.
+
+\textbf{Architecture and normalization.} To separate the effect of the architecture from that of the normalization, we train four networks: DynUNet and SegResNet \citep{myronenko2019}, each with instance or batch normalization. SegResNet is built with the same five levels and channel widths and is mapped onto the same ten blocks (33.1 million parameters). With batch normalization, the running statistics travel with their layer: they are averaged when the layer is shared and stay at the hospital when it is local, so local normalization is FedBN as originally defined \citep{li2021fedbn}.
+
+\textbf{Other methods.} FedProx adds a proximal term with $\mu=0.01$ to the local loss and is followed by fine-tuning \citep{li2020fedprox}. Ditto trains a global FedAvg model and, at each hospital, a personal model pulled towards it with $\lambda=0.1$ or 1 \citep{li2021ditto}. FedRep keeps the head local and alternates, in each round, between training the head with the rest frozen and the rest with the head frozen \citep{collins2021}. Our version of PLayer-FL follows the published rule \citep{elhussein2025}. Each hospital trains one epoch from the common initialization; we compute, per block, the sum of $(\theta\cdot\nabla\theta)^2$ divided by the number of parameters, sum it over hospitals and accumulate it from input to output. The shared prefix ends at the first block $p$ for which the cumulative score jumps by more than a factor $t=2$ at block $p+1$; we also record the choice for $t=1.5$, 3 and 5. Finally, a centralized model trained on the pooled data of all hospitals, with and without fine-tuning, gives the level that federated training could reach if data could move.
+
+\subsection{Statistics}
+
+Each test case contributes one number per method: its Dice averaged over seeds. All comparisons pair methods on the same cases. We use two-sided Wilcoxon signed-rank tests \citep{wilcoxon1945} with Holm correction within each setting \citep{holm1979}, and we count the hospitals at which one method's mean Dice is higher than another's. Because the two largest hospitals hold most of the cases, a plain average over cases mostly describes them. For the main claims we also fit linear mixed models with one row per test case and a random intercept per hospital \citep{seabold2010}. The models include hospital size as the base-2 logarithm of its number of training cases, centred at eight cases, so the intercept estimates the effect at a small hospital and the slope gives the change per doubling of size. Differences between settings are taken within case before modelling. Unless stated otherwise, Dice is on a scale from 0 to 1, and intervals are 95\% confidence intervals.
+
+% ---------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Fine-tuning a shared model is hard to beat}
+\label{sec:main}
+
+Table~\ref{tab:main} gives the main results on BraTS. In all three settings, the best federated method is FedAvg followed by fine-tuning, or lies within 0.002 Dice of it. With real hospitals and all sequences, a local head is the only split that edges ahead of fine-tuning. It gains 0.0006 Dice and is better at 13 of 23 hospitals. A local head followed by fine-tuning gains 0.0012 Dice, which is not significant. Every larger local block does worse, and a fully local model loses 0.031 Dice. When sequences are missing, fine-tuning matters more. With real hospitals it adds 0.019 Dice to plain FedAvg, and the best splits without fine-tuning, local normalization and a local stem, stay 0.003 and 0.004 Dice behind it.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Mean Dice over all 1,251 BraTS test cases (seeds averaged). $\Delta$: difference from FedAvg+\ft; hospitals: number of the 23 hospitals where the method's mean Dice is higher than that of FedAvg+\ft. n.s.: not significant after Holm correction (paired Wilcoxon tests); all other differences are significant. Centralized: one model trained on the pooled data.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Real hospitals} & \multicolumn{2}{c}{Shuffled, missing sequences} & \multicolumn{2}{c}{Real, missing sequences} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Split & Dice & $\Delta$ (hospitals) & Dice & $\Delta$ (hospitals) & Dice & $\Delta$ (hospitals) \\
+\midrule
+FedAvg & 0.886 & $-0.004$ (7) & 0.794 & $-0.010$ (4) & 0.780 & $-0.018$ (3) \\
+FedAvg+\ft & 0.889 & & 0.803 & & 0.799 & \\
+Local head & 0.890 & $+0.001$ (13) & 0.794 & $-0.009$ (5) & 0.783 & $-0.016$ (4) \\
+Local head+\ft & 0.891 & $+0.001$ n.s. (16) & 0.803 & $0.000$ (8) & 0.796 & $-0.003$ n.s. (7) \\
+Local stem & 0.880 & $-0.010$ (0) & 0.792 & $-0.012$ (4) & 0.795 & $-0.004$ n.s. (4) \\
+Local normalization & 0.888 & $-0.002$ (4) & 0.801 & $-0.002$ (6) & 0.796 & $-0.003$ (4) \\
+Local encoder & 0.874 & $-0.016$ (0) & 0.779 & $-0.024$ (1) & 0.790 & $-0.009$ n.s. (4) \\
+Local decoder & 0.874 & $-0.015$ (1) & 0.777 & $-0.027$ (1) & 0.775 & $-0.024$ (1) \\
+Fully local & 0.858 & $-0.031$ (0) & 0.761 & $-0.043$ (2) & 0.770 & $-0.028$ (2) \\
+\midrule
+Centralized & 0.900 & $+0.011$ (23) & & & 0.818 & $+0.020$ (22) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The averages in Table~\ref{tab:main} are dominated by the two largest hospitals, which hold most of the test cases. The following sections look at individual hospitals and at hospital size.
+
+\subsection{What differs between hospitals decides where to personalize}
+\label{sec:where}
+
+The clearest effect of the setting concerns the two smallest blocks, the head and the stem. Table~\ref{tab:headstem} gives the difference in Dice between a local head and a local stem, estimated by the mixed model. With real hospitals and all sequences, the local head is better by 0.041 Dice over all cases and by 0.047 at a hospital with eight training cases. It is better at 22 of 23 hospitals, and this holds separately for each of the two seeds (Fig.~\ref{fig:headstem}). The same pattern appears on kidney CT, where the head is better by 0.045 Dice at all six hospitals, and on stroke MRI, where it is better by 0.109 at a group with eight training cases, though not significantly over all cases (0.069, $p=0.14$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Local head minus local stem (Dice), from mixed models with a random intercept per hospital. ``All cases'' weights every test case equally; ``at 8 cases'' is the estimate for a hospital with eight training cases. The change between settings is taken within each case.}
+\label{tab:headstem}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+Data & Setting & All cases & At 8 cases \\
+\midrule
+BraTS & Real hospitals & $+0.041$ [$+0.024$, $+0.058$] & $+0.047$ [$+0.032$, $+0.063$] \\
+BraTS & Shuffled, missing sequences & $+0.004$ [$-0.033$, $+0.040$] & $+0.003$ [$-0.035$, $+0.042$] \\
+BraTS & Real, missing sequences & $-0.049$ [$-0.091$, $-0.007$] & $-0.054$ [$-0.098$, $-0.011$] \\
+BraTS & Change, real hospitals to real with missing & $-0.091$ [$-0.138$, $-0.044$] & $-0.101$ [$-0.148$, $-0.055$] \\
+\midrule
+KiTS & Real hospitals & $+0.045$ [$+0.014$, $+0.076$] & $+0.063$ [$+0.028$, $+0.099$] \\
+ISLES & Real hospitals (scanner groups) & $+0.069$ [$-0.023$, $+0.161$] & $+0.109$ [$+0.051$, $+0.166$] \\
+ISLES & Change, all to missing sequences & $-0.013$ [$-0.029$, $+0.004$] & $-0.021$ [$-0.078$, $+0.036$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_head_vs_stem.pdf}
+\caption{Each dot is a BraTS hospital: mean Dice of a local head minus that of a local stem, against the hospital's number of training cases (five folds, seeds averaged). With all sequences (left), the head is better at 22 of 23 hospitals. When the same hospitals lack some sequences (right), this advantage is gone.}
+\label{fig:headstem}
+\end{figure}
+
+When the same hospitals also lack some sequences, the picture changes. Taken within each case, the difference between head and stem drops by 0.091 Dice, and by 0.101 at a hospital with eight cases. In the assignment of missing sequences used in the main grid, the stem then beats the head by 0.049 Dice. We repeated the experiment with two further random assignments on three folds. The drop in the head's advantage appeared in all three assignments ($-0.095$, $-0.067$ and $-0.040$ Dice at eight cases, $p\le0.014$), but whether the stem then beat the head depended on the assignment ($-0.038$, $-0.011$ and $+0.017$, none significant on three folds). The safe conclusion is that missing sequences remove the advantage of a local head. A reversal is possible, but not guaranteed. On ISLES the drop points the same way but is small and not significant.
+
+Hospitals that hold a single sequence show why the input side matters when sequences are missing. On the 49 test cases from such hospitals, a local stem or local normalization improves Dice over plain FedAvg by 0.08 to 0.15 ($p\le0.012$) and comes within 0.03 of fine-tuning.
+
+The location of the local block matters even when its size is fixed. The matched pair keeps 128 parameters local in both cases: the normalization layers of the stem or those of the last decoder stage. The stem version wins in all three settings, and its lead grows as the hospitals' inputs diverge: $+0.001$ Dice with real hospitals ($p=0.023$, 13 of 23 hospitals), $+0.005$ with shuffled hospitals and missing sequences ($p=2\times10^{-6}$, 16 of 23) and $+0.010$ with real hospitals and missing sequences ($p=3\times10^{-5}$, 18 of 23).
+
+Injected differences test the reasoning behind these results, and they only partly support it. We expected an intensity difference, which enters at the input, to favour the stem, and an annotation difference, which concerns the output, to favour the head. The first prediction held. On shuffled hospitals with no injected difference, the head beats the stem by 0.014 Dice. An intensity difference of strength 0.3 cuts this lead to 0.009, and one of strength 0.6 to 0.001. The second prediction failed. An annotation difference reversed the gap, to $-0.018$ Dice for boundaries moved by up to two voxels and $-0.032$ for up to four, with $p<10^{-22}$ in both cases. Under the smaller annotation difference, the local stem and local normalization beat FedAvg with fine-tuning by 0.020 Dice ($p<10^{-32}$). This is the only condition in the whole study in which personalization during training beats fine-tuning. A likely explanation, which we have not tested, is that what matters is whether the local block can represent the hospital's difference. The head is a $1\times1\times1$ convolution with 99 parameters and cannot move a boundary in space. The stem's full-resolution $3\times3\times3$ convolutions feed the last decoder stage through a skip connection and can.
+
+\subsection{Keeping large blocks local harms small hospitals}
+\label{sec:size}
+
+Large local blocks cost little at large hospitals and a lot at small ones. Table~\ref{tab:cost} gives the cost of each local block against FedAvg with fine-tuning at a hospital with eight training cases. On BraTS with real hospitals, a fully local model costs 0.167 Dice, a local decoder 0.096 and a local encoder 0.075, while local normalization costs 0.007 and a local head nothing measurable. For the large blocks the cost shrinks with each doubling of hospital size, by 0.045 Dice for the fully local model. On KiTS a local encoder, decoder or full model costs small hospitals 0.17 to 0.23 Dice, and on ISLES with missing sequences 0.12 to 0.21. Figure~\ref{fig:size} shows the same pattern by size group. Heavy personalization thus widens the gap between large and small hospitals.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cost of each local block against FedAvg+\ft{} at a hospital with eight training cases (Dice; mixed model per method). Slope: change per doubling of hospital size (BraTS, real hospitals). n.s.: not significant at $p<0.05$. $^{\dagger}$Confidence interval not estimable.}
+\label{tab:cost}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Kept local & BraTS, real & Slope & BraTS, real, missing & KiTS & ISLES, real, missing \\
+\midrule
+Normalization & $-0.007$ & $+0.001$ (n.s.) & $-0.021$ & $-0.031$ & $-0.026$ (n.s.) \\
+Head & $+0.004$ (n.s.) & $-0.001$ (n.s.) & $-0.082$ & $+0.002$ (n.s.) & $-0.020$ (n.s.) \\
+Stem & $-0.043$ & $+0.010$ & $-0.027$ & $-0.051^{\dagger}$ & $-0.146$ \\
+Encoder & $-0.075$ & $+0.019$ & $-0.050$ & $-0.204$ & $-0.116$ \\
+Decoder & $-0.096$ & $+0.029$ & $-0.133$ & $-0.167$ & $-0.182$ \\
+Everything & $-0.167$ & $+0.045$ & $-0.165$ & $-0.228$ & $-0.205$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_size_cost.pdf}
+\caption{Change in Dice against FedAvg+\ft{} for each local block, by hospital size (BraTS, five folds, seeds averaged). Large local blocks cost the smallest hospitals up to about 0.3 Dice and the two largest hospitals almost nothing.}
+\label{fig:size}
+\end{figure}
+
+Small hospitals differ from large ones in more than size, so this cross-sectional result could in principle reflect something else about them. Capping the two largest hospitals removes that doubt, because their scanners, patients and annotators stay the same. Capped at five training cases, the two hospitals lose 0.125 Dice more with a fully local model, and 0.084 more with a local decoder, than when uncapped (within-case comparisons on 537 test cases, $p<10^{-74}$). At 10 cases the extra losses are 0.061 and 0.029, and from 20 cases on they are below 0.01. A local head or local normalization never loses more than 0.006 Dice from the cap.
+
+A cap reduces information, training steps and the averaging weight at once, and Table~\ref{tab:cap} separates the three. Holding the number of steps fixed cuts the cost of a fully local model at five cases from 0.127 to 0.054 Dice. Holding the averaging weight fixed leaves the fully local model unchanged, since it shares nothing, but makes FedAvg with fine-tuning worse, because five cases then carry the weight of a large hospital. With both held fixed, the remaining cost of 0.055 Dice for a fully local model and 0.046 for a local decoder is the cost of having less information ($p<10^{-47}$). About half of the size effect comes from fewer optimization steps, and half from less data. Small blocks stay cheap under every control.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The two largest BraTS hospitals capped at 5 or 20 training cases (folds 0 to 2, 537 test cases). Each cell gives the Dice difference from FedAvg+\ft{} under the same cap and control. Steps: the capped hospitals keep their uncapped number of SGD steps per round; weight: they keep their uncapped averaging weight. All differences are significant at $p<0.01$.}
+\label{tab:cap}
+\begin{tabular}{llcccc}
+\toprule
+Cap & Kept local & No control & Steps held & Weight held & Both held \\
+\midrule
+\multirow{4}{*}{5} & Everything & $-0.127$ & $-0.054$ & $-0.080$ & $-0.055$ \\
+ & Decoder & $-0.085$ & & & $-0.046$ \\
+ & Normalization & $-0.005$ & & & $-0.010$ \\
+ & Head & $-0.004$ & & & $-0.005$ \\
+\midrule
+\multirow{2}{*}{20} & Everything & $-0.010$ & & & $-0.032$ \\
+ & Decoder & $-0.005$ & & & $-0.019$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{No method that personalizes during training beats fine-tuning}
+\label{sec:baselines}
+
+Table~\ref{tab:baselines} compares published methods with FedAvg followed by fine-tuning. With all sequences, FedProx with fine-tuning ties it, FedRep is 0.001 Dice better without reaching significance, and Ditto is 0.0005 worse with $\lambda=1$ and 0.006 worse with $\lambda=0.1$. With missing sequences, Ditto with $\lambda=1$ is 0.001 better, again without significance, and FedRep falls 0.019 behind, because it keeps the head local, which is the wrong place when sequences are missing (Section~\ref{sec:where}). PLayer-FL is 0.008 to 0.009 Dice behind in both settings.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Published methods against FedAvg+\ft{} on BraTS (Dice over 1,251 test cases; difference in brackets; hospitals better out of 23). FedAvg+\ft{} uses two seeds, the others one.}
+\label{tab:baselines}
+\begin{tabular}{lcc}
+\toprule
+Method & Real hospitals & Real, missing sequences \\
+\midrule
+Centralized+\ft & 0.902 ($+0.012$; 23) & 0.823 ($+0.024$; 23) \\
+Centralized & 0.900 ($+0.011$; 23) & 0.818 ($+0.020$; 22) \\
+FedAvg+\ft & 0.889 & 0.799 \\
+FedRep & 0.891 ($+0.001$, n.s.; 10) & 0.780 ($-0.019$; 6) \\
+FedProx ($\mu=0.01$)+\ft & 0.889 ($0.000$, n.s.; 12) & 0.798 ($-0.001$, n.s.; 12) \\
+Ditto ($\lambda=1$) & 0.889 ($-0.0005$; 10) & 0.800 ($+0.001$, n.s.; 16) \\
+Ditto ($\lambda=0.1$) & 0.884 ($-0.006$; 3) & 0.793 ($-0.006$; 4) \\
+PLayer-FL & 0.882 ($-0.008$; 1) & 0.789 ($-0.009$; 3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training on pooled data sets the level that federated training could reach. The centralized model beats FedAvg with fine-tuning by 0.011 Dice with all sequences, at every one of the 23 hospitals, and by 0.020 with missing sequences, at 22 of 23. None of the personalization methods closes any of this gap.
+
+Personalization also brings no saving in communication. Splits that keep the head, the stem or the normalization layers local still send almost all of the 22.6 million weights in each round, about 181\,MB in both directions per hospital. Only a local encoder or a local decoder cuts this, to 37\% or 63\%, and these are the splits that cost small hospitals the most.
+
+\subsection{The same design explains earlier disagreements}
+\label{sec:explain}
+
+\textbf{PLayer-FL.} PLayer-FL can only share a prefix of the network and keep the rest local. With the threshold of 2, it chose to keep the last decoder stage and the head local in every fold and setting. To separate the quality of its rule from the limits of its search space, we compare it with the best prefix split and with the best split of any shape, each chosen on the validation data of every fold (Table~\ref{tab:player}). With all sequences, the best split is a prefix, namely the local head, but PLayer-FL picks a different one and loses 0.009 Dice ($p=2\times10^{-7}$). Here the rule is the problem. With missing sequences the picture reverses. PLayer-FL picks about as well as any prefix can, but the best splits are not prefixes at all: local normalization or a local stem beats the best prefix by 0.012 Dice ($p=2\times10^{-4}$) and PLayer-FL by 0.007 ($p=0.044$). Here the search space is the problem. In all three settings, FedAvg with fine-tuning beats PLayer-FL by 0.007 to 0.010 Dice.
+
+\begin{table}[t]
+\centering
+\small
+\caption{PLayer-FL against the best split of its own search space (prefix splits) and the best split of any shape, each chosen on the validation data of every fold (BraTS, seed 0, Dice over 1,251 test cases). Splits chosen most often are given in brackets.}
+\label{tab:player}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Setting & PLayer-FL & Best prefix & Best of any shape & FedAvg+\ft \\
+\midrule
+Real hospitals & 0.882 & 0.891 (head) & 0.891 (head) & 0.889 \\
+Shuffled, missing sequences & 0.792 & 0.794 & 0.801 (normalization) & 0.802 \\
+Real, missing sequences & 0.789 & 0.785 & 0.797 (normalization, stem) & 0.797 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Fusion point.} Methods for missing modalities encode each modality separately and personalize the fusion stage \citep{dai2024,liu2026,mr2026}. If the best place to personalize simply follows the point where the inputs are fused, a late-fusion network should favour its fusion block. Table~\ref{tab:networks} shows that this is not what happens. Its numbers are plain averages over cases, which the two largest hospitals dominate, so they are smaller than the mixed-model estimates of Table~\ref{tab:headstem}. Late fusion helps in absolute terms: FedAvg with fine-tuning gains 0.006 Dice with all sequences and 0.014 with missing sequences. But the head still beats the stem with all sequences and loses to it with missing sequences. The shift between the two settings shrinks from $-0.021$ to $-0.012$ Dice (both $p<10^{-9}$), and a local fusion block falls 0.003 to 0.004 Dice short of FedAvg with fine-tuning. Fusing later thus halves the effect of missing sequences on where to personalize, but it does not move the best place to the fusion stage.
+
+\textbf{Normalization.} FL-MedSegBench reports FedBN as one of the strongest methods \citep{zhu2026}. With batch normalization and missing sequences, we see why: keeping the normalization layers and their running statistics local beats plain FedAvg by 0.056 Dice on DynUNet (21 of 23 hospitals, $p=2\times10^{-94}$) and by 0.031 on SegResNet. Averaging batch statistics across hospitals that see different inputs harms the model, and FedBN undoes that harm. Against FedAvg with fine-tuning, however, FedBN gains only 0.006 Dice on DynUNet, which is not significant, and loses 0.007 on SegResNet. With all sequences it adds at most 0.001 over FedAvg and loses 0.003 to 0.004 to fine-tuning. FedBN is strong against plain averaging, the comparison that benchmarks usually make, but not against fine-tuning.
+
+The location results also hold on a second architecture. On SegResNet with instance normalization, the head beats the stem by 0.008 Dice with all sequences (20 of 23 hospitals) and loses to it by 0.008 with missing sequences ($p=0.06$). Within case, the shift between the two settings is $-0.016$ Dice ($p=10^{-4}$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Network controls on BraTS (seed 0; mean differences over test cases, paired Wilcoxon tests). FedBN: local normalization with batch normalization, running statistics included. Shift: within-case change of head minus stem from real hospitals with all sequences to real hospitals with missing sequences.}
+\label{tab:networks}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Real hospitals} & \multicolumn{2}{c}{Real, missing sequences} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Network and comparison & FedAvg+\ft & Difference & FedAvg+\ft & Difference \\
+\midrule
+DynUNet, early fusion: head $-$ stem & 0.889 & $+0.011$ & 0.797 & $-0.010$ \\
+DynUNet, late fusion: head $-$ stem & 0.895 & $+0.006$ & 0.811 & $-0.006$ \\
+DynUNet, late fusion: fusion block $-$ FedAvg+\ft & & $-0.004$ & & $-0.003$ \\
+SegResNet: head $-$ stem & 0.903 & $+0.008$ & 0.818 & $-0.008$ (n.s.) \\
+\midrule
+DynUNet + batch norm: FedBN $-$ FedAvg & 0.891 & $+0.001$ & 0.791 & $+0.056$ \\
+DynUNet + batch norm: FedBN $-$ FedAvg+\ft & & $-0.003$ & & $+0.006$ (n.s.) \\
+SegResNet + batch norm: FedBN $-$ FedAvg & 0.901 & $+0.001$ (n.s.) & 0.820 & $+0.031$ \\
+SegResNet + batch norm: FedBN $-$ FedAvg+\ft & & $-0.004$ & & $-0.007$ \\
+\midrule
+Shift, early fusion / late fusion / SegResNet & \multicolumn{4}{c}{$-0.021$ / $-0.012$ / $-0.016$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+We asked whether keeping part of a segmentation network local during federated training helps, and where. Holding everything else fixed gives a consistent answer. The place that helps most depends on what differs between hospitals: the output side when hospitals differ in the usual ways, the input side when they differ in which sequences they hold. But no choice of place, and no published method, beats training one shared model and fine-tuning it at each hospital. Large local blocks are worse than that: they hurt small hospitals, partly because the hospitals take fewer training steps and partly because they lack data.
+
+\subsection{Reconciling earlier findings}
+
+Our results agree with each of the earlier studies once their baselines and settings are taken into account. \citet{manthe2024} found fine-tuning hard to beat on the same data, and we find the same across 22 splits and five published methods. FL-MedSegBench found FedBN strong \citep{zhu2026}; we find it strong against plain averaging, especially with batch normalization and missing sequences, but not against fine-tuning, which that benchmark does not include among its methods. It also leaves out the FeTS hospitals with 30 or fewer cases, which are the ones where large local blocks do the most damage.
+
+Methods for missing modalities report gains from personalizing a fusion stage \citep{dai2024,liu2026,mr2026}. Our late-fusion network does not reproduce a benefit for the fusion block, but those methods differ from ours in their fusion design and in their baselines, and we tested only one fusion design. What our data do show is that fusing later reduces how much missing sequences matter, which fits the idea that separate encoders absorb part of the difference between hospitals before it reaches any shared layer \citep{havaei2016}. PLayer-FL was tested on classification \citep{elhussein2025}; on segmentation, its rule picks the wrong prefix when all sequences are present, and its prefix-only search space excludes the best splits when they are not. Both weaknesses are specific: a better rule could fix the first, and allowing non-prefix splits could fix the second.
+
+That small clients gain less from personalization is known in other settings. A study of federated prognosis in multiple sclerosis found that the benefit of fine-tuning depended on how much data a client held \citep{pirmani2025}. \citet{pillutla2022} showed that personalizing a small part of a model can recover much of the benefit of personalizing all of it, and that the best part to personalize depends on the task. What our experiments add is the size of the effect for each block in 3D segmentation, its causal test by capping hospitals, and its split into fewer steps and less data.
+
+\subsection{Recommendations}
+
+Three recommendations follow for groups that build federated segmentation models. First, use federated averaging followed by local fine-tuning as the default and as the baseline that any personalized method must beat. Second, if personalization during training is wanted, keep it small and choose its place by the difference expected. When hospitals acquire the same sequences, keep the head or the normalization layers local. When they differ in which sequences they acquire, keep the stem or the normalization layers local. The normalization layers are a reasonable choice in both cases. Third, avoid keeping large blocks local when some hospitals are small, or give those hospitals enough training steps, because they bear the cost.
+
+\subsection{Limitations}
+
+Several limits apply. Many control experiments use one seed and three folds, and the differences we report between methods are often small, around 0.001 to 0.01 Dice. We treat them as findings only when they are consistent across hospitals and survive correction for multiple tests, but small differences on two large hospitals can still dominate case averages. The hospitals of ISLES are scanner groups, one of which collects all cases without metadata, and KiTS has only six small hospitals. These two datasets support our main claims in direction, but not with the precision of BraTS. Our missing sequences are simulated by setting channels to zero, and real hospitals may differ in more structured ways. The injected differences are simple models of calibration and annotation style. We used one training recipe for all methods and tuned none of them per split, and we ran FedProx and Ditto with only one or two settings of their main parameter. The late-fusion network is one design among many. Finally, we did not obtain access to a head-and-neck PET/CT dataset, which would have tested the findings on a second pair of imaging modalities.
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+Where a federated segmentation network should be personalized depends on what differs between hospitals, but personalizing during training does not beat fine-tuning a shared model afterwards, and personalizing large blocks harms small hospitals. Earlier studies that seemed to disagree mostly compared against different baselines or excluded small hospitals. We recommend fine-tuning as the default and as the bar that new personalized methods must clear.
+
+% ---------------------------------------------------------------------------
+\section*{Data and code availability}
+FeTS 2022 is available through Synapse after registration, KiTS19 from its public repository, and ISLES 2022 from Zenodo (record 7153326). The code, the partitions, every run's configuration and per-case results, and the scripts that produce each table and figure are available at \url{https://github.com/ishaan1234/fedtry}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the author used Claude (Anthropic) to write and test code, to run the statistical analyses and to draft the text. The author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Acknowledgements}
+The author thanks UF Research Computing for computing time on HiPerGator, and the organizers of FeTS, BraTS, KiTS19, FLamby and ISLES for making their data available.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

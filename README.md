@@ -70,7 +70,7 @@ The pipeline reproduces the published FeTS 2022 benchmark (Manthe et al., 2024) 
 
 ## How this relates to recent work
 
-| | [PLayer-FL](https://arxiv.org/abs/2410.08793) (MLSys 2026) | [FL-MedSegBench](https://arxiv.org/abs/2602.04044) (2026) | This study |
+| | [PLayer-FL](https://arxiv.org/abs/2502.08829) (MLSys 2026) | [FL-MedSegBench](https://arxiv.org/abs/2603.11659) (2026) | This study |
 | --- | --- | --- | --- |
 | Goal | choose which layers to federate | benchmark FL algorithms | explain when and where personalization pays |
 | Personalization location | chosen by a one-epoch rule, **prefix only** (first layers federated, rest local) | fixed by each method | controlled variable, any block |
