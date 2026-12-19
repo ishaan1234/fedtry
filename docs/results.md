@@ -157,8 +157,18 @@ All non-blank cells p < 0.01 except the head at 20 cases. With the aggregation w
 
 **Networks** (seed 0): late fusion, batch norm and SegResNet in `controls.md`; summary in README findings 9 and 10.
 
-**Baselines, real hospitals:** centralized 0.9003 and centralized + ft 0.9016 (+0.011 and +0.012 over FedAvg + ft, 23/23
-hospitals); FedRep-style 0.8905; FedProx + ft 0.8894; FedAvg + ft 0.8894; Ditto λ = 1 0.8889, λ = 0.1 0.8836; PLayer-FL 0.8818.
+**Baselines** (Dice; Δ against FedAvg + ft, which has two seeds, the rest one):
+
+| Method | Real hospitals, all sequences | Real hospitals, sequences missing |
+| --- | --: | --: |
+| Centralized + ft | 0.9016 (+0.012, 23/23) | 0.8229 (+0.024, 23/23) |
+| Centralized | 0.9003 (+0.011, 23/23) | 0.8185 (+0.020, 22/23) |
+| FedAvg + ft | 0.8894 | 0.7987 |
+| FedRep-style (`out_local_1 --alternate`) | 0.8905 (+0.001, n.s.) | 0.7795 (−0.019) |
+| FedProx µ 0.01 + ft | 0.8894 (0.000) | 0.7976 (−0.001, n.s.) |
+| Ditto λ 1 | 0.8889 (−0.0005) | 0.7997 (+0.001, n.s.) |
+| Ditto λ 0.1 | 0.8836 (−0.006) | 0.7925 (−0.006) |
+| PLayer-FL | 0.8818 (−0.008) | 0.7894 (−0.009) |
 
 ## Reproduction of the published benchmark
 
